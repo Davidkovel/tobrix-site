@@ -279,6 +279,55 @@ ul,ol{list-style:none}
   .hero h1 .w>span{transform:none}.co span{clip-path:none}.rv{clip-path:none}
   .shift{height:auto}.shift-in{position:static;height:auto;padding:4rem var(--lado)}
 }
+
+/* ── колір: тютюнова зелень + бурштин, без білого і чорного ── */
+:root{--paper:#1f3329;--paper2:#2a4436;--ink:#f2e7cf;--ink2:#e6d8b8;--grey:#b5b59c;--line:rgba(242,231,207,.15);
+  --sig:#e8b04a;--sig-t:#e8b04a;--on-dark:#f2e7cf;--grey-d:#b5b59c;--line-d:rgba(242,231,207,.15);--glow:rgba(232,176,74,.30)}
+body{background:radial-gradient(1200px 700px at 85% -10%,#2f5040 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#27412f 0%,transparent 60%),var(--paper);background-attachment:fixed}
+.topo{background:rgba(31,51,41,.78)!important}
+.dark{background:#182920;color:var(--on-dark)}
+.b-ink,.b-sig,.dark .b-sig{background:var(--sig);color:#1b2b22}
+.b-ink:hover,.b-sig:hover{background:#f3c768}
+.b-line{border-color:rgba(242,231,207,.35)}
+.tel{border-color:rgba(242,231,207,.45)}
+.tel:hover{background:var(--sig);color:#1b2b22;border-color:var(--sig)}
+.marca::before{background:var(--sig);border-radius:50%}
+.lang a[aria-current]{text-decoration-color:var(--sig)}
+.hero h1{color:var(--ink)}
+.hero h1 em,.h2 em{font-style:normal;color:var(--sig)}
+
+/* машина в hero: тепле світло і легке «дихання» */
+.bench{background:radial-gradient(closest-side,var(--glow),transparent 75%),var(--paper2);border-radius:28px}
+.bench::before{opacity:.5}
+.bench>img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:flutua 6s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-12px) rotate(-1deg)}}
+
+/* картки товарів */
+.grid{gap:1.1rem;margin-top:1.2rem}
+.grupa-h{border-bottom-color:rgba(242,231,207,.35)}
+.grupa-h h3{color:var(--sig)}
+.m{box-shadow:none!important;padding:1.1rem 1.1rem 1.4rem!important;border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(242,231,207,.06),rgba(242,231,207,.02));
+  transition:transform var(--t-entra) var(--curva),border-color var(--t-toque),box-shadow var(--t-entra) var(--curva)}
+.m:hover{transform:translateY(-6px);border-color:rgba(232,176,74,.55);box-shadow:0 24px 50px -20px rgba(0,0,0,.6)!important}
+.m-img{border-radius:16px;overflow:hidden;background:radial-gradient(closest-side,var(--glow),transparent 72%),linear-gradient(160deg,#335441,#243a2f)}
+.m-img img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));transition:transform 900ms var(--curva)}
+.m:hover .m-img img{transform:scale(1.07) rotate(-2deg)}
+.tag{background:var(--sig);color:#1b2b22;border-radius:99px}
+.m h3{font-size:1.25rem;margin-top:.2rem}
+.m-k{color:var(--sig);font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.m-d{margin-top:.7rem;color:var(--ink2);line-height:1.5}
+.m-key{margin-top:1rem}
+.m-key li:first-child{border-top-color:rgba(242,231,207,.3)}
+.pr strong{color:var(--ink)}
+
+/* поява зі скролом */
+.anim{opacity:0;transform:translateY(40px)}
+.anim.vis{opacity:1;transform:none;transition:opacity 900ms var(--curva),transform 900ms var(--curva)}
+.anim.vis:hover{transform:translateY(-6px)}
+.fim-tel{font-size:var(--s2)!important}
+.grid:has(> .m:nth-child(2):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+@media(prefers-reduced-motion:reduce){.anim{opacity:1;transform:none}.bench>img{animation:none}}
 </style>
 </head>
 <body>
@@ -317,46 +366,52 @@ ul,ol{list-style:none}
       <figure class="m-img"><img src="img/cut/vacuum-filling-machine-electricity.webp" alt="Вакуумна набивна машина" loading="lazy" decoding="async"><em class="tag">Найшвидша</em></figure>
       <h3>Вакуумна набивна машина</h3>
       <p class="m-k">Електрична · для великого обсягу</p>
-      <ul class="m-key"><li><span>Продуктивність</span><b>до 9 000 шт/год</b></li><li><span>Гільза</span><b>king size, 8,0 мм</b></li><li><span>Привід</span><b>електричний</b></li></ul>
-      <details class="m-s"><summary>Усі характеристики</summary><ul><li><span>Продуктивність</span><span>до 9 000 шт/год</span></li><li><span>Гільза</span><span>king size, 8,0 мм</span></li><li><span>Привід</span><span>електричний</span></li><li><span>Система різу</span><span>алмазна</span></li><li><span>Ножі</span><span>термооброблена сталь</span></li><li><span>Основа</span><span>алюміній</span></li></ul></details>
+      <p class="m-d">Найшвидша в лінійці. Для великих партій.</p>
+      <ul class="m-key"><li><span>Продуктивність</span><b>до 9 000 шт/год</b></li><li><span>Гільза</span><b>king size, 8,0 мм</b></li><li><span>Привід</span><b>електричний</b></li><li><span>Система різу</span><b>алмазна</b></li><li><span>Ножі</span><b>термооброблена сталь</b></li><li><span>Основа</span><b>алюміній</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>6 800 €</strong></div><button class="b b-ink" type="button" data-pedido="Вакуумна набивна машина" data-preco="6 800 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-nirvana">
       <figure class="m-img"><img src="img/cut/filling-machine-nirvana.webp" alt="Набивна машина Nirvana" loading="lazy" decoding="async"><em class="tag">Хіт продажу</em></figure>
       <h3>Набивна машина Nirvana</h3>
       <p class="m-k">Механічна · гільзи king size</p>
-      <ul class="m-key"><li><span>Продуктивність</span><b>до 5 600 шт/год</b></li><li><span>Гільза</span><b>king size, фільтр 8,0 мм</b></li><li><span>Система різу</span><b>алмазна</b></li></ul>
-      <details class="m-s"><summary>Усі характеристики</summary><ul><li><span>Продуктивність</span><span>до 5 600 шт/год</span></li><li><span>Гільза</span><span>king size, фільтр 8,0 мм</span></li><li><span>Система різу</span><span>алмазна</span></li><li><span>Ножі</span><span>термооброблена сталь</span></li><li><span>Основа</span><span>алюміній</span></li></ul></details>
+      <p class="m-d">Механіка без компресора. Алмазний різ.</p>
+      <ul class="m-key"><li><span>Продуктивність</span><b>до 5 600 шт/год</b></li><li><span>Гільза</span><b>king size, фільтр 8,0 мм</b></li><li><span>Система різу</span><b>алмазна</b></li><li><span>Ножі</span><b>термооброблена сталь</b></li><li><span>Основа</span><b>алюміній</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>3 550 €</strong></div><button class="b b-ink" type="button" data-pedido="Набивна машина Nirvana" data-preco="3 550 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
     </article></div></div><div class="grupa"><header class="grupa-h"><h3>Пакування</h3><span>Целофанатори та запайка плівки</span></header><div class="grid">
     <article class="m" id="m-integrated">
       <figure class="m-img"><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="Целофанатор напівавтоматичний" loading="lazy" decoding="async"><em class="tag">Хіт продажу</em></figure>
       <h3>Целофанатор напівавтоматичний</h3>
       <p class="m-k">Інтегрована модель · загортання країв</p>
-      <ul class="m-key"><li><span>Продуктивність</span><b>900 пачок/год</b></li><li><span>Тип</span><b>напівавтомат</b></li><li><span>Живлення</span><b>220 В</b></li></ul>
-      <details class="m-s"><summary>Усі характеристики</summary><ul><li><span>Продуктивність</span><span>900 пачок/год</span></li><li><span>Тип</span><span>напівавтомат</span></li><li><span>Живлення</span><span>220 В</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li><li><span>Вага</span><span>20 кг</span></li></ul></details>
+      <p class="m-d">Сам загортає краї плівки. Від розетки 220 В.</p>
+      <ul class="m-key"><li><span>Продуктивність</span><b>900 пачок/год</b></li><li><span>Тип</span><b>напівавтомат</b></li><li><span>Живлення</span><b>220 В</b></li><li><span>Корпус</span><b>нержавіюча сталь</b></li><li><span>Вага</span><b>20 кг</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>1 500 €</strong></div><button class="b b-ink" type="button" data-pedido="Целофанатор напівавтоматичний" data-preco="1 500 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-premium">
       <figure class="m-img"><img src="img/cut/packaging-machine-cellophane-premium-model.webp" alt="Целофанатор Premium" loading="lazy" decoding="async"></figure>
       <h3>Целофанатор Premium</h3>
       <p class="m-k">Конвертного типу · ручне пакування</p>
-      <ul class="m-key"><li><span>Тип</span><b>конвертний, ручний</b></li><li><span>Вали</span><b>алюміній</b></li><li><span>Корпус</span><b>нержавіюча сталь</b></li></ul>
-      <details class="m-s"><summary>Усі характеристики</summary><ul><li><span>Тип</span><span>конвертний, ручний</span></li><li><span>Вали</span><span>алюміній</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li><li><span>Живлення</span><span>220 В</span></li><li><span>Вага</span><span>19 кг</span></li></ul></details>
+      <p class="m-d">Пачки, парфуми, косметика. Стоїть на столі.</p>
+      <ul class="m-key"><li><span>Тип</span><b>конвертний, ручний</b></li><li><span>Вали</span><b>алюміній</b></li><li><span>Корпус</span><b>нержавіюча сталь</b></li><li><span>Живлення</span><b>220 В</b></li><li><span>Вага</span><b>19 кг</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>1 100 €</strong></div><button class="b b-ink" type="button" data-pedido="Целофанатор Premium" data-preco="1 100 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-semiauto">
       <figure class="m-img"><img src="img/cut/semi-automatic-packaging-machine.webp" alt="Пакувальна машина напівавтомат" loading="lazy" decoding="async"></figure>
       <h3>Пакувальна машина напівавтомат</h3>
       <p class="m-k">Для пачок і коробок</p>
-      <ul class="m-key"><li><span>Тип</span><b>напівавтомат</b></li><li><span>Живлення</span><b>220 В</b></li><li><span>Шум</span><b>тиха</b></li></ul>
-      <details class="m-s"><summary>Усі характеристики</summary><ul><li><span>Тип</span><span>напівавтомат</span></li><li><span>Живлення</span><span>220 В</span></li><li><span>Шум</span><span>тиха</span></li><li><span>Вага</span><span>45 кг</span></li><li><span>Плівка</span><span>є в наявності</span></li></ul></details>
+      <p class="m-d">Пакує коробки сама. Тиха, можна вдома.</p>
+      <ul class="m-key"><li><span>Тип</span><b>напівавтомат</b></li><li><span>Живлення</span><b>220 В</b></li><li><span>Шум</span><b>тиха</b></li><li><span>Вага</span><b>45 кг</b></li><li><span>Плівка</span><b>є в наявності</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>2 500 €</strong></div><button class="b b-ink" type="button" data-pedido="Пакувальна машина напівавтомат" data-preco="2 500 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-dekor">
       <figure class="m-img"><img src="img/cut/dekor-packing-machine.webp" alt="Пакувальна машина Dekor" loading="lazy" decoding="async"></figure>
       <h3>Пакувальна машина Dekor</h3>
       <p class="m-k">Пакування в плівку</p>
+      <p class="m-d">Компактна. Характеристики скажемо телефоном.</p>
       <ul class="m-key"><li><span>Тип</span><b>пакувальна машина</b></li><li><span>Характеристики</span><b>за запитом</b></li></ul>
       
       <div class="m-f"><div class="pr"><strong>1 100 €</strong></div><button class="b b-ink" type="button" data-pedido="Пакувальна машина Dekor" data-preco="1 100 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
@@ -365,16 +420,18 @@ ul,ol{list-style:none}
       <figure class="m-img"><img src="img/cut/gelatin-machine-classic-model.webp" alt="Апарат для запайки Classic" loading="lazy" decoding="async"><em class="tag">Найдоступніша</em></figure>
       <h3>Апарат для запайки Classic</h3>
       <p class="m-k">Настільний</p>
-      <ul class="m-key"><li><span>Робоча ширина</span><b>до 35 см</b></li><li><span>Температура</span><b>регулюється, дисплей</b></li><li><span>Індикатор нагріву</span><b>є</b></li></ul>
-      <details class="m-s"><summary>Усі характеристики</summary><ul><li><span>Робоча ширина</span><span>до 35 см</span></li><li><span>Температура</span><span>регулюється, дисплей</span></li><li><span>Індикатор нагріву</span><span>є</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li><li><span>Формат</span><span>настільний</span></li></ul></details>
+      <p class="m-d">Настільний, з дисплеєм температури.</p>
+      <ul class="m-key"><li><span>Робоча ширина</span><b>до 35 см</b></li><li><span>Температура</span><b>регулюється, дисплей</b></li><li><span>Індикатор нагріву</span><b>є</b></li><li><span>Корпус</span><b>нержавіюча сталь</b></li><li><span>Формат</span><b>настільний</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>500 €</strong></div><button class="b b-ink" type="button" data-pedido="Апарат для запайки Classic" data-preco="500 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-envelope">
       <figure class="m-img"><img src="img/cut/envelope-type-gelatin-machine-perfume-packaging.webp" alt="Конвертний апарат для запайки" loading="lazy" decoding="async"></figure>
       <h3>Конвертний апарат для запайки</h3>
       <p class="m-k">Парфуми · мило · косметика</p>
-      <ul class="m-key"><li><span>Робоча зона</span><b>до 30 см</b></li><li><span>Запайка</span><b>точкова</b></li><li><span>Температура</span><b>регулюється, дисплей</b></li></ul>
-      <details class="m-s"><summary>Усі характеристики</summary><ul><li><span>Робоча зона</span><span>до 30 см</span></li><li><span>Запайка</span><span>точкова</span></li><li><span>Температура</span><span>регулюється, дисплей</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li><li><span>Вага</span><span>16 кг</span></li></ul></details>
+      <p class="m-d">Двоє працюють одночасно.</p>
+      <ul class="m-key"><li><span>Робоча зона</span><b>до 30 см</b></li><li><span>Запайка</span><b>точкова</b></li><li><span>Температура</span><b>регулюється, дисплей</b></li><li><span>Корпус</span><b>нержавіюча сталь</b></li><li><span>Вага</span><b>16 кг</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>800 €</strong></div><button class="b b-ink" type="button" data-pedido="Конвертний апарат для запайки" data-preco="800 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
     </article></div></div>
 </section>
@@ -506,6 +563,17 @@ ul,ol{list-style:none}
     rvs.forEach(function(x){ io.observe(x); });
   }
 
+
+  // картки з'являються по черзі
+  if (!reduz && 'IntersectionObserver' in window){
+    var cs = D.querySelectorAll('.m, .mats li, .why li, .v');
+    cs.forEach(function(c){ c.classList.add('anim'); });
+    var io2 = new IntersectionObserver(function(es){
+      var k = 0;
+      es.forEach(function(e){ if (e.isIntersecting){ var el = e.target; setTimeout(function(){ el.classList.add('vis'); }, (k++) * 110); io2.unobserve(el); } });
+    }, {rootMargin: '0px 0px -6% 0px'});
+    cs.forEach(function(c){ io2.observe(c); });
+  }
   // ── один цикл rAF: лише шапка і нижня кнопка ──
   var topo = D.querySelector('[data-topo]'), dock = D.querySelector('[data-dock]');
   var vh = 0, fimTop = 0, heroBot = 0, ultimo = -1;

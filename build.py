@@ -232,14 +232,15 @@ def machine(i, p, L):
     pid, cat, name, kind, n, unit, desc, img, specs, tag = p
     price = eur(PRICE[pid], L)
     rows = "".join(f"<li><span>{e(k[L])}</span><span>{e(v[L])}</span></li>" for k, v in specs)
-    key = "".join(f"<li><span>{e(k[L])}</span><b>{e(v[L])}</b></li>" for k, v in specs[:3])
+    key = "".join(f"<li><span>{e(k[L])}</span><b>{e(v[L])}</b></li>" for k, v in specs)
     t = f'<em class="tag">{e(tag[L])}</em>' if tag else ""
-    more = f'<details class="m-s"><summary>{S["specs"][L]}</summary><ul>{rows}</ul></details>' if len(specs) > 3 else ""
+    more = ""
     return f"""
     <article class="m" id="m-{pid}">
       <figure class="m-img"><img src="img/cut/{img}.webp" alt="{e(name[L])}" loading="lazy" decoding="async">{t}</figure>
       <h3>{e(name[L])}</h3>
       <p class="m-k">{e(kind[L])}</p>
+      <p class="m-d">{e(desc[L])}</p>
       <ul class="m-key">{key}</ul>
       {more}
       <div class="m-f"><div class="pr"><strong>{price}</strong></div>{order_btn(name[L], price, L)}</div>

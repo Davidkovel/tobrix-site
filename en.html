@@ -279,6 +279,55 @@ ul,ol{list-style:none}
   .hero h1 .w>span{transform:none}.co span{clip-path:none}.rv{clip-path:none}
   .shift{height:auto}.shift-in{position:static;height:auto;padding:4rem var(--lado)}
 }
+
+/* ── колір: тютюнова зелень + бурштин, без білого і чорного ── */
+:root{--paper:#1f3329;--paper2:#2a4436;--ink:#f2e7cf;--ink2:#e6d8b8;--grey:#b5b59c;--line:rgba(242,231,207,.15);
+  --sig:#e8b04a;--sig-t:#e8b04a;--on-dark:#f2e7cf;--grey-d:#b5b59c;--line-d:rgba(242,231,207,.15);--glow:rgba(232,176,74,.30)}
+body{background:radial-gradient(1200px 700px at 85% -10%,#2f5040 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#27412f 0%,transparent 60%),var(--paper);background-attachment:fixed}
+.topo{background:rgba(31,51,41,.78)!important}
+.dark{background:#182920;color:var(--on-dark)}
+.b-ink,.b-sig,.dark .b-sig{background:var(--sig);color:#1b2b22}
+.b-ink:hover,.b-sig:hover{background:#f3c768}
+.b-line{border-color:rgba(242,231,207,.35)}
+.tel{border-color:rgba(242,231,207,.45)}
+.tel:hover{background:var(--sig);color:#1b2b22;border-color:var(--sig)}
+.marca::before{background:var(--sig);border-radius:50%}
+.lang a[aria-current]{text-decoration-color:var(--sig)}
+.hero h1{color:var(--ink)}
+.hero h1 em,.h2 em{font-style:normal;color:var(--sig)}
+
+/* машина в hero: тепле світло і легке «дихання» */
+.bench{background:radial-gradient(closest-side,var(--glow),transparent 75%),var(--paper2);border-radius:28px}
+.bench::before{opacity:.5}
+.bench>img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:flutua 6s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-12px) rotate(-1deg)}}
+
+/* картки товарів */
+.grid{gap:1.1rem;margin-top:1.2rem}
+.grupa-h{border-bottom-color:rgba(242,231,207,.35)}
+.grupa-h h3{color:var(--sig)}
+.m{box-shadow:none!important;padding:1.1rem 1.1rem 1.4rem!important;border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(242,231,207,.06),rgba(242,231,207,.02));
+  transition:transform var(--t-entra) var(--curva),border-color var(--t-toque),box-shadow var(--t-entra) var(--curva)}
+.m:hover{transform:translateY(-6px);border-color:rgba(232,176,74,.55);box-shadow:0 24px 50px -20px rgba(0,0,0,.6)!important}
+.m-img{border-radius:16px;overflow:hidden;background:radial-gradient(closest-side,var(--glow),transparent 72%),linear-gradient(160deg,#335441,#243a2f)}
+.m-img img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));transition:transform 900ms var(--curva)}
+.m:hover .m-img img{transform:scale(1.07) rotate(-2deg)}
+.tag{background:var(--sig);color:#1b2b22;border-radius:99px}
+.m h3{font-size:1.25rem;margin-top:.2rem}
+.m-k{color:var(--sig);font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.m-d{margin-top:.7rem;color:var(--ink2);line-height:1.5}
+.m-key{margin-top:1rem}
+.m-key li:first-child{border-top-color:rgba(242,231,207,.3)}
+.pr strong{color:var(--ink)}
+
+/* поява зі скролом */
+.anim{opacity:0;transform:translateY(40px)}
+.anim.vis{opacity:1;transform:none;transition:opacity 900ms var(--curva),transform 900ms var(--curva)}
+.anim.vis:hover{transform:translateY(-6px)}
+.fim-tel{font-size:var(--s2)!important}
+.grid:has(> .m:nth-child(2):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+@media(prefers-reduced-motion:reduce){.anim{opacity:1;transform:none}.bench>img{animation:none}}
 </style>
 </head>
 <body>
@@ -317,46 +366,52 @@ ul,ol{list-style:none}
       <figure class="m-img"><img src="img/cut/vacuum-filling-machine-electricity.webp" alt="Vacuum filling machine" loading="lazy" decoding="async"><em class="tag">Fastest</em></figure>
       <h3>Vacuum filling machine</h3>
       <p class="m-k">Electric · for high volume</p>
-      <ul class="m-key"><li><span>Output</span><b>up to 9,000 pcs/h</b></li><li><span>Tube</span><b>king size, 8.0 mm</b></li><li><span>Drive</span><b>electric</b></li></ul>
-      <details class="m-s"><summary>Full specs</summary><ul><li><span>Output</span><span>up to 9,000 pcs/h</span></li><li><span>Tube</span><span>king size, 8.0 mm</span></li><li><span>Drive</span><span>electric</span></li><li><span>Cutting</span><span>diamond</span></li><li><span>Blades</span><span>heat-treated steel</span></li><li><span>Base</span><span>aluminium</span></li></ul></details>
+      <p class="m-d">The fastest in the range. For big batches.</p>
+      <ul class="m-key"><li><span>Output</span><b>up to 9,000 pcs/h</b></li><li><span>Tube</span><b>king size, 8.0 mm</b></li><li><span>Drive</span><b>electric</b></li><li><span>Cutting</span><b>diamond</b></li><li><span>Blades</span><b>heat-treated steel</b></li><li><span>Base</span><b>aluminium</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>€6,800</strong></div><button class="b b-ink" type="button" data-pedido="Vacuum filling machine" data-preco="€6,800"><span>Order</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-nirvana">
       <figure class="m-img"><img src="img/cut/filling-machine-nirvana.webp" alt="Nirvana filling machine" loading="lazy" decoding="async"><em class="tag">Best seller</em></figure>
       <h3>Nirvana filling machine</h3>
       <p class="m-k">Mechanical · king size tubes</p>
-      <ul class="m-key"><li><span>Output</span><b>up to 5,600 pcs/h</b></li><li><span>Tube</span><b>king size, 8.0 mm filter</b></li><li><span>Cutting</span><b>diamond</b></li></ul>
-      <details class="m-s"><summary>Full specs</summary><ul><li><span>Output</span><span>up to 5,600 pcs/h</span></li><li><span>Tube</span><span>king size, 8.0 mm filter</span></li><li><span>Cutting</span><span>diamond</span></li><li><span>Blades</span><span>heat-treated steel</span></li><li><span>Base</span><span>aluminium</span></li></ul></details>
+      <p class="m-d">Pure mechanics, no compressor. Diamond cut.</p>
+      <ul class="m-key"><li><span>Output</span><b>up to 5,600 pcs/h</b></li><li><span>Tube</span><b>king size, 8.0 mm filter</b></li><li><span>Cutting</span><b>diamond</b></li><li><span>Blades</span><b>heat-treated steel</b></li><li><span>Base</span><b>aluminium</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>€3,550</strong></div><button class="b b-ink" type="button" data-pedido="Nirvana filling machine" data-preco="€3,550"><span>Order</span><i aria-hidden="true">→</i></button></div>
     </article></div></div><div class="grupa"><header class="grupa-h"><h3>Packaging</h3><span>Overwrappers and film sealers</span></header><div class="grid">
     <article class="m" id="m-integrated">
       <figure class="m-img"><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="Semi-automatic overwrapper" loading="lazy" decoding="async"><em class="tag">Best seller</em></figure>
       <h3>Semi-automatic overwrapper</h3>
       <p class="m-k">Integrated model · folds the edges</p>
-      <ul class="m-key"><li><span>Output</span><b>900 packs/h</b></li><li><span>Type</span><b>semi-automatic</b></li><li><span>Power</span><b>220 V</b></li></ul>
-      <details class="m-s"><summary>Full specs</summary><ul><li><span>Output</span><span>900 packs/h</span></li><li><span>Type</span><span>semi-automatic</span></li><li><span>Power</span><span>220 V</span></li><li><span>Body</span><span>stainless steel</span></li><li><span>Weight</span><span>20 kg</span></li></ul></details>
+      <p class="m-d">Folds the film edges by itself. Runs on 220 V.</p>
+      <ul class="m-key"><li><span>Output</span><b>900 packs/h</b></li><li><span>Type</span><b>semi-automatic</b></li><li><span>Power</span><b>220 V</b></li><li><span>Body</span><b>stainless steel</b></li><li><span>Weight</span><b>20 kg</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>€1,500</strong></div><button class="b b-ink" type="button" data-pedido="Semi-automatic overwrapper" data-preco="€1,500"><span>Order</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-premium">
       <figure class="m-img"><img src="img/cut/packaging-machine-cellophane-premium-model.webp" alt="Premium overwrapper" loading="lazy" decoding="async"></figure>
       <h3>Premium overwrapper</h3>
       <p class="m-k">Envelope type · manual wrapping</p>
-      <ul class="m-key"><li><span>Type</span><b>envelope, manual</b></li><li><span>Rollers</span><b>aluminium</b></li><li><span>Body</span><b>stainless steel</b></li></ul>
-      <details class="m-s"><summary>Full specs</summary><ul><li><span>Type</span><span>envelope, manual</span></li><li><span>Rollers</span><span>aluminium</span></li><li><span>Body</span><span>stainless steel</span></li><li><span>Power</span><span>220 V</span></li><li><span>Weight</span><span>19 kg</span></li></ul></details>
+      <p class="m-d">Packs, perfume, cosmetics. Fits on a table.</p>
+      <ul class="m-key"><li><span>Type</span><b>envelope, manual</b></li><li><span>Rollers</span><b>aluminium</b></li><li><span>Body</span><b>stainless steel</b></li><li><span>Power</span><b>220 V</b></li><li><span>Weight</span><b>19 kg</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>€1,100</strong></div><button class="b b-ink" type="button" data-pedido="Premium overwrapper" data-preco="€1,100"><span>Order</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-semiauto">
       <figure class="m-img"><img src="img/cut/semi-automatic-packaging-machine.webp" alt="Semi-automatic packaging machine" loading="lazy" decoding="async"></figure>
       <h3>Semi-automatic packaging machine</h3>
       <p class="m-k">For packs and boxes</p>
-      <ul class="m-key"><li><span>Type</span><b>semi-automatic</b></li><li><span>Power</span><b>220 V</b></li><li><span>Noise</span><b>quiet</b></li></ul>
-      <details class="m-s"><summary>Full specs</summary><ul><li><span>Type</span><span>semi-automatic</span></li><li><span>Power</span><span>220 V</span></li><li><span>Noise</span><span>quiet</span></li><li><span>Weight</span><span>45 kg</span></li><li><span>Film</span><span>in stock</span></li></ul></details>
+      <p class="m-d">Wraps boxes by itself. Quiet enough for home.</p>
+      <ul class="m-key"><li><span>Type</span><b>semi-automatic</b></li><li><span>Power</span><b>220 V</b></li><li><span>Noise</span><b>quiet</b></li><li><span>Weight</span><b>45 kg</b></li><li><span>Film</span><b>in stock</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>€2,500</strong></div><button class="b b-ink" type="button" data-pedido="Semi-automatic packaging machine" data-preco="€2,500"><span>Order</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-dekor">
       <figure class="m-img"><img src="img/cut/dekor-packing-machine.webp" alt="Dekor packing machine" loading="lazy" decoding="async"></figure>
       <h3>Dekor packing machine</h3>
       <p class="m-k">Film wrapping</p>
+      <p class="m-d">Compact. Ask us for the full specs.</p>
       <ul class="m-key"><li><span>Type</span><b>packing machine</b></li><li><span>Specs</span><b>on request</b></li></ul>
       
       <div class="m-f"><div class="pr"><strong>€1,100</strong></div><button class="b b-ink" type="button" data-pedido="Dekor packing machine" data-preco="€1,100"><span>Order</span><i aria-hidden="true">→</i></button></div>
@@ -365,16 +420,18 @@ ul,ol{list-style:none}
       <figure class="m-img"><img src="img/cut/gelatin-machine-classic-model.webp" alt="Classic sealing machine" loading="lazy" decoding="async"><em class="tag">Lowest price</em></figure>
       <h3>Classic sealing machine</h3>
       <p class="m-k">Tabletop</p>
-      <ul class="m-key"><li><span>Working width</span><b>up to 35 cm</b></li><li><span>Temperature</span><b>adjustable, display</b></li><li><span>Heat indicator</span><b>yes</b></li></ul>
-      <details class="m-s"><summary>Full specs</summary><ul><li><span>Working width</span><span>up to 35 cm</span></li><li><span>Temperature</span><span>adjustable, display</span></li><li><span>Heat indicator</span><span>yes</span></li><li><span>Body</span><span>stainless steel</span></li><li><span>Format</span><span>tabletop</span></li></ul></details>
+      <p class="m-d">Tabletop, with a temperature display.</p>
+      <ul class="m-key"><li><span>Working width</span><b>up to 35 cm</b></li><li><span>Temperature</span><b>adjustable, display</b></li><li><span>Heat indicator</span><b>yes</b></li><li><span>Body</span><b>stainless steel</b></li><li><span>Format</span><b>tabletop</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>€500</strong></div><button class="b b-ink" type="button" data-pedido="Classic sealing machine" data-preco="€500"><span>Order</span><i aria-hidden="true">→</i></button></div>
     </article>
     <article class="m" id="m-envelope">
       <figure class="m-img"><img src="img/cut/envelope-type-gelatin-machine-perfume-packaging.webp" alt="Envelope sealing machine" loading="lazy" decoding="async"></figure>
       <h3>Envelope sealing machine</h3>
       <p class="m-k">Perfume · soap · cosmetics</p>
-      <ul class="m-key"><li><span>Working area</span><b>up to 30 cm</b></li><li><span>Sealing</span><b>spot</b></li><li><span>Temperature</span><b>adjustable, display</b></li></ul>
-      <details class="m-s"><summary>Full specs</summary><ul><li><span>Working area</span><span>up to 30 cm</span></li><li><span>Sealing</span><span>spot</span></li><li><span>Temperature</span><span>adjustable, display</span></li><li><span>Body</span><span>stainless steel</span></li><li><span>Weight</span><span>16 kg</span></li></ul></details>
+      <p class="m-d">Two people work at once.</p>
+      <ul class="m-key"><li><span>Working area</span><b>up to 30 cm</b></li><li><span>Sealing</span><b>spot</b></li><li><span>Temperature</span><b>adjustable, display</b></li><li><span>Body</span><b>stainless steel</b></li><li><span>Weight</span><b>16 kg</b></li></ul>
+      
       <div class="m-f"><div class="pr"><strong>€800</strong></div><button class="b b-ink" type="button" data-pedido="Envelope sealing machine" data-preco="€800"><span>Order</span><i aria-hidden="true">→</i></button></div>
     </article></div></div>
 </section>
@@ -506,6 +563,17 @@ ul,ol{list-style:none}
     rvs.forEach(function(x){ io.observe(x); });
   }
 
+
+  // картки з'являються по черзі
+  if (!reduz && 'IntersectionObserver' in window){
+    var cs = D.querySelectorAll('.m, .mats li, .why li, .v');
+    cs.forEach(function(c){ c.classList.add('anim'); });
+    var io2 = new IntersectionObserver(function(es){
+      var k = 0;
+      es.forEach(function(e){ if (e.isIntersecting){ var el = e.target; setTimeout(function(){ el.classList.add('vis'); }, (k++) * 110); io2.unobserve(el); } });
+    }, {rootMargin: '0px 0px -6% 0px'});
+    cs.forEach(function(c){ io2.observe(c); });
+  }
   // ── один цикл rAF: лише шапка і нижня кнопка ──
   var topo = D.querySelector('[data-topo]'), dock = D.querySelector('[data-dock]');
   var vh = 0, fimTop = 0, heroBot = 0, ultimo = -1;
