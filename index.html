@@ -26,6 +26,7 @@
 </header>
 
 <!-- Підпис сайту: гільза, що йде сторінкою. Наповнюється, лягає в пачку, пачка в плівці, запайка, стрічка. -->
+<div class="pista-linha" aria-hidden="true"><i></i></div>
 <div class="objeto" data-objeto aria-hidden="true">
   <svg viewBox="0 0 240 380" class="obj-svg">
     <defs>
@@ -98,6 +99,7 @@
       <path d="M212 176 h12 v12 h-12" fill="#d49a52" class="o-fita-aba"/>
     </g>
   </svg>
+  <p class="obj-etq" data-etq>Гільза</p>
 </div>
 
 <main id="conteudo">
@@ -108,7 +110,7 @@
     <p class="etq" data-entra>TOBRIX · Україна</p>
     <h1 class="heroi-t"><span class="ln"><span>Від гільзи</span></span><span class="ln"><span>до пачки.</span></span></h1>
     <p class="heroi-p" data-entra>Машини для набивання, целофанатори й запайка. Одна лінія — від порожньої гільзи до запаяної пачки.</p>
-    <a class="pilula pilula-clara" href="#pedido" data-entra>Підібрати машину <i>→</i></a>
+    <a class="pilula pilula-clara" href="#nabyvannia" data-entra>Дивитися машини <i>↓</i></a>
   </div>
   <ul class="heroi-dados" aria-label="Коротко">
     <li><b>9 000</b><span>гільз за годину</span></li>
@@ -155,21 +157,23 @@
   </div>
 </section>
 
-<!-- 3. ЕКРАН ЦІЛКОМ: ВІДЕО -->
-<section class="filmes" data-etapa="1.5" data-x=".5" data-y=".5" data-s=".7" aria-label="Відео з роботи">
-  <h2 class="filmes-t" data-entra>Дивіться,<br>як вона працює.</h2>
-  <div class="filmes-fila">
-    <a class="filme" href="https://www.youtube.com/shorts/8m4XbjEc7zs" target="_blank" rel="noopener"><img src="media/8m4XbjEc7zs-v.jpg" width="404" height="720" alt="" loading="lazy"><span>Набивання · 8 000 шт/год</span></a>
-    <a class="filme" href="https://www.youtube.com/shorts/W5ccOzmd4oE" target="_blank" rel="noopener"><img src="media/W5ccOzmd4oE-v.jpg" width="404" height="720" alt="" loading="lazy"><span>Целофанатор у роботі</span></a>
-    <a class="filme" href="https://www.youtube.com/shorts/ajmGqmzQUH0" target="_blank" rel="noopener"><img src="media/ajmGqmzQUH0-v.jpg" width="404" height="720" alt="" loading="lazy"><span>Пакування гільз</span></a>
-    <a class="filme" href="https://www.youtube.com/shorts/lWKtS33xzOQ" target="_blank" rel="noopener"><img src="media/lWKtS33xzOQ-v.jpg" width="404" height="720" alt="" loading="lazy"><span>Набивання · 1 800 шт/год</span></a>
+<!-- 3. ВІДЕО: власні обкладинки -->
+<section class="sec filmes" data-etapa="1.5" aria-label="Відео з роботи">
+  <div class="dupla">
+    <h2 class="t-l" data-entra>Дивіться<br><em>в роботі.</em></h2>
+    <a class="txt filmes-yt" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" data-entra>Усі відео на каналі TOBRIX <i>→</i></a>
   </div>
-  <a class="filmes-yt" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener">Канал TOBRIX на YouTube <i>→</i></a>
+  <div class="filmes-fila">
+    <a class="filme" href="https://www.youtube.com/shorts/8m4XbjEc7zs" target="_blank" rel="noopener" data-entra><img src="img/cut/vacuum-filling-machine-electricity.webp" width="512" height="700" alt="" loading="lazy"><span class="f-play"></span><b>Набивання</b><small>до 8 000 шт/год</small></a>
+    <a class="filme" href="https://www.youtube.com/shorts/W5ccOzmd4oE" target="_blank" rel="noopener" data-entra><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" width="688" height="600" alt="" loading="lazy"><span class="f-play"></span><b>Целофанатор</b><small>плівка + відривна нитка</small></a>
+    <a class="filme" href="https://www.youtube.com/shorts/ajmGqmzQUH0" target="_blank" rel="noopener" data-entra><img src="img/cut/semi-automatic-packaging-machine.webp" width="548" height="708" alt="" loading="lazy"><span class="f-play"></span><b>Пакування</b><small>гільзи в пакети</small></a>
+    <a class="filme" href="https://www.youtube.com/shorts/lWKtS33xzOQ" target="_blank" rel="noopener" data-entra><img src="img/cut/filling-machine-nirvana.webp" width="702" height="498" alt="" loading="lazy"><span class="f-play"></span><b>Набивання</b><small>1 800 шт/год</small></a>
+  </div>
 </section>
 
 <!-- 4. ПАКУВАННЯ -->
 <section class="sec pak" id="pakuvannia" data-etapa="2" data-x=".12" data-y=".46" data-s=".8">
-  <div class="dupla dupla-dir">
+  <div class="dupla">
     <h2 class="t-l" data-entra>Пачка<br><em>в плівці.</em></h2>
     <p class="txt" data-entra>Целофанатори загортають пачку в прозору плівку BOPP. Від розетки 220 В, корпус з нержавіючої сталі.</p>
   </div>
@@ -194,8 +198,7 @@
 <!-- 5. ЗАПАЙКА -->
 <section class="sec zap" id="zapaika" data-etapa="3" data-x=".2" data-y=".5" data-s=".8">
   <div class="zap-cab">
-    <b class="contorno contorno-p" aria-hidden="true">35 см</b>
-    <h2 class="t-l" data-entra>Шов, який<br><em>тримає.</em></h2>
+        <h2 class="t-l" data-entra>Шов, який<br><em>тримає.</em></h2>
   </div>
   <div class="zap-grade">
     <figure class="z-it" data-entra>
@@ -210,7 +213,7 @@
 </section>
 
 <!-- 6. МАТЕРІАЛИ -->
-<section class="sec mat" id="materialy" data-etapa="4" data-x=".8" data-y=".42" data-s=".75">
+<section class="sec mat" id="materialy" data-etapa="5">
   <div class="dupla">
     <h2 class="t-l" data-entra>Плівка<br><em>і стрічка.</em></h2>
     <p class="txt" data-entra>Усе, що крутиться на целофанаторі, теж у нас. Рулонами, в наявності.</p>
@@ -223,55 +226,10 @@
   <p class="servico" data-entra><span>Обслуговування і ремонт</span><i>·</i><span>Запчастини в наявності</span><i>·</i><span>Підбір під ваш обсяг</span></p>
 </section>
 
-<!-- 7. ЗАМОВЛЕННЯ -->
-<section class="pedido" id="pedido" data-etapa="5" data-x=".055" data-y=".55" data-s=".42">
-  <div class="ped-cab">
-    <h2 class="t-l" data-entra>Зберемо<br><em>вашу лінію.</em></h2>
-    <p class="txt" data-entra>Три відповіді — і ми передзвонимо з ціною. Нічого не зберігаємо: повідомлення йде з вашого телефону.</p>
-  </div>
-  <form class="ped-form" data-pedido novalidate>
-    <fieldset>
-      <legend>Що потрібно?</legend>
-      <div class="chips" data-campo="maq">
-        <label><input type="checkbox" value="Набивна машина"><span>Набивна машина</span></label>
-        <label><input type="checkbox" value="Целофанатор"><span>Целофанатор</span></label>
-        <label><input type="checkbox" value="Апарат для запайки"><span>Запайка</span></label>
-        <label><input type="checkbox" value="Плівка / стрічка"><span>Плівка, стрічка</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Для якого обсягу?</legend>
-      <div class="chips" data-campo="vol">
-        <label><input type="radio" name="vol" value="для себе"><span>Для себе</span></label>
-        <label><input type="radio" name="vol" value="малий бізнес"><span>Малий бізнес</span></label>
-        <label><input type="radio" name="vol" value="виробництво"><span>Виробництво</span></label>
-      </div>
-    </fieldset>
-    <fieldset class="ped-quem">
-      <legend>Як до вас звернутися?</legend>
-      <label class="campo"><span>Ім'я</span><input name="nome" autocomplete="name" required></label>
-      <label class="campo"><span>Місто</span><input name="cidade" autocomplete="address-level2"></label>
-      <p class="erro" data-erro hidden>Оберіть, що потрібно, і напишіть ім'я.</p>
-    </fieldset>
-    <div class="ped-acoes">
-      <button class="pilula pilula-escura" type="submit">Надіслати SMS <i>→</i></button>
-      <a class="pilula pilula-linha" href="tel:+380932651714">Подзвонити</a>
-    </div>
-  </form>
-  <aside class="nota" aria-live="polite">
-    <p class="nota-t">Заявка TOBRIX</p>
-    <ul>
-      <li><span>Що</span><b data-nota="maq">—</b></li>
-      <li><span>Обсяг</span><b data-nota="vol">—</b></li>
-      <li><span>Ім'я</span><b data-nota="nome">—</b></li>
-      <li><span>Місто</span><b data-nota="cidade">—</b></li>
-    </ul>
-    <p class="nota-tel">093 265 17 14</p>
-  </aside>
-</section>
 </main>
 
 <footer class="rodape">
+  <a class="rod-tel" href="tel:+380932651714"><span>Ціна й наявність</span>093 265 17 14</a>
   <p class="rod-marca">TOBRIX</p>
   <nav aria-label="Розділи"><a href="#nabyvannia">Набивання</a><a href="#pakuvannia">Пакування</a><a href="#zapaika">Запайка</a><a href="#materialy">Матеріали</a></nav>
   <p><a href="tel:+380932651714">093 265 17 14</a> · <a href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener">YouTube</a></p>

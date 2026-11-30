@@ -25,7 +25,8 @@
     ultimo = '';
   }
 
-  let ultimo = '';
+  let ultimo = '', etqAtual = '';
+  const etqEl = obj.querySelector('[data-etq]');
   function pintar() {
     const y = scrollY;
     let i = 0;
@@ -34,8 +35,15 @@
     const t = B === A ? 0 : cl((y - A.a) / (B.a - A.a));
     const s = A.e + (B.e - A.e) * t;
     const m = suave(cl((t - 0.4) / 0.6));
-    let x = A.x + (B.x - A.x) * m, yy = A.y + (B.y - A.y) * m, sc = A.s + (B.s - A.s) * m;
-    if (telemovel) { x = 0.86; yy = 0.66; sc = i === 0 && t < 0.4 ? 1.5 : 1; }
+    // herói: grande ao lado do título; depois vive na pista da direita
+    const pista = telemovel ? 58 : 150;
+    const h0 = telemovel ? { x: 0.5, y: 0.3, s: 3 } : { x: 0.7, y: 0.48, s: 2.9 };
+    const k = i === 0 ? suave(cl(t / 0.8)) : 1;
+    const x = (h0.x + ((vw - pista / 2) / vw - h0.x) * k);
+    const yy = h0.y + (0.46 - h0.y) * k, sc = h0.s + (1 - h0.s) * k;
+    const nomes = ['Гільза', 'Набивання', 'Набивання', 'Пакування', 'Запайка', 'Плівка і стрічка'];
+    const etq = nomes[Math.min(nomes.length - 1, Math.round(s < 1.75 ? Math.floor(s + 0.2) : s < 2.5 ? 3 : s < 3.6 ? 4 : 5))];
+    if (etq !== etqAtual) { etqAtual = etq; etqEl.textContent = etq; }
 
     const v = {
       ox: (x * vw - ow / 2).toFixed(1) + 'px',
@@ -48,16 +56,18 @@
       filme: cl((s - 2.05) / 0.75).toFixed(3),
       calor: (cl((s - 2.85) / 0.3) * (1 - 0.7 * cl((s - 3.45) / 0.4))).toFixed(3),
       fita: cl((s - 3.75) / 0.6).toFixed(3),
+      etq: (k > 0.9 ? 1 : 0).toString(),
     };
     const chave = Object.values(v).join();
     if (chave === ultimo) return;
     ultimo = chave;
-    for (const k in v) obj.style.setProperty('--' + k, v[k]);
+    for (const n in v) obj.style.setProperty('--' + n, v[n]);
+    doc.style.setProperty('--prog', (y / Math.max(1, doc.scrollHeight - vh)).toFixed(4));
   }
 
   /* ---- barra de contacto (telemóvel) ---- */
   const barra = document.querySelector('[data-barra]');
-  const pedido = document.getElementById('pedido');
+  const pedido = document.querySelector('.rodape');
   let barraOn = null;
   function barraTel() {
     const r = pedido.getBoundingClientRect();
@@ -131,32 +141,4 @@
     pista.addEventListener('pointerup', solta); pista.addEventListener('pointercancel', solta);
   });
 
-  /* ---- pedido: a nota regista cada escolha; envio = SMS já escrito ---- */
-  const form = document.querySelector('[data-pedido]');
-  const nota = (k) => document.querySelector(`[data-nota="${k}"]`);
-  const ler = () => ({
-    maq: [...form.querySelectorAll('[data-campo="maq"] input:checked')].map((i) => i.value).join(', '),
-    vol: (form.querySelector('[data-campo="vol"] input:checked') || {}).value || '',
-    nome: form.nome.value.trim(),
-    cidade: form.cidade.value.trim(),
-  });
-  const visto = {};
-  form.addEventListener('input', () => {
-    const d = ler();
-    for (const k in d) {
-      const b = nota(k), val = d[k] || '—';
-      if (b.textContent === val) continue;
-      b.textContent = val;
-      b.classList.remove('novo'); void b.offsetWidth; b.classList.add('novo');
-      visto[k] = true;
-    }
-    form.querySelector('[data-erro]').hidden = true;
-  });
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = ler();
-    if (!d.maq || !d.nome) { form.querySelector('[data-erro]').hidden = false; return; }
-    const txt = `Добрий день! Мене звати ${d.nome}${d.cidade ? ', ' + d.cidade : ''}. Цікавить: ${d.maq}${d.vol ? ' (' + d.vol + ')' : ''}. Підкажіть ціну, будь ласка.`;
-    location.href = 'sms:+380932651714?&body=' + encodeURIComponent(txt);
-  });
 })();
