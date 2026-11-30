@@ -66,17 +66,9 @@
   }
 
   /* ---- barra de contacto (telemóvel) ---- */
-  const barra = document.querySelector('[data-barra]');
-  const pedido = document.querySelector('.rodape');
-  let barraOn = null;
-  function barraTel() {
-    const r = pedido.getBoundingClientRect();
-    const on = scrollY > vh * 0.7 && r.top > vh * 0.9;
-    if (on !== barraOn) { barraOn = on; barra.classList.toggle('on', on); }
-  }
 
   let pedidoQuadro = false;
-  function quadro() { pedidoQuadro = false; pintar(); if (telemovel) barraTel(); }
+  function quadro() { pedidoQuadro = false; pintar(); }
   addEventListener('scroll', () => { if (!pedidoQuadro) { pedidoQuadro = true; requestAnimationFrame(quadro); } }, { passive: true });
   let rz;
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { medir(); pintar(); }, 120); });
@@ -143,4 +135,34 @@
     pista.addEventListener('pointerup', solta); pista.addEventListener('pointercancel', solta);
   });
 
+
+  /* ---- vídeos em telemóveis: o do centro toca ---- */
+  const tels = document.querySelector('[data-tels]');
+  if (tels) {
+    const fs = [...tels.querySelectorAll('.tel')], n = fs.length, tn = tels.querySelector('[data-tn]');
+    let at = 0, visivel = false;
+    const por = () => {
+      const w = fs[0].offsetWidth, estreito = innerWidth <= 820;
+      fs.forEach((f, i) => {
+        let d = i - at; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        const a = Math.abs(d);
+        f.style.transform = `translateX(${d * w * (estreito ? 0.9 : 0.8)}px) scale(${a ? 0.82 : 1}) rotateY(${d * -14}deg)`;
+        f.style.zIndex = 10 - a; f.style.opacity = a > 2 ? 0 : 1;
+        f.classList.toggle('ativo', a === 0);
+        const v = f.querySelector('video');
+        if (a === 0 && visivel) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+      });
+      tn.textContent = String(at + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    };
+    const ir = (d) => { at = (at + d + n) % n; por(); };
+    tels.querySelector('[data-tant]').onclick = () => ir(-1);
+    tels.querySelector('[data-tseg]').onclick = () => ir(1);
+    fs.forEach((f, i) => f.addEventListener('click', (e) => { if (i !== at) { e.preventDefault(); at = i; por(); } }));
+    let x0 = null;
+    tels.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    tels.addEventListener('touchend', (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) ir(d < 0 ? 1 : -1); x0 = null; });
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; por(); }, { threshold: 0.35 }).observe(tels);
+    addEventListener('resize', por);
+    por();
+  }
 })();
