@@ -3,318 +3,380 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOBRIX · Машини для набивання і пакування гільз</title>
-<meta name="description" content="Набивні машини до 9 000 шт/год, целофанатори, апарати для запайки, плівка. Продаж, обслуговування, ремонт. 093 265 17 14">
+<title>TOBRIX · Машини для набивання і пакування гільз · ціни в €</title>
+<meta name="description" content="Набивні машини до 9 000 шт/год, целофанатори, запайка, плівка. Ціни на сайті, −10% до кінця грудня. Сервіс і ремонт.">
 <meta name="theme-color" content="#0d0b09">
-<meta property="og:title" content="TOBRIX · Машини для гільз">
-<meta property="og:description" content="Набивні машини, целофанатори, запайка, плівка. Усі характеристики на одній сторінці.">
+<meta property="og:title" content="TOBRIX · Машини для набивання і пакування гільз · ціни в €">
+<meta property="og:description" content="Набивні машини до 9 000 шт/год, целофанатори, запайка, плівка. Ціни на сайті, −10% до кінця грудня. Сервіс і ремонт.">
 <meta property="og:image" content="img/cut/vacuum-filling-machine-electricity.webp">
+<link rel="alternate" hreflang="uk" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/cut/vacuum-filling-machine-electricity.webp">
 <style>
 :root{
-  --fon:#0d0b09; --fon2:#16120e; --tinta:#f3ede2; --nevoa:#968d7f; --linha:rgba(243,237,226,.12);
-  --ambar:#f4b740; --tabaco:#c06a26;
-  --curva:cubic-bezier(.16,1,.3,1); --t-toque:200ms; --t-entra:700ms; --t-cena:1200ms;
+  --fon:#0d0b09; --fon2:#16120e; --fon3:#1d1813; --tinta:#f3ede2; --nevoa:#968d7f; --linha:rgba(243,237,226,.12);
+  --ambar:#f4b740; --tabaco:#c06a26; --verde:#5fd38d; --natal:#e0403a;
+  --curva:cubic-bezier(.16,1,.3,1); --t-toque:200ms; --t-entra:700ms;
   --s-1:clamp(.78rem,.74rem + .2vw,.88rem); --s0:clamp(1rem,.95rem + .25vw,1.1rem);
   --s1:clamp(1.3rem,1.1rem + .7vw,1.75rem); --s2:clamp(2rem,1.5rem + 2vw,3.4rem);
   --s3:clamp(2.6rem,1.6rem + 4.2vw,5.6rem); --s4:clamp(3.4rem,2rem + 6vw,8.5rem);
-  --lado:clamp(1.1rem,4vw,3.5rem);
+  --lado:clamp(1.1rem,4vw,3.5rem); --promo:0px;
   --mono:"JetBrains Mono",ui-monospace,monospace;
 }
+html[data-promo="1"]{--promo:2.6rem}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:5rem}
+html{scroll-padding-top:calc(5rem + var(--promo))}
 body{background:var(--fon);color:var(--tinta);font:400 var(--s0)/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--ambar);color:var(--fon);padding:.5rem 1rem}
-/* зерно плівки: статичне, без blend */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.07;
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:40;background:var(--ambar);color:var(--fon);padding:.5rem 1rem}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.06;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* шапка */
-.topo{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--lado);
-  background:linear-gradient(var(--fon) 10%,transparent)}
+/* ── акційна смуга ── */
+.promo{position:fixed;inset:0 0 auto;z-index:12;height:var(--promo);display:flex;align-items:center;justify-content:center;gap:1rem;padding:0 var(--lado);
+  background:linear-gradient(90deg,#8e1d1a,var(--natal) 50%,#8e1d1a);background-size:200% 100%;animation:promo 6s linear infinite;color:#fff;font-weight:700;font-size:var(--s-1);white-space:nowrap;overflow:hidden}
+@keyframes promo{to{background-position:-200% 0}}
+.promo-c{font-family:var(--mono);background:rgba(0,0,0,.28);padding:.2rem .6rem;border-radius:99px}
+.promo-c em{font-style:normal;opacity:.75}
+.promo-c b{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.promo-t{overflow:hidden;text-overflow:ellipsis;min-width:0}.promo{justify-content:space-between;gap:.5rem;font-size:.72rem}.promo-c em{display:none}}
+
+/* ── шапка ── */
+.topo{position:fixed;left:0;right:0;top:var(--promo);z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--lado);
+  background:linear-gradient(var(--fon) 55%,rgba(13,11,9,.85) 75%,transparent)}
 .marca{font-weight:800;letter-spacing:.22em;font-size:1.05rem}
 .marca b{color:var(--ambar)}
-.tel{font-family:var(--mono);font-size:var(--s-1);padding:.55rem 1rem;border:1px solid var(--linha);border-radius:99px;background:rgba(22,18,14,.7);transition:border-color var(--t-toque) var(--curva),background var(--t-toque) var(--curva)}
+.topo-d{display:flex;align-items:center;gap:.6rem}
+.lang{display:flex;font-family:var(--mono);font-size:var(--s-1);border:1px solid var(--linha);border-radius:99px;padding:.2rem;background:rgba(22,18,14,.7)}
+.lang a{padding:.35rem .6rem;border-radius:99px;color:var(--nevoa)}
+.lang a[aria-current]{background:var(--tinta);color:var(--fon)}
+.tel{font-family:var(--mono);font-size:var(--s-1);padding:.55rem 1rem;border:1px solid var(--linha);border-radius:99px;background:rgba(22,18,14,.7);transition:border-color var(--t-toque) var(--curva),background var(--t-toque) var(--curva),color var(--t-toque)}
 .tel:hover{border-color:var(--ambar);background:var(--ambar);color:var(--fon)}
+@media(max-width:420px){.marca{font-size:.9rem;letter-spacing:.16em}.tel{padding:.5rem .7rem;font-size:.72rem}.lang a{padding:.3rem .45rem}}
 
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:6rem var(--lado) 4rem;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;z-index:-2;width:min(90vmax,1300px);aspect-ratio:1;left:58%;top:52%;translate:-50% -50%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(244,183,64,.34),rgba(192,106,38,.14) 45%,transparent 72%)}
+/* ── кнопки ── */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:99px;background:var(--ambar);color:var(--fon);font-weight:800;position:relative;overflow:hidden;isolation:isolate;
+  transition:transform var(--t-toque) var(--curva),box-shadow var(--t-toque) var(--curva)}
+.btn i{font-style:normal;transition:transform var(--t-toque) var(--curva)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px -10px rgba(244,183,64,.75)}
+.btn:hover i{transform:translateX(4px)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:brilho 3.6s var(--curva) infinite}
+@keyframes brilho{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn.vazio{background:none;color:var(--tinta);border:1px solid var(--linha)}
+.btn.vazio::after{display:none}
+.btn.vazio:hover{border-color:var(--ambar);box-shadow:none}
+.btn.pequeno{padding:.75rem 1.15rem;font-size:.95rem;margin-top:1rem;justify-self:start}
+
+/* ── ціна ── */
+.preco{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .7rem;margin:.9rem 0 .2rem}
+.preco s{color:var(--nevoa);font-size:var(--s0);text-decoration-color:var(--natal);text-decoration-thickness:2px}
+.preco strong{font-size:var(--s2);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--tinta);font-variant-numeric:tabular-nums}
+.preco.grande strong{font-size:var(--s3);color:var(--ambar)}
+.poup{font-family:var(--mono);font-size:.72rem;font-weight:500;font-style:normal;color:#0d0b09;background:var(--verde);padding:.25rem .55rem;border-radius:99px;align-self:center;animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 6px rgba(95,211,141,0)}0%{box-shadow:0 0 0 0 rgba(95,211,141,.55)}}
+.presente{font-size:var(--s-1);color:var(--ambar);margin-bottom:.9rem}
+.tag{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:var(--natal);color:#fff;padding:.2rem .55rem;border-radius:99px;margin-left:.5rem;vertical-align:middle}
+
+/* ── hero ── */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:calc(5.5rem + var(--promo)) var(--lado) 4rem;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-2;width:min(90vmax,1300px);aspect-ratio:1;left:60%;top:52%;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(244,183,64,.36),rgba(192,106,38,.14) 45%,transparent 72%)}
 .hero-marca{position:absolute;z-index:-1;left:50%;bottom:-.12em;translate:-50% 0;font-size:clamp(6rem,26vw,26rem);font-weight:800;letter-spacing:-.06em;line-height:.8;
   color:transparent;-webkit-text-stroke:1px rgba(243,237,226,.13);white-space:nowrap;user-select:none}
+.neve{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.neve i{position:absolute;top:-2%;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.55;animation:neve linear infinite}
+@keyframes neve{to{transform:translate3d(var(--dx,20px),105svh,0)}}
 .hero-in{display:grid;gap:2rem;align-items:center}
-.hero h1{font-size:var(--s3);line-height:.98;letter-spacing:-.045em;font-weight:700;max-width:11ch}
+.hero h1{font-size:var(--s3);line-height:.98;letter-spacing:-.045em;font-weight:800;max-width:12ch}
 .hero h1 em{font-style:normal;color:var(--ambar)}
-.hero p{color:var(--nevoa);font-size:var(--s1);line-height:1.35;max-width:26ch;margin-top:1.2rem}
-.acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:99px;background:var(--ambar);color:var(--fon);font-weight:700;
-  transition:transform var(--t-toque) var(--curva),box-shadow var(--t-toque) var(--curva)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(244,183,64,.7)}
-.btn.vazio{background:none;color:var(--tinta);border:1px solid var(--linha)}
-.hero-maq{position:relative;justify-self:center;width:min(100%,470px)}
+.hero p.lead{color:var(--nevoa);font-size:var(--s1);line-height:1.35;max-width:28ch;margin-top:1.2rem}
+.desde{display:inline-flex;align-items:baseline;gap:.5rem;margin-top:1.4rem;font-family:var(--mono);color:var(--nevoa)}
+.desde b{font-family:Manrope;font-size:var(--s2);font-weight:800;color:var(--tinta);letter-spacing:-.04em}
+.acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.6rem}
+.chips li{font-family:var(--mono);font-size:.72rem;border:1px solid var(--linha);border-radius:99px;padding:.3rem .7rem;color:var(--nevoa)}
+.chips li::before{content:"✓ ";color:var(--verde)}
+.hero-maq{position:relative;justify-self:center;width:min(100%,480px)}
 .hero-maq img{width:100%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.65));animation:flutua 6s ease-in-out infinite}
 @keyframes flutua{50%{transform:translateY(-14px)}}
-.hero-maq figcaption{position:absolute;right:0;bottom:8%;font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa);text-align:right;line-height:1.4}
-.hero-maq figcaption b{display:block;color:var(--ambar);font-size:var(--s2);font-family:Manrope;font-weight:300;letter-spacing:-.04em;line-height:1}
+.selo{position:absolute;right:2%;top:6%;width:clamp(6.5rem,12vw,8.5rem);aspect-ratio:1;border-radius:50%;background:var(--natal);color:#fff;display:grid;place-content:center;text-align:center;
+  font-weight:800;line-height:1;rotate:12deg;box-shadow:0 18px 40px -12px rgba(224,64,58,.8);animation:selo 4s ease-in-out infinite}
+.selo b{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.05em}
+.selo span{font-family:var(--mono);font-size:.66rem;font-weight:500;margin-top:.3rem}
+@keyframes selo{50%{rotate:4deg;scale:1.05}}
 .desce{position:absolute;left:var(--lado);bottom:1.4rem;font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa);display:flex;gap:.6rem;align-items:center}
 .desce i{width:1px;height:2.2rem;background:linear-gradient(var(--ambar),transparent);animation:desce 2s var(--curva) infinite}
 @keyframes desce{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(min-width:900px){.hero-in{grid-template-columns:1fr 1.1fr}}
+@media(min-width:900px){.hero-in{grid-template-columns:1fr 1.05fr}}
+@media(max-width:899px){
+  .hero{padding:calc(4.4rem + var(--promo)) var(--lado) 3.5rem;align-items:start}
+  .hero-in{gap:.4rem}
+  .hero-maq{order:-1;width:min(70%,320px)}
+  .hero p.lead,.chips{display:none}
+  .desde{margin-top:.8rem}
+  .acoes{margin-top:1rem;gap:.5rem}
+  .acoes .btn{padding:.85rem 1.1rem;font-size:.95rem}
+  .hero::before{left:50%;top:32%}
+  .selo{right:-6%;top:0}
+}
 
-/* бігуча стрічка */
-.faixa{background:var(--ambar);color:var(--fon);overflow:hidden;transform:rotate(-2deg) scale(1.04);margin:2rem 0;padding:.9rem 0}
+/* ── бігуча стрічка ── */
+.faixa{background:var(--ambar);color:var(--fon);overflow:hidden;transform:rotate(-2deg) scale(1.04);margin:1rem 0;padding:.9rem 0}
 .faixa__trilho{display:flex;width:max-content;animation:faixa 38s linear infinite}
 .faixa span{font-weight:800;font-size:var(--s1);letter-spacing:-.02em;white-space:nowrap;padding:0 1.4rem}
 .faixa i{font-style:normal;align-self:center}
 @keyframes faixa{to{transform:translateX(-50%)}}
 
-/* розділи */
-.cap{position:relative;padding-top:clamp(4rem,10vw,8rem)}
-.cap-cab{padding:0 var(--lado);display:grid;gap:.4rem;margin-bottom:clamp(1rem,4vw,3rem)}
-.cap-cab span{font-family:var(--mono);color:var(--ambar);font-size:var(--s-1)}
-.cap-cab h2{font-size:var(--s4);font-weight:800;letter-spacing:-.06em;line-height:.85}
-.cap-cab p{color:var(--nevoa);font-size:var(--s1)}
-
-/* слайд товару */
-.slide{position:relative;display:grid;gap:1.5rem;padding:clamp(2rem,6vw,4rem) var(--lado);min-height:min(100svh,920px);align-items:center;border-top:1px solid var(--linha)}
-.maq{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:620px;justify-self:center;will-change:transform}
-.maq::before{content:"";position:absolute;inset:8%;border-radius:50%;z-index:-1;
-  background:radial-gradient(closest-side,rgba(244,183,64,.28),rgba(192,106,38,.1) 55%,transparent 75%)}
-.maq::after{content:"";position:absolute;left:18%;right:18%;bottom:9%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);z-index:-1}
-.maq img{width:82%;max-height:82%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
-.maq .vazio{font-size:clamp(5rem,16vw,13rem);font-weight:200;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.5px var(--ambar);font-variant-numeric:tabular-nums}
-.idx{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
-.info h3{font-size:var(--s1);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:.8rem}
-.tipo{color:var(--nevoa);font-size:var(--s-1);margin-top:.3rem}
-.num{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .6rem;margin:1.2rem 0 .8rem}
-.num strong{font-size:var(--s4);font-weight:200;letter-spacing:-.06em;line-height:.85;color:var(--ambar);font-variant-numeric:tabular-nums}
-.num span{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
-.desc{max-width:34ch;margin-bottom:1.6rem}
-.ficha{font-family:var(--mono);font-size:var(--s-1)}
-.ficha-t{color:var(--ambar);text-transform:uppercase;letter-spacing:.14em;padding-bottom:.8rem;border-bottom:1px solid var(--tinta)}
-.ficha ul{list-style:none}
-.ficha li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--linha)}
-.ficha li span:first-child{color:var(--nevoa)}
-.ficha li span:last-child{text-align:right}
-@media(min-width:1000px){
-  .slide{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.95fr);gap:clamp(1.5rem,3vw,3rem)}
-}
-@media(max-width:999px){.maq{order:-1;max-width:440px}}
-
-/* відео */
-.videos-sec{padding:clamp(4rem,10vw,8rem) var(--lado) 2rem}
-.videos-sec h2{font-size:var(--s2);font-weight:800;letter-spacing:-.04em;line-height:1}
-.videos-sec h2 a{color:var(--ambar)}
-.videos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(12rem,1fr);gap:.8rem;overflow-x:auto;scrollbar-width:none;margin-top:2rem;scroll-snap-type:x mandatory}
+/* ── відео ── */
+.videos-top{padding:1rem var(--lado) 0}
+.videos-top h2{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa);font-weight:400;text-transform:uppercase;letter-spacing:.14em;margin-bottom:.8rem;text-align:center}
+.videos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(11rem,250px);justify-content:center;gap:.8rem;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
 .videos::-webkit-scrollbar{display:none}
+@media(max-width:1100px){.videos{justify-content:start}}
 .video{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:var(--fon2);scroll-snap-align:start;color:#fff}
-.video img{width:100%;height:100%;object-fit:cover;transition:transform var(--t-entra) var(--curva)}
-.video:hover img{transform:scale(1.05)}
+.video img{width:100%;height:100%;object-fit:cover;animation:kb 7s ease-in-out infinite alternate}
+.video:nth-child(2) img{animation-delay:-2s}.video:nth-child(3) img{animation-delay:-4s}.video:nth-child(4) img{animation-delay:-6s}
+@keyframes kb{to{transform:scale(1.12) translateY(-3%)}}
 .video::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.85))}
 .video b{position:absolute;left:.9rem;right:.9rem;bottom:.9rem;z-index:1;font-weight:600;line-height:1.25}
 .video i{position:absolute;top:.8rem;left:.8rem;z-index:1;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--ambar);display:grid;place-items:center}
 .video i::before{content:"";border-left:.7rem solid var(--fon);border-top:.42rem solid transparent;border-bottom:.42rem solid transparent;margin-left:.18rem}
+.video .rec{position:absolute;top:1rem;right:.9rem;z-index:1;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--fon);background:var(--ambar);padding:.2rem .5rem;border-radius:99px}
 
-/* контакт */
-.fim{position:relative;overflow:hidden;padding:clamp(5rem,12vw,10rem) var(--lado) 7rem;text-align:center;isolation:isolate}
-.fim::before{content:"";position:absolute;z-index:-1;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,rgba(244,183,64,.3),transparent 70%)}
-.fim p{font-family:var(--mono);color:var(--nevoa);font-size:var(--s-1);text-transform:uppercase;letter-spacing:.16em}
-.fim h2{font-size:var(--s3);font-weight:800;letter-spacing:-.05em;line-height:1;margin:1rem auto 0;max-width:14ch}
-.fim .grande{display:inline-block;margin-top:2rem;font-size:clamp(2.4rem,9vw,7.5rem);font-weight:800;letter-spacing:-.05em;color:var(--ambar);font-variant-numeric:tabular-nums;line-height:1;transition:transform var(--t-toque) var(--curva)}
-.fim .grande:hover{transform:scale(1.03)}
-.fim ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem 2rem;margin-top:2.5rem;color:var(--nevoa)}
+/* ── розділи ── */
+.cap{position:relative;padding-top:clamp(2.5rem,5vw,4rem)}
+.cap-cab{padding:0 var(--lado);display:grid;gap:.4rem;margin-bottom:clamp(.5rem,2vw,1.5rem)}
+.cap-cab span{font-family:var(--mono);color:var(--ambar);font-size:var(--s-1);text-transform:uppercase;letter-spacing:.12em}
+.cap-cab h2{font-size:var(--s4);font-weight:800;letter-spacing:-.06em;line-height:.85}
+.kits-sec .cap-cab h2{font-size:var(--s2);line-height:1;letter-spacing:-.04em;max-width:18ch}
+.cap-cab p{color:var(--nevoa);font-size:var(--s1)}
+
+/* ── слайд товару ── */
+.slide{position:relative;display:grid;gap:1.5rem;padding:clamp(1.2rem,3vw,2.2rem) var(--lado);align-items:center;border-top:1px solid var(--linha)}
+.maq{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:520px;justify-self:center;will-change:transform}
+.maq::before{content:"";position:absolute;inset:8%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(244,183,64,.28),rgba(192,106,38,.1) 55%,transparent 75%)}
+.maq::after{content:"";position:absolute;left:18%;right:18%;bottom:9%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);z-index:-1}
+.maq img{width:82%;max-height:82%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.idx{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
+.info h3{font-size:var(--s2);font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:.7rem;max-width:14ch}
+.tipo{color:var(--nevoa);font-size:var(--s-1);margin-top:.5rem;font-family:var(--mono)}
+.desc{max-width:34ch;margin-bottom:1.4rem;color:var(--tinta)}
+.ficha{font-family:var(--mono);font-size:var(--s-1)}
+.ficha-t{color:var(--ambar);text-transform:uppercase;letter-spacing:.14em;padding-bottom:.8rem;border-bottom:1px solid var(--tinta);list-style:none;cursor:pointer;display:flex;justify-content:space-between}
+.ficha-t::-webkit-details-marker{display:none}
+.ficha-t::after{content:"+";font-size:1.1em;line-height:1;transition:transform var(--t-toque) var(--curva)}
+.ficha[open] .ficha-t::after{transform:rotate(45deg)}
+.ficha ul{list-style:none}
+.ficha li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--linha)}
+.ficha li span:first-child{color:var(--nevoa)}
+.ficha li span:last-child{text-align:right}
+@media(min-width:1000px){.slide{grid-template-columns:minmax(0,1.05fr) minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(1.5rem,3vw,3rem)}}
+@media(max-width:999px){
+  .maq{order:-1;max-width:360px;aspect-ratio:4/3}
+  .slide{gap:.4rem;padding-top:2.2rem;padding-bottom:2.2rem}
+  .desc{margin-bottom:1rem}
+}
+
+/* ── «рахуйте самі»: число росте зі скролом ── */
+.turno{position:relative;height:260svh;margin-top:2rem;border-top:1px solid var(--linha)}
+.turno-palco{position:sticky;top:0;height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:calc(4rem + var(--promo)) var(--lado) 3rem;overflow:hidden;isolation:isolate}
+.turno-palco::before{content:"";position:absolute;inset:auto -30% -50%;height:110%;z-index:-1;background:radial-gradient(closest-side,rgba(244,183,64,.22),transparent 70%)}
+.kick{font-family:var(--mono);color:var(--ambar);font-size:var(--s-1);text-transform:uppercase;letter-spacing:.16em}
+.turno-num strong{display:block;font-size:clamp(3.6rem,15vw,15rem);font-weight:800;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums;margin:.6rem 0 1.2rem;
+  background:linear-gradient(180deg,var(--tinta),var(--ambar));-webkit-background-clip:text;background-clip:text;color:transparent}
+.turno-passos{list-style:none;display:flex;gap:clamp(.6rem,3vw,2.5rem);flex-wrap:wrap;justify-content:center}
+.turno-passos li{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa);opacity:.45;transition:opacity var(--t-entra) var(--curva),transform var(--t-entra) var(--curva);display:grid;gap:.2rem}
+.turno-passos li b{font-family:Manrope;font-size:var(--s1);color:var(--tinta);font-weight:700}
+.turno-passos li.on{opacity:1;transform:translateY(-4px)}
+.turno-passos li.on b{color:var(--ambar)}
+.turno-barra{width:min(520px,80vw);height:3px;background:var(--linha);border-radius:3px;margin-top:2rem;overflow:hidden}
+.turno-barra i{display:block;height:100%;background:var(--ambar);transform-origin:left;transform:scaleX(0)}
+.turno-nota{margin-top:1rem;font-size:.75rem;color:var(--nevoa);max-width:44ch}
+
+/* ── карусель пакування ── */
+.cap-pista{padding-top:0}
+.pista-palco{padding-top:clamp(2.5rem,5vw,4rem)}
+.pista-janela{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--lado),#000 calc(100% - var(--lado)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--lado),#000 calc(100% - var(--lado)),transparent)}
+.pista{display:flex;gap:1.2rem;padding:0 var(--lado) 1rem;width:max-content;will-change:transform}
+.carta{width:min(80vw,400px);flex:none;background:var(--fon2);border:1px solid var(--linha);border-radius:22px;padding:1.3rem;display:grid;align-content:start;transition:border-color var(--t-toque) var(--curva),transform var(--t-toque) var(--curva)}
+.carta:hover{border-color:rgba(244,183,64,.55);transform:translateY(-4px)}
+.carta-foto{position:relative;aspect-ratio:16/10;margin-bottom:.8rem}
+.carta-foto::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(244,183,64,.22),transparent 72%)}
+.carta-foto img{position:absolute;inset:0;margin:auto;max-width:86%;max-height:92%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 20px 26px rgba(0,0,0,.6));transition:transform var(--t-entra) var(--curva)}
+.carta-foto .tag{position:absolute;top:0;left:0;margin:0}
+.carta:hover .carta-foto img{transform:scale(1.06) rotate(-2deg)}
+.carta h3{font-size:var(--s1);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:.3rem}
+.carta .preco{margin-top:.6rem}
+.carta .presente{margin-bottom:.6rem}
+.mini{list-style:none;font-family:var(--mono);font-size:var(--s-1)}
+.mini li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-top:1px solid var(--linha)}
+.mini li span:first-child{color:var(--nevoa)}
+.pista-dica{padding:1rem var(--lado) 0;font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
+@media(min-width:1000px){
+  .cap-pista .pista-palco{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(3.5rem + var(--promo))}
+  .cap-pista .cap-cab{margin-bottom:1rem}
+  .carta{width:min(29vw,410px)}
+}
+@media(max-width:999px){.pista-janela{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pista-janela::-webkit-scrollbar{display:none}.carta{scroll-snap-align:center}}
+
+/* ── комплекти ── */
+.kits{display:grid;gap:1.2rem;padding:0 var(--lado)}
+@media(min-width:900px){.kits{grid-template-columns:1fr 1fr}}
+.kit{position:relative;border-radius:26px;padding:clamp(1.3rem,3vw,2.2rem);background:linear-gradient(160deg,var(--fon3),var(--fon2));border:1px solid var(--linha);display:grid;align-content:start;overflow:hidden;isolation:isolate}
+.kit::before{content:"";position:absolute;z-index:-1;width:70%;aspect-ratio:1;right:-20%;top:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(244,183,64,.25),transparent 70%)}
+.kit-pro{border-color:rgba(244,183,64,.45)}
+.kit-k{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
+.kit h3{font-size:var(--s2);font-weight:800;letter-spacing:-.04em;line-height:1;margin:.3rem 0 1rem}
+.kit ul{list-style:none;display:grid;gap:.4rem;margin-bottom:1.2rem}
+.kit li{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:.8rem;padding:.35rem 0;border-bottom:1px solid var(--linha);font-size:var(--s-1)}
+.kit li img{width:3rem;height:2.4rem;object-fit:contain}
+.kit li em{font-style:normal;font-family:var(--mono);color:var(--nevoa)}
+.kit-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:1.2rem}
+.kit-p span{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa);flex-basis:100%}
+.kit-p s{text-decoration-color:var(--natal);text-decoration-thickness:2px}
+.kit-p strong{font-size:var(--s3);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--ambar);font-variant-numeric:tabular-nums}
+.kit .btn{justify-self:start}
+.rolo{display:block;width:2.4rem;height:2.4rem;border-radius:50%;background:radial-gradient(circle,var(--fon) 22%,#cfd6dc 24%,#8e989f 60%,#e9eef1 62%,#b3bcc2 100%);box-shadow:0 6px 12px rgba(0,0,0,.5);margin:auto}
+
+/* ── матеріали ── */
+.mats{display:grid;gap:1px;background:var(--linha);margin:0 var(--lado);border:1px solid var(--linha);border-radius:18px;overflow:hidden}
+.mat{background:var(--fon);padding:clamp(1.4rem,3vw,2.2rem);display:grid;align-content:start;gap:.3rem}
+.mat .rolo{width:4rem;height:4rem;margin:0 0 .6rem}
+.mat h3{font-size:var(--s1);font-weight:700;letter-spacing:-.02em}
+.mat p{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
+.mat .preco strong{font-size:var(--s2)}
+@media(min-width:760px){.mats{grid-template-columns:repeat(3,1fr)}}
+
+/* ── чому ми + питання ── */
+.porque{padding:clamp(3rem,7vw,6rem) var(--lado) 0}
+.porque ul{list-style:none;display:grid;gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:18px;overflow:hidden;margin-top:1.2rem}
+@media(min-width:760px){.porque ul{grid-template-columns:repeat(4,1fr)}}
+.porque li{background:var(--fon);padding:1.6rem;display:grid;gap:.4rem;align-content:start}
+.porque li i{font-style:normal;width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;background:var(--ambar);color:var(--fon);font-weight:800;font-size:1.1rem}
+.porque li b{font-size:var(--s1);letter-spacing:-.02em;margin-top:.5rem}
+.porque li span{color:var(--nevoa);font-size:var(--s-1)}
+.faq{padding:clamp(3rem,6vw,5rem) var(--lado) 0;max-width:900px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;padding:1.1rem 0;font-weight:700;font-size:var(--s1);display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ambar);transition:transform var(--t-toque) var(--curva)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--nevoa);padding-bottom:1.2rem;max-width:60ch}
+
+/* ── фінал ── */
+.fim{position:relative;overflow:hidden;padding:clamp(4rem,9vw,7rem) var(--lado) 6rem;text-align:center;isolation:isolate}
+.fim::before{content:"";position:absolute;z-index:-1;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,rgba(224,64,58,.28),rgba(244,183,64,.15) 50%,transparent 72%)}
+.fim .kick{display:block}
+.fim h2{font-size:var(--s2);font-weight:800;letter-spacing:-.04em;line-height:1;margin:1rem auto 0;max-width:18ch}
+.relogio{display:flex;justify-content:center;gap:clamp(.4rem,2vw,1rem);margin-top:1.6rem}
+.relogio div{min-width:clamp(4rem,12vw,7rem);padding:.8rem .5rem;border-radius:16px;background:var(--fon2);border:1px solid var(--linha)}
+.relogio b{display:block;font-size:clamp(2rem,6vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--ambar);font-variant-numeric:tabular-nums}
+.relogio span{font-family:var(--mono);font-size:.72rem;color:var(--nevoa)}
+.fim .acoes{justify-content:center;margin-top:2rem}
+.fim .grande{display:inline-block;margin-top:1.6rem;font-size:clamp(2rem,7vw,5rem);font-weight:800;letter-spacing:-.05em;color:var(--tinta);font-variant-numeric:tabular-nums;line-height:1}
+.fim ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem 2rem;margin-top:2rem;color:var(--nevoa)}
 .fim ul a:hover{color:var(--tinta)}
-.rodape{padding:1.5rem var(--lado) 6rem;border-top:1px solid var(--linha);color:var(--nevoa);font-size:var(--s-1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.rodape{padding:1.5rem var(--lado) 7rem;border-top:1px solid var(--linha);color:var(--nevoa);font-size:var(--s-1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 
-/* таблетка-навігація знизу (як у Seasats) */
+/* ── навігація-таблетка (ПК) і кнопка замовлення (телефон) ── */
 .pilula{position:fixed;z-index:11;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));translate:-50% 140%;display:flex;gap:.2rem;padding:.3rem;border-radius:99px;
-  background:rgba(22,18,14,.88);border:1px solid var(--linha);transition:translate var(--t-entra) var(--curva);max-width:calc(100vw - 1.5rem);overflow-x:auto;scrollbar-width:none}
+  background:rgba(22,18,14,.9);border:1px solid var(--linha);transition:translate var(--t-entra) var(--curva);max-width:calc(100vw - 1.5rem);overflow-x:auto;scrollbar-width:none;backdrop-filter:blur(8px)}
 .pilula::-webkit-scrollbar{display:none}
 .pilula.on{translate:-50% 0}
 .pilula a{flex:none;font-family:var(--mono);font-size:var(--s-1);padding:.55rem .95rem;border-radius:99px;color:var(--nevoa);transition:background var(--t-toque) var(--curva),color var(--t-toque) var(--curva)}
 .pilula a.ativa{background:var(--ambar);color:var(--fon)}
 .pilula b{position:absolute;left:1.2rem;right:1.2rem;bottom:0;height:2px;background:var(--ambar);transform-origin:left;transform:scaleX(0);border-radius:2px}
-
-/* 3 секунди: на телефоні коротко */
-.slide{min-height:min(84svh,860px)}
-.ficha-t{list-style:none;cursor:pointer;display:flex;justify-content:space-between}
-.ficha-t::-webkit-details-marker{display:none}
-.ficha-t::after{content:"+";font-size:1.1em;line-height:1;transition:transform var(--t-toque) var(--curva)}
-.ficha[open] .ficha-t::after{transform:rotate(45deg)}
-@media(max-width:999px){
-  .slide{min-height:0;gap:.6rem;padding-top:2.4rem;padding-bottom:2.4rem}
-  .maq{aspect-ratio:4/3;max-width:380px}
-  .num{margin:.6rem 0 .4rem}
-  .desc{margin-bottom:1rem}
-  .info{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:end}
-  .info>*{grid-column:1/-1}
-  .info .btn{grid-column:1/-1;justify-self:start}
-  .cap{padding-top:3.5rem}
-}
-.mats{display:grid;gap:1px;background:var(--linha);margin:0 var(--lado);border:1px solid var(--linha);border-radius:18px;overflow:hidden}
-.mat{background:var(--fon);padding:clamp(1.4rem,3vw,2.4rem);display:grid;gap:.3rem}
-.mat b{font-size:var(--s4);font-weight:200;letter-spacing:-.06em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--ambar);font-variant-numeric:tabular-nums}
-.mat-u{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
-.mat h3{font-size:var(--s1);font-weight:700;letter-spacing:-.02em;margin-top:.6rem}
-.mat p{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
-.mats-cta{padding:2rem var(--lado) 0}
-@media(min-width:760px){.mats{grid-template-columns:repeat(3,1fr)}}
-
-/* відео одразу після hero: рухома картинка за 3 секунди */
-.videos-top{padding:1rem var(--lado) 0}
-.videos-top .videos{margin-top:0}
-.video .rec{position:absolute;top:1rem;right:.9rem;z-index:1;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--fon);background:var(--ambar);padding:.2rem .5rem;border-radius:99px}
-.video img{animation:kb 7s ease-in-out infinite alternate}
-.video:nth-child(2) img{animation-delay:-2s}.video:nth-child(3) img{animation-delay:-4s}.video:nth-child(4) img{animation-delay:-6s}
-@keyframes kb{to{transform:scale(1.12) translateY(-3%)}}
-@media(prefers-reduced-motion:reduce){.video img{animation:none}}
-
-@media(max-width:899px){
-  .hero{min-height:100svh;padding:4.5rem var(--lado) 3.5rem;align-items:start}
-  .hero-in{gap:.5rem}
-  .hero-maq{order:-1;width:min(72%,340px)}
-  .hero p{display:none}
-  .acoes{margin-top:1.4rem;gap:.5rem}
-  .acoes .btn{padding:.85rem 1.1rem;font-size:.95rem}
-  .hero::before{left:50%;top:32%}
+.barra-tel{display:none}
+@media(max-width:760px){
+  .pilula{display:none}
+  .barra-tel{position:fixed;z-index:11;left:.6rem;right:.6rem;bottom:max(.6rem,env(safe-area-inset-bottom));display:flex;gap:.5rem;translate:0 160%;transition:translate var(--t-entra) var(--curva)}
+  .barra-tel.on{translate:0 0}
+  .barra-tel .btn{flex:1;justify-content:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.8)}
+  .barra-tel .btn.vazio{flex:none;background:rgba(22,18,14,.95)}
 }
 
-/* гільза-підпис: народжується в hero, летить у кут і наповнюється тютюном зі скролом */
-.hero-gilza{position:absolute;left:var(--lado);right:42%;bottom:12%;aspect-ratio:10/1;rotate:-6deg;pointer-events:none}
-.gilza{position:fixed;z-index:9;left:var(--lado);bottom:1.4rem;width:190px;aspect-ratio:10/1;transform-origin:0 0;pointer-events:none;will-change:transform}
-.gilza-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
-.gilza-fill{transform-box:fill-box;transform-origin:left;transform:scaleX(0)}
-.hud{position:fixed;z-index:9;left:calc(var(--lado) + 205px);bottom:1.25rem;font-family:var(--mono);font-size:var(--s-1);line-height:1.25;opacity:0;transition:opacity var(--t-entra) var(--curva);pointer-events:none}
-.hud.on{opacity:1}
-.hud b{display:block;color:var(--ambar);font-size:1.15rem;font-weight:500;font-variant-numeric:tabular-nums}
-.hud span{color:var(--nevoa)}
-.hud i{font-style:normal;color:var(--tinta);font-variant-numeric:tabular-nums}
-.fim-zmina{margin-top:1.2rem;text-transform:none!important;letter-spacing:0!important;font-size:var(--s0)!important}
-@media(max-width:999px){
-  .hero-gilza{left:var(--lado);right:var(--lado);bottom:9%}
-  .gilza{bottom:auto;top:4.1rem;width:120px}
-  .hud{bottom:auto;top:3.85rem;left:calc(var(--lado) + 132px);font-size:.7rem}
-  .hud b{font-size:.9rem}
-}
-@media(max-width:899px){.hero-gilza{bottom:13%}}
+/* ── вікно замовлення ── */
+.folha{position:fixed;inset:0;z-index:50;display:grid;align-items:end;justify-items:center;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity var(--t-toque) var(--curva)}
+.folha.on{opacity:1;pointer-events:auto}
+.folha-in{width:min(100%,460px);background:var(--fon2);border:1px solid var(--linha);border-radius:24px 24px 0 0;padding:1.6rem var(--lado) calc(1.6rem + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform var(--t-entra) var(--curva)}
+.folha.on .folha-in{transform:none}
+@media(min-width:761px){.folha{align-items:center}.folha-in{border-radius:24px;padding:2rem}}
+.folha h3{font-size:var(--s1);letter-spacing:-.02em}
+.folha .item{color:var(--ambar);font-weight:700;margin-top:.3rem}
+.folha .ok{font-family:var(--mono);font-size:.72rem;color:var(--verde);margin-top:.6rem;min-height:1.2em}
+.folha .opcoes{display:grid;gap:.5rem;margin-top:1.2rem}
+.folha .opcoes a{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-radius:16px;border:1px solid var(--linha);font-weight:700;transition:border-color var(--t-toque),background var(--t-toque)}
+.folha .opcoes a:hover{border-color:var(--ambar);background:rgba(244,183,64,.08)}
+.folha .opcoes a span{font-family:var(--mono);font-size:.72rem;color:var(--nevoa);font-weight:400}
+.folha .fecha{margin-top:1rem;font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
 
-/* «карусель»: машини їдуть убік, поки гортаєш униз */
-.cap-pista{padding-top:0}
-.pista-palco{padding-top:clamp(4rem,10vw,8rem)}
-.pista-janela{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--lado),#000 calc(100% - var(--lado)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--lado),#000 calc(100% - var(--lado)),transparent)}
-.pista{display:flex;gap:1.2rem;padding:0 var(--lado) 1rem;width:max-content;will-change:transform}
-.carta{width:min(78vw,420px);flex:none;background:var(--fon2);border:1px solid var(--linha);border-radius:22px;padding:1.4rem;display:grid;align-content:start;gap:.2rem;transition:border-color var(--t-toque) var(--curva)}
-.carta:hover{border-color:rgba(244,183,64,.5)}
-.carta-foto{position:relative;aspect-ratio:4/3;display:grid;place-items:center;margin-bottom:.8rem}
-.carta-foto::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(244,183,64,.22),transparent 72%)}
-.carta-foto img{position:relative;max-width:86%;max-height:92%;object-fit:contain;filter:drop-shadow(0 20px 26px rgba(0,0,0,.6));transition:transform var(--t-entra) var(--curva)}
-.carta:hover .carta-foto img{transform:scale(1.05) rotate(-2deg)}
-.carta h3{font-size:var(--s1);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:.4rem}
-.carta .num{margin:.6rem 0}
-.carta .num strong{font-size:var(--s3)}
-.mini{list-style:none;font-family:var(--mono);font-size:var(--s-1)}
-.mini li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px solid var(--linha)}
-.mini li span:first-child{color:var(--nevoa)}
-.pista-dica{padding:1rem var(--lado) 0;font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
-@media(min-width:1000px){
-  .cap-pista .pista-palco{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:4rem}
-  .cap-pista .cap-cab{margin-bottom:1.5rem}
-  .carta{width:min(30vw,440px)}
-  .carta-foto{aspect-ratio:16/10}
-}
-@media(max-width:999px){
-  .pista-janela{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .pista-janela::-webkit-scrollbar{display:none}
-  .carta{scroll-snap-align:center}
-}
-
-/* менше порожнечі + виправлення */
-.cap{padding-top:clamp(2.5rem,5vw,4rem)}
-.cap-cab{margin-bottom:clamp(.5rem,2vw,1.5rem)}
-.slide{padding:clamp(1.2rem,3vw,2.2rem) var(--lado)}
-@media(min-width:1000px){.slide{min-height:0}.maq{max-width:520px}}
-.videos-top .videos{grid-auto-columns:minmax(11rem,250px);justify-content:center}
-.faixa{margin:1rem 0}
-.fim{padding:clamp(3.5rem,8vw,6rem) var(--lado) 5rem}
-.hero-gilza{left:52%;right:4%;bottom:7%;rotate:-4deg}
-.carta-foto img{position:absolute;inset:0;margin:auto;max-width:86%;max-height:92%;width:auto;height:auto}
-.hud{background:rgba(13,11,9,.82);padding:.35rem .7rem;border-radius:10px;border:1px solid var(--linha)}
-@media(max-width:899px){.hero-gilza{left:var(--lado);right:var(--lado);bottom:7%}.hero{padding-bottom:5.5rem}}
-
-.topo-d{display:flex;align-items:center;gap:.6rem}
-.lang{display:flex;font-family:var(--mono);font-size:var(--s-1);border:1px solid var(--linha);border-radius:99px;padding:.2rem;background:rgba(22,18,14,.7)}
-.lang a{padding:.35rem .6rem;border-radius:99px;color:var(--nevoa)}
-.lang a[aria-current]{background:var(--tinta);color:var(--fon)}
-@media(max-width:999px){
-  .gilza{top:auto;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.6rem);left:var(--lado);width:96px}
-  .hud{top:auto;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.25rem);left:calc(var(--lado) + 104px);padding:.2rem .5rem}
-  .hud b{font-size:.75rem;display:inline}.hud span{display:none}
-}
-@media(max-width:420px){.marca{font-size:.9rem;letter-spacing:.16em}.tel{padding:.5rem .7rem;font-size:.72rem}.lang a{padding:.3rem .45rem}}
-
-/* поява */
+/* ── поява ── */
 .entra{opacity:0;transform:translateY(30px);transition:opacity var(--t-entra) var(--curva),transform var(--t-entra) var(--curva)}
 .entra.vista{opacity:1;transform:none}
-.slide .ficha.entra{transition-delay:120ms}
 @media(prefers-reduced-motion:reduce){
   .entra{opacity:1;transform:none;transition:none}
-  .hero-maq img,.faixa__trilho,.desce i{animation:none}
+  .hero-maq img,.faixa__trilho,.desce i,.video img,.btn::after,.neve,.selo,.promo,.poup{animation:none}
+  .neve{display:none}
   .maq{will-change:auto}
+  .turno{height:auto}.turno-palco{position:static;height:auto;padding:4rem var(--lado)}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#nabyvannia">До товарів</a>
-
+<a class="promo" href="#nabyvannia" data-promo><span class="promo-t">🎄 Різдвяний розпродаж: −10% на всі машини + рулон плівки в подарунок</span><span class="promo-c"><em>до кінця</em> <b data-cd></b></span></a>
 <header class="topo">
   <a class="marca" href="#">TOBRI<b>X</b></a>
   <div class="topo-d"><nav class="lang" aria-label="Language"><a href="index.html" aria-current="page">UA</a><a href="en.html" hreflang="en">EN</a></nav><a class="tel" href="tel:+380932651714">093 265 17 14</a></div>
 </header>
 
 <main>
-<section class="hero" data-hora="08:00">
+<section class="hero">
+  <div class="neve" aria-hidden="true" data-neve></div>
   <div class="hero-marca" aria-hidden="true">TOBRIX</div>
   <div class="hero-in">
     <div>
-      <h1>Машини для <em>гільз</em>. До 9&nbsp;000 на годину</h1>
-      <p>Набивання, целофанатори, запайка, плівка. Продаж, обслуговування і ремонт.</p>
+      <h1>Машини для <em>гільз</em>. Ціни одразу на сайті</h1>
+      <p class="lead">Набивання до 9 000 шт/год, целофанатори, запайка, плівка. Продаж, сервіс і ремонт.</p>
+      <p class="desde">від <b>450 €</b></p>
       <div class="acoes">
-        <a class="btn" href="#nabyvannia">Дивитися машини</a>
-        <a class="btn vazio" href="tel:+380932651714">093 265 17 14</a>
+        <a class="btn" href="#nabyvannia">Дивитися ціни<i aria-hidden="true">↓</i></a>
+        <button class="btn vazio" type="button" data-pedido="" data-preco="">Замовити</button>
       </div>
+      <ul class="chips"><li>Ціни відкрито</li><li>Сервіс і ремонт</li><li>Запчастини в наявності</li><li>Відео реальних машин</li></ul>
     </div>
     <figure class="hero-maq">
-      <img src="img/cut/vacuum-filling-machine-electricity.webp" alt="Вакуумна набивна машина TOBRIX" fetchpriority="high">
+      <img src="img/cut/vacuum-filling-machine-electricity.webp" alt="TOBRIX" fetchpriority="high">
+      <div class="selo" data-selo aria-hidden="true"><b data-selo-pct></b><span>🎄 31.12</span></div>
     </figure>
   </div>
   <div class="desce" aria-hidden="true"><i></i>Гортайте</div>
 </section>
 
-<div class="faixa" aria-hidden="true"><div class="faixa__trilho"><span>9 000 шт/год</span><i>✦</i><span>5 600 шт/год</span><i>✦</i><span>900 пачок/год</span><i>✦</i><span>Нержавіюча сталь</span><i>✦</i><span>220 В</span><i>✦</i><span>Обслуговування і ремонт</span><i>✦</i><span>6 000 м стрічки</span><i>✦</i><span>Запчастини в наявності</span><i>✦</i><span>9 000 шт/год</span><i>✦</i><span>5 600 шт/год</span><i>✦</i><span>900 пачок/год</span><i>✦</i><span>Нержавіюча сталь</span><i>✦</i><span>220 В</span><i>✦</i><span>Обслуговування і ремонт</span><i>✦</i><span>6 000 м стрічки</span><i>✦</i><span>Запчастини в наявності</span><i>✦</i></div></div>
-<section class="videos-top" aria-label="Відео роботи"><div class="videos"><a class="video" href="https://www.youtube.com/shorts/8m4XbjEc7zs" target="_blank" rel="noopener">
+<div class="faixa" aria-hidden="true"><div class="faixa__trilho"><span>Ціни на сайті</span><i>✦</i><span>−10% до 31.12</span><i>✦</i><span>9 000 шт/год</span><i>✦</i><span>Нержавіюча сталь</span><i>✦</i><span>Сервіс і ремонт</span><i>✦</i><span>Запчастини в наявності</span><i>✦</i><span>🎁 Плівка в подарунок</span><i>✦</i><span>Ціни на сайті</span><i>✦</i><span>−10% до 31.12</span><i>✦</i><span>9 000 шт/год</span><i>✦</i><span>Нержавіюча сталь</span><i>✦</i><span>Сервіс і ремонт</span><i>✦</i><span>Запчастини в наявності</span><i>✦</i><span>🎁 Плівка в подарунок</span><i>✦</i></div></div>
+<section class="videos-top" aria-label="Машини в роботі"><h2>Машини в роботі</h2><div class="videos"><a class="video" href="https://www.youtube.com/shorts/8m4XbjEc7zs" target="_blank" rel="noopener">
       <img src="media/8m4XbjEc7zs-v.jpg" alt="" loading="lazy"><i></i><span class="rec">● TOBRIX</span><b>Набивання до 8000 шт/год</b></a><a class="video" href="https://www.youtube.com/shorts/W5ccOzmd4oE" target="_blank" rel="noopener">
       <img src="media/W5ccOzmd4oE-v.jpg" alt="" loading="lazy"><i></i><span class="rec">● TOBRIX</span><b>Целофанатор у роботі</b></a><a class="video" href="https://www.youtube.com/shorts/ajmGqmzQUH0" target="_blank" rel="noopener">
       <img src="media/ajmGqmzQUH0-v.jpg" alt="" loading="lazy"><i></i><span class="rec">● TOBRIX</span><b>Пакування гільз у пакети</b></a><a class="video" href="https://www.youtube.com/shorts/lWKtS33xzOQ" target="_blank" rel="noopener">
       <img src="media/lWKtS33xzOQ-v.jpg" alt="" loading="lazy"><i></i><span class="rec">● TOBRIX</span><b>Набивання 1800 шт/год</b></a></div></section>
 
-<section class="cap" id="nabyvannia" data-hora="09:00">
+<section class="cap" id="nabyvannia">
   <header class="cap-cab"><span>01</span><h2>Набивання</h2><p>Машини, що набивають гільзи тютюном</p></header>
   <article class="slide" data-cat="nabyvannia">
     <div class="info">
-      <p class="idx">01 / 08</p>
+      <p class="idx">01 / 08 <span class="tag">Найшвидша</span></p>
       <h3>Вакуумна набивна машина</h3>
-      <p class="tipo">Електрична · для великого обсягу</p>
-      <div class="num"><strong data-conta="9000" data-casas="0">9 000</strong><span>шт/год</span></div>
+      <p class="tipo">Електрична · для великого обсягу · 9 000 шт/год</p>
+      <div class="preco grande"><s>6 800 €</s><strong data-conta="6120" data-eur="0">6 120 €</strong><span class="poup">Економія 755 €</span></div><p class="presente">🎁 + рулон BOPP у подарунок</p>
       <p class="desc">Найшвидша в лінійці. Для великих партій.</p>
-      <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
+      <button class="btn" type="button" data-pedido="Вакуумна набивна машина" data-preco="6 120 €">Замовити зі знижкою<i aria-hidden="true">→</i></button>
     </div>
-    <div class="maq" data-par><img src="img/cut/vacuum-filling-machine-electricity.webp" alt="Вакуумна набивна машина" loading="eager" decoding="async"></div>
+    <div class="maq" data-par><img src="img/cut/vacuum-filling-machine-electricity.webp" alt="Вакуумна набивна машина" loading="lazy" decoding="async"></div>
     <details class="ficha" open>
       <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Продуктивність</span><span>до 9 000 шт/год</span></li><li><span>Гільза</span><span>king size, 8,0 мм</span></li><li><span>Привід</span><span>електричний</span></li><li><span>Система різу</span><span>алмазна</span></li><li><span>Ножі</span><span>термооброблена сталь</span></li><li><span>Основа</span><span>алюміній</span></li></ul>
@@ -322,96 +384,223 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opa
   </article>
   <article class="slide" data-cat="nabyvannia">
     <div class="info">
-      <p class="idx">02 / 08</p>
+      <p class="idx">02 / 08 <span class="tag">Хіт продажу</span></p>
       <h3>Набивна машина Nirvana</h3>
-      <p class="tipo">Механічна · гільзи king size</p>
-      <div class="num"><strong data-conta="5600" data-casas="0">5 600</strong><span>шт/год</span></div>
+      <p class="tipo">Механічна · гільзи king size · 5 600 шт/год</p>
+      <div class="preco grande"><s>3 550 €</s><strong data-conta="3195" data-eur="0">3 195 €</strong><span class="poup">Економія 430 €</span></div><p class="presente">🎁 + рулон BOPP у подарунок</p>
       <p class="desc">Механіка без компресора. Алмазний різ.</p>
-      <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
+      <button class="btn" type="button" data-pedido="Набивна машина Nirvana" data-preco="3 195 €">Замовити зі знижкою<i aria-hidden="true">→</i></button>
     </div>
     <div class="maq" data-par><img src="img/cut/filling-machine-nirvana.webp" alt="Набивна машина Nirvana" loading="lazy" decoding="async"></div>
     <details class="ficha" open>
       <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Продуктивність</span><span>до 5 600 шт/год</span></li><li><span>Гільза</span><span>king size, фільтр 8,0 мм</span></li><li><span>Система різу</span><span>алмазна</span></li><li><span>Ножі</span><span>термооброблена сталь</span></li><li><span>Основа</span><span>алюміній</span></li></ul>
     </details>
-  </article></section>
-<section class="cap cap-pista" id="tselofan" data-hora="11:00" data-pista-sec>
+  </article>
+<section class="turno" data-turno aria-label="Одна машина. Рахуйте самі">
+  <div class="turno-palco">
+    <p class="kick">Одна машина. Рахуйте самі</p>
+    <div class="turno-num"><strong data-turno-n>9 000</strong></div>
+    <ol class="turno-passos">
+      <li data-passo="0" class="on"><b>9 000</b>гільз за годину</li>
+      <li data-passo="1"><b>72 000</b>за зміну, 8 годин</li>
+      <li data-passo="2"><b>1 584 000</b>за місяць, 22 зміни</li>
+    </ol>
+    <div class="turno-barra"><i data-turno-b></i></div>
+    <p class="turno-nota">Вакуумна машина, максимальна продуктивність «до 9 000 шт/год».</p>
+  </div>
+</section></section>
+<section class="cap cap-pista" id="tselofan" data-pista-sec>
   <div class="pista-palco"><header class="cap-cab"><span>02</span><h2>Пакування</h2><p>Целофанатори та запайка плівки</p></header>
     <div class="pista-janela"><div class="pista" data-pista><article class="carta">
-      <div class="carta-foto"><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="Целофанатор напівавтоматичний" loading="lazy" decoding="async"></div>
+      <div class="carta-foto"><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="Целофанатор напівавтоматичний" loading="lazy" decoding="async"><span class="tag">Хіт продажу</span></div>
       <p class="idx">03 / 08 · Інтегрована модель · загортання країв</p>
       <h3>Целофанатор напівавтоматичний</h3>
-      <div class="num"><strong data-conta="900" data-casas="0">900</strong><span>пачок/год</span></div>
-      <ul class="mini"><li><span>Продуктивність</span><span>900 пачок/год</span></li><li><span>Тип</span><span>напівавтомат</span></li><li><span>Живлення</span><span>220 В</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li></ul>
+      <div class="preco"><s>1 500 €</s><strong data-conta="1350" data-eur="0">1 350 €</strong><span class="poup">Економія 225 €</span></div><p class="presente">🎁 + рулон BOPP у подарунок</p>
+      <ul class="mini"><li><span>Продуктивність</span><span>900 пачок/год</span></li><li><span>Тип</span><span>напівавтомат</span></li><li><span>Живлення</span><span>220 В</span></li></ul>
+      <button class="btn pequeno" type="button" data-pedido="Целофанатор напівавтоматичний" data-preco="1 350 €">Замовити зі знижкою<i aria-hidden="true">→</i></button>
     </article><article class="carta">
       <div class="carta-foto"><img src="img/cut/packaging-machine-cellophane-premium-model.webp" alt="Целофанатор Premium" loading="lazy" decoding="async"></div>
       <p class="idx">04 / 08 · Конвертного типу · ручне пакування</p>
       <h3>Целофанатор Premium</h3>
-      <div class="num"><strong data-conta="19" data-casas="0">19</strong><span>кг</span></div>
-      <ul class="mini"><li><span>Тип</span><span>конвертний, ручний</span></li><li><span>Вали</span><span>алюміній</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li><li><span>Живлення</span><span>220 В</span></li></ul>
+      <div class="preco"><s>1 100 €</s><strong data-conta="990" data-eur="0">990 €</strong><span class="poup">Економія 185 €</span></div><p class="presente">🎁 + рулон BOPP у подарунок</p>
+      <ul class="mini"><li><span>Тип</span><span>конвертний, ручний</span></li><li><span>Вали</span><span>алюміній</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li></ul>
+      <button class="btn pequeno" type="button" data-pedido="Целофанатор Premium" data-preco="990 €">Замовити зі знижкою<i aria-hidden="true">→</i></button>
     </article><article class="carta">
       <div class="carta-foto"><img src="img/cut/semi-automatic-packaging-machine.webp" alt="Пакувальна машина напівавтомат" loading="lazy" decoding="async"></div>
       <p class="idx">05 / 08 · Для пачок і коробок</p>
       <h3>Пакувальна машина напівавтомат</h3>
-      <div class="num"><strong data-conta="45" data-casas="0">45</strong><span>кг</span></div>
-      <ul class="mini"><li><span>Тип</span><span>напівавтомат</span></li><li><span>Живлення</span><span>220 В</span></li><li><span>Шум</span><span>тиха</span></li><li><span>Вага</span><span>45 кг</span></li></ul>
+      <div class="preco"><s>2 500 €</s><strong data-conta="2250" data-eur="0">2 250 €</strong><span class="poup">Економія 325 €</span></div><p class="presente">🎁 + рулон BOPP у подарунок</p>
+      <ul class="mini"><li><span>Тип</span><span>напівавтомат</span></li><li><span>Живлення</span><span>220 В</span></li><li><span>Шум</span><span>тиха</span></li></ul>
+      <button class="btn pequeno" type="button" data-pedido="Пакувальна машина напівавтомат" data-preco="2 250 €">Замовити зі знижкою<i aria-hidden="true">→</i></button>
     </article><article class="carta">
       <div class="carta-foto"><img src="img/cut/dekor-packing-machine.webp" alt="Пакувальна машина Dekor" loading="lazy" decoding="async"></div>
       <p class="idx">06 / 08 · Пакування в плівку</p>
       <h3>Пакувальна машина Dekor</h3>
-      <div class="num"><strong>Dekor</strong></div>
+      <div class="preco"><s>1 100 €</s><strong data-conta="990" data-eur="0">990 €</strong><span class="poup">Економія 185 €</span></div><p class="presente">🎁 + рулон BOPP у подарунок</p>
       <ul class="mini"><li><span>Тип</span><span>пакувальна машина</span></li><li><span>Характеристики</span><span>за запитом</span></li></ul>
+      <button class="btn pequeno" type="button" data-pedido="Пакувальна машина Dekor" data-preco="990 €">Замовити зі знижкою<i aria-hidden="true">→</i></button>
     </article><article class="carta">
-      <div class="carta-foto"><img src="img/cut/gelatin-machine-classic-model.webp" alt="Апарат для запайки Classic" loading="lazy" decoding="async"></div>
+      <div class="carta-foto"><img src="img/cut/gelatin-machine-classic-model.webp" alt="Апарат для запайки Classic" loading="lazy" decoding="async"><span class="tag">Найдоступніша</span></div>
       <p class="idx">07 / 08 · Настільний</p>
       <h3>Апарат для запайки Classic</h3>
-      <div class="num"><strong data-conta="35" data-casas="0">35</strong><span>см робоча зона</span></div>
-      <ul class="mini"><li><span>Робоча ширина</span><span>до 35 см</span></li><li><span>Температура</span><span>регулюється, дисплей</span></li><li><span>Індикатор нагріву</span><span>є</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li></ul>
+      <div class="preco"><s>500 €</s><strong data-conta="450" data-eur="0">450 €</strong><span class="poup">Економія 125 €</span></div><p class="presente">🎁 + рулон BOPP у подарунок</p>
+      <ul class="mini"><li><span>Робоча ширина</span><span>до 35 см</span></li><li><span>Температура</span><span>регулюється, дисплей</span></li><li><span>Індикатор нагріву</span><span>є</span></li></ul>
+      <button class="btn pequeno" type="button" data-pedido="Апарат для запайки Classic" data-preco="450 €">Замовити зі знижкою<i aria-hidden="true">→</i></button>
     </article><article class="carta">
       <div class="carta-foto"><img src="img/cut/envelope-type-gelatin-machine-perfume-packaging.webp" alt="Конвертний апарат для запайки" loading="lazy" decoding="async"></div>
       <p class="idx">08 / 08 · Парфуми · мило · косметика</p>
       <h3>Конвертний апарат для запайки</h3>
-      <div class="num"><strong data-conta="2" data-casas="0">2</strong><span>робочі місця</span></div>
-      <ul class="mini"><li><span>Робоча зона</span><span>до 30 см</span></li><li><span>Запайка</span><span>точкова</span></li><li><span>Температура</span><span>регулюється, дисплей</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li></ul>
+      <div class="preco"><s>800 €</s><strong data-conta="720" data-eur="0">720 €</strong><span class="poup">Економія 155 €</span></div><p class="presente">🎁 + рулон BOPP у подарунок</p>
+      <ul class="mini"><li><span>Робоча зона</span><span>до 30 см</span></li><li><span>Запайка</span><span>точкова</span></li><li><span>Температура</span><span>регулюється, дисплей</span></li></ul>
+      <button class="btn pequeno" type="button" data-pedido="Конвертний апарат для запайки" data-preco="720 €">Замовити зі знижкою<i aria-hidden="true">→</i></button>
     </article></div></div>
     <p class="pista-dica" aria-hidden="true">Гортайте — машини їдуть убік →</p>
   </div>
+</section><section class="cap kits-sec" id="komplekty">
+  <header class="cap-cab"><span>Комплекти</span><h2>Цех під ключ. Дешевше, ніж окремо</h2></header>
+  <div class="kits"><article class="kit kit-start">
+      <p class="kit-k">Перший цех: набити і запакувати</p>
+      <h3>Старт</h3>
+      <ul><li><img src="img/cut/filling-machine-nirvana.webp" alt="" loading="lazy"><span>Набивна машина Nirvana</span><em>3 550 €</em></li><li><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="" loading="lazy"><span>Целофанатор напівавтоматичний</span><em>1 500 €</em></li><li><b class="rolo" aria-hidden="true"></b><span>Плівка BOPP</span><em>75 €</em></li><li><b class="rolo" aria-hidden="true"></b><span>Відривна стрічка</span><em>60 €</em></li></ul>
+      <div class="kit-p"><span>Окремо <s>5 185 €</s></span>
+        <strong data-conta="4490" data-eur="0">4 490 €</strong>
+        <em class="poup">Економія 695 €</em></div>
+      <button class="btn" type="button" data-pedido="Старт (Набивна машина Nirvana, Целофанатор напівавтоматичний, Плівка BOPP, Відривна стрічка)" data-preco="4 490 €">Хочу цей комплект<i aria-hidden="true">→</i></button>
+    </article><article class="kit kit-pro">
+      <p class="kit-k">Великий обсяг без компромісів</p>
+      <h3>Повна лінія</h3>
+      <ul><li><img src="img/cut/vacuum-filling-machine-electricity.webp" alt="" loading="lazy"><span>Вакуумна набивна машина</span><em>6 800 €</em></li><li><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="" loading="lazy"><span>Целофанатор напівавтоматичний</span><em>1 500 €</em></li><li><img src="img/cut/semi-automatic-packaging-machine.webp" alt="" loading="lazy"><span>Пакувальна машина напівавтомат</span><em>2 500 €</em></li><li><b class="rolo" aria-hidden="true"></b><span>Плівка BOPP, великий рулон</span><em>110 €</em></li><li><b class="rolo" aria-hidden="true"></b><span>Відривна стрічка</span><em>60 €</em></li></ul>
+      <div class="kit-p"><span>Окремо <s>10 970 €</s></span>
+        <strong data-conta="9490" data-eur="0">9 490 €</strong>
+        <em class="poup">Економія 1 480 €</em></div>
+      <button class="btn" type="button" data-pedido="Повна лінія (Вакуумна набивна машина, Целофанатор напівавтоматичний, Пакувальна машина напівавтомат, Плівка BOPP, великий рулон, Відривна стрічка)" data-preco="9 490 €">Хочу цей комплект<i aria-hidden="true">→</i></button>
+    </article></div>
 </section>
-<section class="cap" id="materialy" data-hora="14:00">
-  <header class="cap-cab"><span>03</span><h2>Матеріали</h2><p>Плівка й відривна стрічка</p></header><div class="mats"><article class="mat"><b data-conta="12.5" data-casas="1">12,5</b><span class="mat-u">см ширина</span><h3>Плівка BOPP</h3><p>одна пачка · 12,5 см · рулон</p></article><article class="mat"><b data-conta="10" data-casas="0">10</b><span class="mat-u">пачок у блоці</span><h3>Плівка BOPP, великий рулон</h3><p>блок 10 пачок · рулон</p></article><article class="mat"><b data-conta="6000" data-casas="0">6 000</b><span class="mat-u">м у рулоні</span><h3>Відривна стрічка</h3><p>6 000 м · 2 мм · рулон</p></article></div><p class="mats-cta"><a class="btn" href="tel:+380932651714">Дізнатися ціну плівки</a></p></section>
+<section class="cap" id="materialy">
+  <header class="cap-cab"><span>03</span><h2>Матеріали</h2><p>Плівка й відривна стрічка</p></header><div class="mats"><article class="mat"><b class="rolo" aria-hidden="true"></b><h3>Плівка BOPP</h3><p>одна пачка · 12,5 см · рулон</p><div class="preco"><strong data-conta="75" data-eur="0">75 €</strong></div><button class="btn pequeno vazio" type="button" data-pedido="Плівка BOPP" data-preco="75 €">Замовити<i aria-hidden="true">→</i></button></article><article class="mat"><b class="rolo" aria-hidden="true"></b><h3>Плівка BOPP, великий рулон</h3><p>блок 10 пачок · рулон</p><div class="preco"><strong data-conta="110" data-eur="0">110 €</strong></div><button class="btn pequeno vazio" type="button" data-pedido="Плівка BOPP, великий рулон" data-preco="110 €">Замовити<i aria-hidden="true">→</i></button></article><article class="mat"><b class="rolo" aria-hidden="true"></b><h3>Відривна стрічка</h3><p>6 000 м · 2 мм · рулон</p><div class="preco"><strong data-conta="60" data-eur="0">60 €</strong></div><button class="btn pequeno vazio" type="button" data-pedido="Відривна стрічка" data-preco="60 €">Замовити<i aria-hidden="true">→</i></button></article></div></section>
 
+<section class="porque"><header class="cap-cab" style="padding:0"><span>Чому TOBRIX</span></header><ul><li><i aria-hidden="true">€</i><b>Ціни на сайті</b><span>Не треба дзвонити, щоб дізнатися ціну. Усе видно одразу.</span></li><li><i aria-hidden="true">⚙</i><b>Сервіс і ремонт</b><span>Налаштуємо, відремонтуємо, підкажемо. Не зникаємо після продажу.</span></li><li><i aria-hidden="true">▣</i><b>Запчастини в наявності</b><span>Ножі, вали, деталі — без місяця очікування.</span></li><li><i aria-hidden="true">▶</i><b>Реальні відео</b><span>Кожну машину видно в роботі на нашому YouTube.</span></li></ul></section>
+<section class="faq"><header class="cap-cab" style="padding:0"><span>Питання</span></header><details><summary>Ціни остаточні?</summary><p>Ціни на сайті в євро. Точну суму з доставкою скажемо в Telegram чи Viber за кілька хвилин.</p></details><details><summary>Що входить в акцію?</summary><p>−10% на будь-яку машину і рулон плівки BOPP у подарунок. До 31 грудня.</p></details><details><summary>Чи є сервіс?</summary><p>Так: обслуговування, ремонт і запчастини.</p></details><details><summary>Як замовити?</summary><p>Натисніть «Замовити», оберіть Telegram, Viber або дзвінок. Текст замовлення вже скопійовано.</p></details></section>
 </main>
 
-<section class="fim" id="kontakt" data-hora="16:00">
-  <p>Ціна · наявність · доставка</p>
-  <h2>Подзвоніть, і все розкажемо</h2>
+<section class="fim" id="kontakt">
+  <span class="kick">Ціна · наявність · доставка</span>
+  <h2>Різдвяна ціна діє ще</h2>
+  <div class="relogio" data-relogio hidden>
+    <div><b data-r="d">0</b><span></span></div><div><b data-r="h">00</b><span></span></div><div><b data-r="m">00</b><span></span></div><div><b data-r="s">00</b><span></span></div>
+  </div>
+  <div class="acoes"><button class="btn" type="button" data-pedido="" data-preco="">Замовити<i aria-hidden="true">→</i></button></div>
   <a class="grande" href="tel:+380932651714">093 265 17 14</a>
   <ul>
-    <li><a href="tel:+380932651714">Viber / Telegram за номером</a></li>
+    <li><a href="#" data-tg target="_blank" rel="noopener">Telegram</a></li>
+    <li><a href="#" data-vb>Viber</a></li>
     <li><a href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener">YouTube · @tobrix8</a></li>
   </ul>
 </section>
-<footer class="rodape"><span>© TOBRIX</span><span>Продаж, обслуговування та ремонт обладнання для гільз</span></footer>
+<footer class="rodape"><span>© TOBRIX · Ціни в євро. Доставку рахуємо окремо.</span><span>Продаж, обслуговування та ремонт обладнання для гільз</span></footer>
 
+<nav class="pilula" aria-label="Menu"><a href="#nabyvannia" data-pill="nabyvannia">Набивання</a><a href="#tselofan" data-pill="tselofan">Пакування</a><a href="#komplekty" data-pill="komplekty">Комплекти</a><a href="#materialy" data-pill="materialy">Матеріали</a><b data-prog></b></nav>
+<div class="barra-tel" data-barra>
+  <button class="btn" type="button" data-pedido="" data-preco="">Замовити<i aria-hidden="true">→</i></button>
+  <a class="btn vazio" href="tel:+380932651714" aria-label="Подзвонити">☎</a>
+</div>
 
-<nav class="pilula" aria-label="Розділи"><a href="#nabyvannia" data-pill="nabyvannia">Набивання</a><a href="#tselofan" data-pill="tselofan">Пакування</a><a href="#materialy" data-pill="materialy">Матеріали</a><b data-prog></b></nav>
+<div class="folha" data-folha role="dialog" aria-modal="true" aria-labelledby="folha-h">
+  <div class="folha-in">
+    <h3 id="folha-h">Як вам зручніше?</h3>
+    <p class="item" data-folha-item></p>
+    <p class="ok" data-folha-ok></p>
+    <div class="opcoes">
+      <a data-op="tg" target="_blank" rel="noopener">Telegram <span>→</span></a>
+      <a data-op="vb">Viber <span>→</span></a>
+      <a data-op="tel" href="tel:+380932651714">Подзвонити <span>093 265 17 14</span></a>
+    </div>
+    <button class="fecha" type="button" data-fecha>Закрити</button>
+  </div>
+</div>
 
 <script>
 (function(){
+  var CFG = {"end": "2026-12-31T23:59:59+02:00", "u": ["д", "год", "хв", "с"], "msg": "Вітаю! Хочу замовити: {item}. Ціна на сайті: {price}.", "tel": "380932651714", "L": 0, "pct": 10};
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doc = document.documentElement;
+  if (CFG.end) doc.dataset.promo = '1';
+  function sep(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, CFG.L ? ',' : ' '); }
+  function eur(n){ return CFG.L ? '€' + sep(n) : sep(n) + ' €'; }
+
+  // посилання месенджерів
+  var tgUrl = 'https://t.me/+' + CFG.tel, vbUrl = 'viber://chat?number=%2B' + CFG.tel;
+  document.querySelectorAll('[data-tg]').forEach(function(a){ a.href = tgUrl; });
+  document.querySelectorAll('[data-vb]').forEach(function(a){ a.href = vbUrl; });
+
+  // штамп акції
+  var selo = document.querySelector('[data-selo]');
+  if (selo){ if (CFG.end) selo.querySelector('[data-selo-pct]').textContent = '−' + CFG.pct + '%'; else selo.remove(); }
+
+  // сніг: 26 сніжинок, тільки CSS
+  var neve = document.querySelector('[data-neve]');
+  if (neve && CFG.end && !reduz){
+    for (var i = 0; i < 26; i++){
+      var f = document.createElement('i'), s = 2 + Math.random() * 4;
+      f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (.2 + Math.random() * .5) +
+        ';animation-duration:' + (9 + Math.random() * 12) + 's;animation-delay:' + (-Math.random() * 20) + 's;--dx:' + (Math.random() * 80 - 40) + 'px';
+      neve.appendChild(f);
+    }
+  }
+
+  // зворотний відлік
+  var cd = document.querySelector('[data-cd]'), rel = document.querySelector('[data-relogio]');
+  if (CFG.end){
+    var fimT = new Date(CFG.end).getTime();
+    if (rel){ rel.hidden = false; rel.querySelectorAll('span').forEach(function(s, i){ s.textContent = CFG.u[i]; }); }
+    var rd = rel ? {d: rel.querySelector('[data-r=d]'), h: rel.querySelector('[data-r=h]'), m: rel.querySelector('[data-r=m]'), s: rel.querySelector('[data-r=s]')} : null;
+    var tick = function(){
+      var t = Math.max(0, fimT - Date.now()), d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60, s = Math.floor(t / 1e3) % 60;
+      var p2 = function(x){ return (x < 10 ? '0' : '') + x; };
+      if (cd) cd.textContent = d + CFG.u[0] + ' ' + p2(h) + ':' + p2(m) + ':' + p2(s);
+      if (rd){ rd.d.textContent = d; rd.h.textContent = p2(h); rd.m.textContent = p2(m); rd.s.textContent = p2(s); }
+      if (t <= 0){ var p = document.querySelector('[data-promo]'); if (p) p.remove(); doc.dataset.promo = '0'; return; }
+      setTimeout(tick, 1000 - Date.now() % 1000);
+    };
+    tick();
+  }
+
+  // вікно замовлення: текст копіюється сам
+  var folha = document.querySelector('[data-folha]'), fItem = folha.querySelector('[data-folha-item]'), fOk = folha.querySelector('[data-folha-ok]');
+  var opTg = folha.querySelector('[data-op=tg]'), opVb = folha.querySelector('[data-op=vb]'), ultimoBtn = null;
+  opTg.href = tgUrl; opVb.href = vbUrl;
+  function abre(btn){
+    ultimoBtn = btn;
+    var item = btn.dataset.pedido, preco = btn.dataset.preco;
+    fItem.textContent = item ? item + (preco ? ' · ' + preco : '') : '';
+    fOk.textContent = '';
+    if (item){
+      var txt = CFG.msg.replace('{item}', item).replace('{price}', preco);
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ fOk.textContent = '✓ ' + "Текст замовлення скопійовано — просто вставте в чат"; }, function(){});
+    }
+    folha.classList.add('on');
+    opTg.focus({preventScroll: true});
+  }
+  function fecha(){ folha.classList.remove('on'); if (ultimoBtn) ultimoBtn.focus({preventScroll: true}); }
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-pedido]'); if (b){ ev.preventDefault(); abre(b); return; }
+    if (ev.target === folha || ev.target.closest('[data-fecha]')) fecha();
+  });
+  addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && folha.classList.contains('on')) fecha(); });
 
   if (matchMedia('(max-width: 999px)').matches) document.querySelectorAll('details.ficha').forEach(function(d){ d.open = false; });
 
-  // поява + лічильники
-  var alvos = document.querySelectorAll('.slide .info, .slide .ficha, .cap-cab, .mat');
+  // поява + ціни, що «набігають»
+  var alvos = document.querySelectorAll('.slide .info, .slide .ficha, .cap-cab, .mat, .kit, .porque li');
   alvos.forEach(function(a){ a.classList.add('entra'); });
   function conta(el){
-    var fim = parseFloat(el.dataset.conta), casas = +el.dataset.casas || 0, t0 = null, dur = 1200;
-    if (reduz) return;
+    var fim = parseFloat(el.dataset.conta), t0 = null, dur = 1100;
+    if (reduz || !fim) return;
     function passo(t){
       if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / dur), v = fim * (1 - Math.pow(1 - k, 4));
-      el.textContent = v.toFixed(casas).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      var k = Math.min(1, (t - t0) / dur), v = Math.round(fim * (1 - Math.pow(1 - k, 4)) / 5) * 5;
+      el.textContent = eur(k < 1 ? v : fim);
       if (k < 1) requestAnimationFrame(passo);
     }
     requestAnimationFrame(passo);
@@ -420,100 +609,77 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opa
     es.forEach(function(e){
       if (!e.isIntersecting) return;
       e.target.classList.add('vista');
-      var n = e.target.querySelector('[data-conta]'); if (n) conta(n);
+      e.target.querySelectorAll('[data-conta]').forEach(conta);
       io.unobserve(e.target);
     });
-  }, {rootMargin: '0px 0px -12% 0px'});
+  }, {rootMargin: '0px 0px -10% 0px'});
   alvos.forEach(function(a){ io.observe(a); });
 
-  // таблетка: активний розділ + прогрес
-  var pil = document.querySelector('.pilula'), prog = pil.querySelector('[data-prog]');
+  // ── один цикл rAF: паралакс, карусель, «рахуйте самі», таблетка ──
+  var pil = document.querySelector('.pilula'), prog = pil.querySelector('[data-prog]'), barra = document.querySelector('[data-barra]');
   var links = {}; pil.querySelectorAll('[data-pill]').forEach(function(a){ links[a.dataset.pill] = a; });
   var caps = Array.prototype.slice.call(document.querySelectorAll('.cap'));
   var maqs = Array.prototype.slice.call(document.querySelectorAll('[data-par]'));
-  var caixas = [], capsTop = [], fimTop = 0, vh = 0, ultimo = -1, ativa = '';
+  var pistaSec = document.querySelector('[data-pista-sec]'), pista = document.querySelector('[data-pista]');
+  var turno = document.querySelector('[data-turno]'), tN = turno && turno.querySelector('[data-turno-n]'), tB = turno && turno.querySelector('[data-turno-b]');
+  var tPassos = turno ? turno.querySelectorAll('[data-passo]') : [];
+  var caixas = [], capsTop = [], fimTop = 0, vh = 0, ultimo = -1, ativa = '', pDist = 0, pTop = 0, largo = false, tTop = 0, tH = 0;
+  var st = {p: '', n: '', b: '', s: -1};
+  var ALVOS = [9000, 72000, 1584000];
 
   function mede(){
-    vh = innerHeight;
-    var y = scrollY;
-    caixas = maqs.map(function(m){ var r = m.parentNode.getBoundingClientRect(); return {el: m, top: r.top + y, h: r.height, v: null}; });
-    capsTop = caps.map(function(c){ var r = c.getBoundingClientRect(); return {id: c.id, top: r.top + y, bot: r.bottom + y}; });
-    fimTop = document.getElementById('kontakt').getBoundingClientRect().top + y;
-  }
-
-
-  // ── гільза + годинник зміни + карусель ──
-  var gil = null;
-  var marcas = [], g0 = null, gBase = null, pistaSec = document.querySelector('[data-pista-sec]'), pista = document.querySelector('[data-pista]'), pDist = 0, pTop = 0, largo = false;
-  var estado = {g: '', f: '', h: '', n: '', p: '', hud: null};
-  function min(hh){ var a = hh.split(':'); return +a[0] * 60 + +a[1]; }
-  function medeGilza(){
-    var y = scrollY;
+    vh = innerHeight; var y = scrollY;
     largo = matchMedia('(min-width: 1000px)').matches;
     pistaSec.style.height = '';
     if (largo){
       pDist = Math.max(0, pista.scrollWidth - pista.parentNode.clientWidth);
       pistaSec.style.height = (pistaSec.offsetHeight + pDist) + 'px';
       pTop = pistaSec.getBoundingClientRect().top + y;
-    } else { pDist = 0; pista.style.transform = ''; estado.p = ''; }
-    marcas = Array.prototype.map.call(document.querySelectorAll('[data-hora]'), function(s){ return {top: s.getBoundingClientRect().top + y, m: min(s.dataset.hora)}; });
+    } else { pDist = 0; pista.style.transform = ''; st.p = ''; }
+    caixas = maqs.map(function(m){ var r = m.parentNode.getBoundingClientRect(); return {el: m, top: r.top + y, h: r.height, v: null}; });
+    capsTop = caps.map(function(c){ var r = c.getBoundingClientRect(); return {id: c.id, top: r.top + y, bot: r.bottom + y}; });
+    fimTop = document.getElementById('kontakt').getBoundingClientRect().top + y;
+    if (turno){ var r = turno.getBoundingClientRect(); tTop = r.top + y; tH = r.height - vh; }
   }
-  function escreve(chave, el, prop, v){ if (estado[chave] !== v){ estado[chave] = v; if (prop === 'text') el.textContent = v; else el.style[prop] = v; } }
-  function gilzaQuadro(y){
-    if (largo && pDist){
-      var dx0 = Math.max(0, Math.min(pDist, y - pTop));
-      escreve('p', pista, 'transform', 'translate3d(' + (-dx0).toFixed(1) + 'px,0,0)');
-    }
-    if (!gil) return;
-    var k = Math.max(0, Math.min(1, y / (vh * .75))), e = 1 - Math.pow(1 - k, 3);
-    var sx = g0.x, sy = g0.y - y, sw = g0.w;
-    var x = sx + (gBase.left - sx) * e, yy = sy + (gBase.top - sy) * e, w = sw + (gBase.width - sw) * e;
-    var rot = reduz ? 0 : -6 * (1 - e);
-    escreve('g', gil, 'transform', 'translate3d(' + (x - gBase.left).toFixed(1) + 'px,' + (yy - gBase.top).toFixed(1) + 'px,0) scale(' + (w / gBase.width).toFixed(4) + ') rotate(' + rot.toFixed(2) + 'deg)');
-    var linha = y + vh * .58, m = marcas[0].m;
-    for (var i = 0; i < marcas.length; i++){
-      var a = marcas[i], b = marcas[i + 1];
-      if (linha >= a.top) m = b ? a.m + (b.m - a.m) * Math.min(1, (linha - a.top) / (b.top - a.top)) : a.m;
-    }
-    if (y + vh >= document.documentElement.scrollHeight - 4) m = marcas[marcas.length - 1].m;
-    var dec = Math.max(0, Math.min(1, (m - 480) / 480));
-    escreve('f', fill, 'transform', 'scaleX(' + dec.toFixed(3) + ')');
-    var mm = Math.round(m), hh = Math.floor(mm / 60), mi = mm % 60;
-    escreve('h', hHora, 'text', (hh < 10 ? '0' : '') + hh + ':' + (mi < 10 ? '0' : '') + mi);
-    escreve('n', hN, 'text', String(Math.round(dec * 72000 / 50) * 50).replace(/\B(?=(\d{3})+(?!\d))/g, ' '));
-    var hv = k > .9; if (estado.hud !== hv){ estado.hud = hv; hud.classList.toggle('on', hv); }
-    if (largo && pDist){
-      var dx = Math.max(0, Math.min(pDist, y - pTop));
-      escreve('p', pista, 'transform', 'translate3d(' + (-dx).toFixed(1) + 'px,0,0)');
-    }
-  }
-
   function quadro(){
     var y = scrollY;
     if (y !== ultimo){
       ultimo = y;
-      gilzaQuadro(y);
-      // паралакс машин: тільки transform, пишемо лише коли змінилось
+      if (largo && pDist){
+        var dx = Math.max(0, Math.min(pDist, y - pTop)), v = 'translate3d(' + (-dx).toFixed(1) + 'px,0,0)';
+        if (v !== st.p){ st.p = v; pista.style.transform = v; }
+      }
+      if (turno && !reduz){
+        var k = Math.max(0, Math.min(1, (y - tTop) / Math.max(1, tH)));
+        // три етапи: година → зміна → місяць
+        var seg = k * 2, i = Math.min(1, Math.floor(seg)), f = Math.min(1, seg - i), ease = 1 - Math.pow(1 - f, 3);
+        var n = k >= 1 ? ALVOS[2] : Math.round((ALVOS[i] + (ALVOS[i + 1] - ALVOS[i]) * ease) / 50) * 50;
+        var txt = sep(n); if (txt !== st.n){ st.n = txt; tN.textContent = txt; }
+        var passo = k < .02 ? 0 : (k < .5 ? 1 : 2); if (k >= .98) passo = 2; if (k < .25) passo = 0;
+        if (passo !== st.s){ st.s = passo; tPassos.forEach(function(li, j){ li.classList.toggle('on', j <= passo); }); }
+        var b = 'scaleX(' + k.toFixed(3) + ')'; if (b !== st.b){ st.b = b; tB.style.transform = b; }
+      }
       if (!reduz) caixas.forEach(function(c){
         if (c.top > y + vh || c.top + c.h < y) return;
-        var k = ((y + vh / 2) - (c.top + c.h / 2)) / vh;           // -1 .. 1
-        var v = 'translate3d(0,' + (k * -60).toFixed(1) + 'px,0) rotate(' + (k * -3).toFixed(2) + 'deg) scale(' + (1 - Math.abs(k) * .08).toFixed(3) + ')';
-        if (v !== c.v){ c.el.style.transform = v; c.v = v; }
+        var kk = ((y + vh / 2) - (c.top + c.h / 2)) / vh;
+        var tv = 'translate3d(0,' + (kk * -50).toFixed(1) + 'px,0) rotate(' + (kk * -3).toFixed(2) + 'deg) scale(' + (1 - Math.abs(kk) * .08).toFixed(3) + ')';
+        if (tv !== c.v){ c.el.style.transform = tv; c.v = tv; }
       });
       var meio = y + vh * .45, nova = '';
       capsTop.forEach(function(c){ if (meio >= c.top && meio < c.bot) nova = c.id; });
-      pil.classList.toggle('on', y > vh * .6 && y + vh * .5 < fimTop);
+      var mostra = y > vh * .6 && y + vh * .5 < fimTop;
+      pil.classList.toggle('on', mostra); barra.classList.toggle('on', mostra);
       if (nova !== ativa){
         if (links[ativa]) links[ativa].classList.remove('ativa');
         if (links[nova]){ links[nova].classList.add('ativa'); pil.scrollLeft = links[nova].offsetLeft - (pil.clientWidth - links[nova].offsetWidth) / 2; }
         ativa = nova;
       }
-      var a = capsTop[0] ? capsTop[0].top : 0, b = fimTop - vh;
-      prog.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (y - a) / (b - a))).toFixed(3) + ')';
+      var a = capsTop[0] ? capsTop[0].top : 0, bb = fimTop - vh;
+      prog.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (y - a) / (bb - a))).toFixed(3) + ')';
     }
     requestAnimationFrame(quadro);
   }
-  function tudo(){ medeGilza(); mede(); ultimo = -1; }
+  function tudo(){ mede(); ultimo = -1; }
   tudo();
   addEventListener('resize', tudo);
   addEventListener('load', tudo);
