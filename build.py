@@ -6,9 +6,8 @@ TEL_HREF = "tel:+380932651714"
 
 CATS = [
     ("nabyvannia", "01", "Набивання", "Машини, що набивають гільзи тютюном"),
-    ("tselofan", "02", "Целофанатори", "Пакування пачок і коробок у плівку"),
-    ("zapaika", "03", "Запайка", "Апарати для запайки плівки"),
-    ("materialy", "04", "Матеріали", "Плівка й відривна стрічка"),
+    ("tselofan", "02", "Пакування", "Целофанатори та запайка плівки"),
+    ("materialy", "03", "Матеріали", "Плівка й відривна стрічка"),
 ]
 
 # (категорія, назва, тип, число, одиниця, опис, фото або None, [(характеристика, значення)])
@@ -112,10 +111,40 @@ def slide(i, p):
 
 body = []
 k = 0
+HORA = {"nabyvannia": "09:00", "tselofan": "11:00", "materialy": "14:00"}
+
+
+def carta(i, p):
+    _, name, kind, n, unit, desc, img, specs = p
+    mini = "".join(f"<li><span>{e(a)}</span><span>{e(b)}</span></li>" for a, b in specs[:4])
+    return f'''<article class="carta">
+      <div class="carta-foto"><img src="img/cut/{img}.webp" alt="{e(name)}" loading="lazy" decoding="async"></div>
+      <p class="idx">{i + 1:02d} / 08 · {e(kind)}</p>
+      <h3>{e(name)}</h3>
+      {num_html(n, unit)}
+      <ul class="mini">{mini}</ul>
+    </article>'''
+
+
 for cid, no, title, line in CATS:
+    cab = f'<header class="cap-cab"><span>{no}</span><h2>{e(title)}</h2><p>{e(line)}</p></header>'
+    if cid == "tselofan":
+        cards = []
+        for p in P:
+            if p[0] in ("tselofan", "zapaika"):
+                cards.append(carta(k, p))
+                k += 1
+        body.append(f'''
+<section class="cap cap-pista" id="{cid}" data-hora="{HORA[cid]}" data-pista-sec>
+  <div class="pista-palco">{cab}
+    <div class="pista-janela"><div class="pista" data-pista>{"".join(cards)}</div></div>
+    <p class="pista-dica" aria-hidden="true">Гортайте — машини їдуть убік →</p>
+  </div>
+</section>''')
+        continue
     body.append(f'''
-<section class="cap" id="{cid}">
-  <header class="cap-cab"><span>{no}</span><h2>{e(title)}</h2><p>{e(line)}</p></header>''')
+<section class="cap" id="{cid}" data-hora="{HORA[cid]}">
+  {cab}''')
     if cid == "materialy":
         cards = []
         for p in P:
@@ -143,5 +172,18 @@ pill = "".join(f'<a href="#{c}" data-pill="{c}">{e(t)}</a>' for c, _, t, _ in CA
 tpl = pathlib.Path(__file__).with_name("template.html").read_text(encoding="utf-8")
 out = (tpl.replace("{{SECOES}}", "".join(body)).replace("{{FAIXA}}", faixa).replace("{{VIDEOS}}", vids)
        .replace("{{PILL}}", pill).replace("{{TEL}}", TEL).replace("{{TEL_HREF}}", TEL_HREF))
-pathlib.Path(__file__).with_name("index.html").write_text(out, encoding="utf-8")
+import re
+from en import EN
+here = pathlib.Path(__file__).parent
+ua = out.replace("{{LANG}}", '<a href="index.html" aria-current="page">UA</a><a href="en.html" hreflang="en">EN</a>')
+(here / "index.html").write_text(ua, encoding="utf-8")
+en = out.replace("{{LANG}}", '<a href="index.html" hreflang="uk">UA</a><a href="en.html" aria-current="page">EN</a>')
+for k in sorted(EN, key=len, reverse=True):
+    en = en.replace(k, EN[k])
+en = en.replace('<html lang="uk">', '<html lang="en">')
+(here / "en.html").write_text(en, encoding="utf-8")
+corpo = re.sub(r"<style>.*?</style>|<script>.*?</script>", "", en, flags=re.S)
+falta = sorted(set(m.strip() for m in re.findall(r">([^<]*[А-Яа-яІіЇїЄєҐґ][^<]*)<", corpo)))
+falta += sorted(set(re.findall(r'(?:alt|content|aria-label)="([^"]*[А-Яа-яІіЇїЄєҐґ][^"]*)"', corpo)))
+print("EN: не перекладено:", falta or "нічого")
 print("index.html ok,", len(P), "товарів")
