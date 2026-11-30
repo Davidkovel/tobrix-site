@@ -83,8 +83,10 @@
   addEventListener('load', () => { medir(); pintar(); });
   medir(); pintar();
   if (!calmo) {
-    obj.classList.add('abre');
-    setTimeout(() => obj.classList.remove('abre'), 1400);
+    obj.style.opacity = '0';
+    setTimeout(() => { obj.style.opacity = ''; obj.classList.add('abre'); }, 1150);
+    setTimeout(() => obj.classList.remove('abre'), 2600);
+    setTimeout(() => document.querySelector('[data-intro]')?.remove(), 2400);
   }
 
   /* ---- entradas e números ---- */
