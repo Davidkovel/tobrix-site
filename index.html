@@ -141,6 +141,50 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opa
 .pilula a.ativa{background:var(--ambar);color:var(--fon)}
 .pilula b{position:absolute;left:1.2rem;right:1.2rem;bottom:0;height:2px;background:var(--ambar);transform-origin:left;transform:scaleX(0);border-radius:2px}
 
+/* 3 секунди: на телефоні коротко */
+.slide{min-height:min(84svh,860px)}
+.ficha-t{list-style:none;cursor:pointer;display:flex;justify-content:space-between}
+.ficha-t::-webkit-details-marker{display:none}
+.ficha-t::after{content:"+";font-size:1.1em;line-height:1;transition:transform var(--t-toque) var(--curva)}
+.ficha[open] .ficha-t::after{transform:rotate(45deg)}
+@media(max-width:999px){
+  .slide{min-height:0;gap:.6rem;padding-top:2.4rem;padding-bottom:2.4rem}
+  .maq{aspect-ratio:4/3;max-width:380px}
+  .num{margin:.6rem 0 .4rem}
+  .desc{margin-bottom:1rem}
+  .info{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:end}
+  .info>*{grid-column:1/-1}
+  .info .btn{grid-column:1/-1;justify-self:start}
+  .cap{padding-top:3.5rem}
+}
+.mats{display:grid;gap:1px;background:var(--linha);margin:0 var(--lado);border:1px solid var(--linha);border-radius:18px;overflow:hidden}
+.mat{background:var(--fon);padding:clamp(1.4rem,3vw,2.4rem);display:grid;gap:.3rem}
+.mat b{font-size:var(--s4);font-weight:200;letter-spacing:-.06em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--ambar);font-variant-numeric:tabular-nums}
+.mat-u{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
+.mat h3{font-size:var(--s1);font-weight:700;letter-spacing:-.02em;margin-top:.6rem}
+.mat p{font-family:var(--mono);font-size:var(--s-1);color:var(--nevoa)}
+.mats-cta{padding:2rem var(--lado) 0}
+@media(min-width:760px){.mats{grid-template-columns:repeat(3,1fr)}}
+
+/* відео одразу після hero: рухома картинка за 3 секунди */
+.videos-top{padding:1rem var(--lado) 0}
+.videos-top .videos{margin-top:0}
+.video .rec{position:absolute;top:1rem;right:.9rem;z-index:1;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--fon);background:var(--ambar);padding:.2rem .5rem;border-radius:99px}
+.video img{animation:kb 7s ease-in-out infinite alternate}
+.video:nth-child(2) img{animation-delay:-2s}.video:nth-child(3) img{animation-delay:-4s}.video:nth-child(4) img{animation-delay:-6s}
+@keyframes kb{to{transform:scale(1.12) translateY(-3%)}}
+@media(prefers-reduced-motion:reduce){.video img{animation:none}}
+
+@media(max-width:899px){
+  .hero{min-height:100svh;padding:4.5rem var(--lado) 3.5rem;align-items:start}
+  .hero-in{gap:.5rem}
+  .hero-maq{order:-1;width:min(72%,340px)}
+  .hero p{display:none}
+  .acoes{margin-top:1.4rem;gap:.5rem}
+  .acoes .btn{padding:.85rem 1.1rem;font-size:.95rem}
+  .hero::before{left:50%;top:32%}
+}
+
 /* поява */
 .entra{opacity:0;transform:translateY(30px);transition:opacity var(--t-entra) var(--curva),transform var(--t-entra) var(--curva)}
 .entra.vista{opacity:1;transform:none}
@@ -180,189 +224,141 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opa
 </section>
 
 <div class="faixa" aria-hidden="true"><div class="faixa__trilho"><span>9 000 шт/год</span><i>✦</i><span>5 600 шт/год</span><i>✦</i><span>900 пачок/год</span><i>✦</i><span>Нержавіюча сталь</span><i>✦</i><span>220 В</span><i>✦</i><span>Обслуговування і ремонт</span><i>✦</i><span>6 000 м стрічки</span><i>✦</i><span>Запчастини в наявності</span><i>✦</i><span>9 000 шт/год</span><i>✦</i><span>5 600 шт/год</span><i>✦</i><span>900 пачок/год</span><i>✦</i><span>Нержавіюча сталь</span><i>✦</i><span>220 В</span><i>✦</i><span>Обслуговування і ремонт</span><i>✦</i><span>6 000 м стрічки</span><i>✦</i><span>Запчастини в наявності</span><i>✦</i></div></div>
+<section class="videos-top" aria-label="Відео роботи"><div class="videos"><a class="video" href="https://www.youtube.com/shorts/8m4XbjEc7zs" target="_blank" rel="noopener">
+      <img src="media/8m4XbjEc7zs-v.jpg" alt="" loading="lazy"><i></i><span class="rec">● TOBRIX</span><b>Набивання до 8000 шт/год</b></a><a class="video" href="https://www.youtube.com/shorts/W5ccOzmd4oE" target="_blank" rel="noopener">
+      <img src="media/W5ccOzmd4oE-v.jpg" alt="" loading="lazy"><i></i><span class="rec">● TOBRIX</span><b>Целофанатор у роботі</b></a><a class="video" href="https://www.youtube.com/shorts/ajmGqmzQUH0" target="_blank" rel="noopener">
+      <img src="media/ajmGqmzQUH0-v.jpg" alt="" loading="lazy"><i></i><span class="rec">● TOBRIX</span><b>Пакування гільз у пакети</b></a><a class="video" href="https://www.youtube.com/shorts/lWKtS33xzOQ" target="_blank" rel="noopener">
+      <img src="media/lWKtS33xzOQ-v.jpg" alt="" loading="lazy"><i></i><span class="rec">● TOBRIX</span><b>Набивання 1800 шт/год</b></a></div></section>
 
 <section class="cap" id="nabyvannia">
   <header class="cap-cab"><span>01</span><h2>Набивання</h2><p>Машини, що набивають гільзи тютюном</p></header>
   <article class="slide" data-cat="nabyvannia">
     <div class="info">
-      <p class="idx">01 / 11</p>
+      <p class="idx">01 / 08</p>
       <h3>Вакуумна набивна машина</h3>
       <p class="tipo">Електрична · для великого обсягу</p>
       <div class="num"><strong data-conta="9000" data-casas="0">9 000</strong><span>шт/год</span></div>
-      <p class="desc">Найшвидша в лінійці. Працює від мережі стабільно й без перерв, для виробництва великими партіями.</p>
+      <p class="desc">Найшвидша в лінійці. Для великих партій.</p>
       <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
     </div>
     <div class="maq" data-par><img src="img/cut/vacuum-filling-machine-electricity.webp" alt="Вакуумна набивна машина" loading="eager" decoding="async"></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
+    <details class="ficha" open>
+      <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Продуктивність</span><span>до 9 000 шт/год</span></li><li><span>Гільза</span><span>king size, 8,0 мм</span></li><li><span>Привід</span><span>електричний</span></li><li><span>Система різу</span><span>алмазна</span></li><li><span>Ножі</span><span>термооброблена сталь</span></li><li><span>Основа</span><span>алюміній</span></li></ul>
-    </div>
+    </details>
   </article>
   <article class="slide" data-cat="nabyvannia">
     <div class="info">
-      <p class="idx">02 / 11</p>
+      <p class="idx">02 / 08</p>
       <h3>Набивна машина Nirvana</h3>
       <p class="tipo">Механічна · гільзи king size</p>
       <div class="num"><strong data-conta="5600" data-casas="0">5 600</strong><span>шт/год</span></div>
-      <p class="desc">Набиває гільзи з фільтром 8,0 мм. Сталеві ножі, алмазна система різу, легка алюмінієва основа.</p>
+      <p class="desc">Механіка без компресора. Алмазний різ.</p>
       <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
     </div>
     <div class="maq" data-par><img src="img/cut/filling-machine-nirvana.webp" alt="Набивна машина Nirvana" loading="lazy" decoding="async"></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
+    <details class="ficha" open>
+      <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Продуктивність</span><span>до 5 600 шт/год</span></li><li><span>Гільза</span><span>king size, фільтр 8,0 мм</span></li><li><span>Система різу</span><span>алмазна</span></li><li><span>Ножі</span><span>термооброблена сталь</span></li><li><span>Основа</span><span>алюміній</span></li></ul>
-    </div>
+    </details>
   </article></section>
 <section class="cap" id="tselofan">
   <header class="cap-cab"><span>02</span><h2>Целофанатори</h2><p>Пакування пачок і коробок у плівку</p></header>
   <article class="slide" data-cat="tselofan">
     <div class="info">
-      <p class="idx">03 / 11</p>
+      <p class="idx">03 / 08</p>
       <h3>Целофанатор напівавтоматичний</h3>
       <p class="tipo">Інтегрована модель · загортання країв</p>
       <div class="num"><strong data-conta="900" data-casas="0">900</strong><span>пачок/год</span></div>
-      <p class="desc">Сам загортає краї плівки на пачці. Повністю нержавіючий корпус, працює від звичайної розетки.</p>
+      <p class="desc">Сам загортає краї плівки. Від розетки 220 В.</p>
       <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
     </div>
     <div class="maq" data-par><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="Целофанатор напівавтоматичний" loading="lazy" decoding="async"></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
+    <details class="ficha" open>
+      <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Продуктивність</span><span>900 пачок/год</span></li><li><span>Тип</span><span>напівавтомат</span></li><li><span>Живлення</span><span>220 В</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li><li><span>Вага</span><span>20 кг</span></li></ul>
-    </div>
+    </details>
   </article>
   <article class="slide" data-cat="tselofan">
     <div class="info">
-      <p class="idx">04 / 11</p>
+      <p class="idx">04 / 08</p>
       <h3>Целофанатор Premium</h3>
       <p class="tipo">Конвертного типу · ручне пакування</p>
       <div class="num"><strong data-conta="19" data-casas="0">19</strong><span>кг</span></div>
-      <p class="desc">Пакує вручну пачки сигарет, а також парфуми, косметику й мило. Мало споживає, стоїть на столі.</p>
+      <p class="desc">Пачки, парфуми, косметика. Стоїть на столі.</p>
       <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
     </div>
     <div class="maq" data-par><img src="img/cut/packaging-machine-cellophane-premium-model.webp" alt="Целофанатор Premium" loading="lazy" decoding="async"></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
+    <details class="ficha" open>
+      <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Тип</span><span>конвертний, ручний</span></li><li><span>Вали</span><span>алюміній</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li><li><span>Живлення</span><span>220 В</span></li><li><span>Вага</span><span>19 кг</span></li></ul>
-    </div>
+    </details>
   </article>
   <article class="slide" data-cat="tselofan">
     <div class="info">
-      <p class="idx">05 / 11</p>
+      <p class="idx">05 / 08</p>
       <h3>Пакувальна машина напівавтомат</h3>
       <p class="tipo">Для пачок і коробок</p>
       <div class="num"><strong data-conta="45" data-casas="0">45</strong><span>кг</span></div>
-      <p class="desc">Пакує коробки автоматично. Тиха, підходить навіть для роботи вдома. Плівку можна взяти у нас.</p>
+      <p class="desc">Пакує коробки сама. Тиха, можна вдома.</p>
       <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
     </div>
     <div class="maq" data-par><img src="img/cut/semi-automatic-packaging-machine.webp" alt="Пакувальна машина напівавтомат" loading="lazy" decoding="async"></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
+    <details class="ficha" open>
+      <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Тип</span><span>напівавтомат</span></li><li><span>Живлення</span><span>220 В</span></li><li><span>Шум</span><span>тиха</span></li><li><span>Вага</span><span>45 кг</span></li><li><span>Плівка</span><span>є в наявності</span></li></ul>
-    </div>
+    </details>
   </article>
   <article class="slide" data-cat="tselofan">
     <div class="info">
-      <p class="idx">06 / 11</p>
+      <p class="idx">06 / 08</p>
       <h3>Пакувальна машина Dekor</h3>
       <p class="tipo">Пакування в плівку</p>
       <div class="num"><strong>Dekor</strong></div>
-      <p class="desc">Компактна пакувальна машина. Точні розміри та продуктивність скажемо телефоном.</p>
+      <p class="desc">Компактна. Характеристики скажемо телефоном.</p>
       <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
     </div>
     <div class="maq" data-par><img src="img/cut/dekor-packing-machine.webp" alt="Пакувальна машина Dekor" loading="lazy" decoding="async"></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
+    <details class="ficha" open>
+      <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Тип</span><span>пакувальна машина</span></li><li><span>Характеристики</span><span>за запитом</span></li></ul>
-    </div>
+    </details>
   </article></section>
 <section class="cap" id="zapaika">
   <header class="cap-cab"><span>03</span><h2>Запайка</h2><p>Апарати для запайки плівки</p></header>
   <article class="slide" data-cat="zapaika">
     <div class="info">
-      <p class="idx">07 / 11</p>
+      <p class="idx">07 / 08</p>
       <h3>Апарат для запайки Classic</h3>
       <p class="tipo">Настільний</p>
       <div class="num"><strong data-conta="35" data-casas="0">35</strong><span>см робоча зона</span></div>
-      <p class="desc">Простий настільний апарат. Температуру видно на дисплеї, лампа показує, коли гріє елемент.</p>
+      <p class="desc">Настільний, з дисплеєм температури.</p>
       <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
     </div>
     <div class="maq" data-par><img src="img/cut/gelatin-machine-classic-model.webp" alt="Апарат для запайки Classic" loading="lazy" decoding="async"></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
+    <details class="ficha" open>
+      <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Робоча ширина</span><span>до 35 см</span></li><li><span>Температура</span><span>регулюється, дисплей</span></li><li><span>Індикатор нагріву</span><span>є</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li><li><span>Формат</span><span>настільний</span></li></ul>
-    </div>
+    </details>
   </article>
   <article class="slide" data-cat="zapaika">
     <div class="info">
-      <p class="idx">08 / 11</p>
+      <p class="idx">08 / 08</p>
       <h3>Конвертний апарат для запайки</h3>
       <p class="tipo">Парфуми · мило · косметика</p>
       <div class="num"><strong data-conta="2" data-casas="0">2</strong><span>робочі місця</span></div>
-      <p class="desc">Двоє людей працюють одночасно. Точкова запайка, робоча зона до 30 см.</p>
+      <p class="desc">Двоє працюють одночасно.</p>
       <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
     </div>
     <div class="maq" data-par><img src="img/cut/envelope-type-gelatin-machine-perfume-packaging.webp" alt="Конвертний апарат для запайки" loading="lazy" decoding="async"></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
+    <details class="ficha" open>
+      <summary class="ficha-t">Характеристики</summary>
       <ul><li><span>Робоча зона</span><span>до 30 см</span></li><li><span>Запайка</span><span>точкова</span></li><li><span>Температура</span><span>регулюється, дисплей</span></li><li><span>Корпус</span><span>нержавіюча сталь</span></li><li><span>Вага</span><span>16 кг</span></li></ul>
-    </div>
+    </details>
   </article></section>
 <section class="cap" id="materialy">
-  <header class="cap-cab"><span>04</span><h2>Матеріали</h2><p>Плівка й відривна стрічка</p></header>
-  <article class="slide" data-cat="materialy">
-    <div class="info">
-      <p class="idx">09 / 11</p>
-      <h3>Плівка BOPP</h3>
-      <p class="tipo">Для однієї пачки</p>
-      <div class="num"><strong data-conta="12.5" data-casas="1">12,5</strong><span>см ширина</span></div>
-      <p class="desc">Прозора плівка для поштучного пакування пачок. Продається рулонами.</p>
-      <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
-    </div>
-    <div class="maq" data-par><b class="vazio" aria-hidden="true">12,5</b></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
-      <ul><li><span>Призначення</span><span>одна пачка</span></li><li><span>Ширина</span><span>12,5 см</span></li><li><span>Продаж</span><span>рулон</span></li></ul>
-    </div>
-  </article>
-  <article class="slide" data-cat="materialy">
-    <div class="info">
-      <p class="idx">10 / 11</p>
-      <h3>Плівка BOPP, великий рулон</h3>
-      <p class="tipo">Для блоків</p>
-      <div class="num"><strong data-conta="10" data-casas="0">10</strong><span>пачок у блоці</span></div>
-      <p class="desc">Широкий рулон, щоб загортати блок із десяти пачок.</p>
-      <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
-    </div>
-    <div class="maq" data-par><b class="vazio" aria-hidden="true">10</b></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
-      <ul><li><span>Призначення</span><span>блок 10 пачок</span></li><li><span>Продаж</span><span>рулон</span></li></ul>
-    </div>
-  </article>
-  <article class="slide" data-cat="materialy">
-    <div class="info">
-      <p class="idx">11 / 11</p>
-      <h3>Відривна стрічка</h3>
-      <p class="tipo">Нитка для легкого відкривання</p>
-      <div class="num"><strong data-conta="6000" data-casas="0">6 000</strong><span>м у рулоні</span></div>
-      <p class="desc">Другий рулон на целофанаторі: смужка, за яку покупець відкриває пачку.</p>
-      <a class="btn" href="tel:+380932651714">Дізнатися ціну</a>
-    </div>
-    <div class="maq" data-par><b class="vazio" aria-hidden="true">6 000</b></div>
-    <div class="ficha">
-      <p class="ficha-t">Характеристики</p>
-      <ul><li><span>Довжина</span><span>6 000 м</span></li><li><span>Ширина</span><span>2 мм</span></li><li><span>Продаж</span><span>рулон</span></li></ul>
-    </div>
-  </article></section>
+  <header class="cap-cab"><span>04</span><h2>Матеріали</h2><p>Плівка й відривна стрічка</p></header><div class="mats"><article class="mat"><b data-conta="12.5" data-casas="1">12,5</b><span class="mat-u">см ширина</span><h3>Плівка BOPP</h3><p>одна пачка · 12,5 см · рулон</p></article><article class="mat"><b data-conta="10" data-casas="0">10</b><span class="mat-u">пачок у блоці</span><h3>Плівка BOPP, великий рулон</h3><p>блок 10 пачок · рулон</p></article><article class="mat"><b data-conta="6000" data-casas="0">6 000</b><span class="mat-u">м у рулоні</span><h3>Відривна стрічка</h3><p>6 000 м · 2 мм · рулон</p></article></div><p class="mats-cta"><a class="btn" href="tel:+380932651714">Дізнатися ціну плівки</a></p></section>
 
-<section class="videos-sec">
-  <h2>Як вони працюють: <a href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener">наш YouTube</a></h2>
-  <div class="videos"><a class="video" href="https://www.youtube.com/shorts/8m4XbjEc7zs" target="_blank" rel="noopener">
-      <img src="media/8m4XbjEc7zs-v.jpg" alt="" loading="lazy"><i></i><b>Набивання до 8000 шт/год</b></a><a class="video" href="https://www.youtube.com/shorts/W5ccOzmd4oE" target="_blank" rel="noopener">
-      <img src="media/W5ccOzmd4oE-v.jpg" alt="" loading="lazy"><i></i><b>Целофанатор у роботі</b></a><a class="video" href="https://www.youtube.com/shorts/ajmGqmzQUH0" target="_blank" rel="noopener">
-      <img src="media/ajmGqmzQUH0-v.jpg" alt="" loading="lazy"><i></i><b>Пакування гільз у пакети</b></a><a class="video" href="https://www.youtube.com/shorts/lWKtS33xzOQ" target="_blank" rel="noopener">
-      <img src="media/lWKtS33xzOQ-v.jpg" alt="" loading="lazy"><i></i><b>Набивання 1800 шт/год</b></a></div>
-</section>
 </main>
 
 <section class="fim" id="kontakt">
@@ -382,8 +378,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opa
 (function(){
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  if (matchMedia('(max-width: 999px)').matches) document.querySelectorAll('details.ficha').forEach(function(d){ d.open = false; });
+
   // поява + лічильники
-  var alvos = document.querySelectorAll('.slide .info, .slide .ficha, .cap-cab');
+  var alvos = document.querySelectorAll('.slide .info, .slide .ficha, .cap-cab, .mat');
   alvos.forEach(function(a){ a.classList.add('entra'); });
   function conta(el){
     var fim = parseFloat(el.dataset.conta), casas = +el.dataset.casas || 0, t0 = null, dur = 1200;
