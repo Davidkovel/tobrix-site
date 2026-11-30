@@ -9,7 +9,7 @@ YOUTUBE = "https://www.youtube.com/@tobrix8"
 
 # Акція. Щоб вимкнути: ON = False.
 PROMO = {
-    "ON": True,
+    "ON": False,
     "PCT": 10,                              # знижка на машини, %
     "END": "2026-12-31T23:59:59+02:00",     # кінець акції (час Києва)
     "GIFT_EUR": 75,                         # подарунок: рулон BOPP (ціна для «економії»)
@@ -131,7 +131,7 @@ S = {
     "offer_s": ("−{pct}% на машини до 31.12", "−{pct}% on machines until 31.12"),
     "left": ("Залишилось", "Ends in"),
     "d": ("д", "d"), "h": ("год", "h"), "m": ("хв", "m"), "s": ("с", "s"),
-    "nav": (["Машини", "Комплекти", "Матеріали", "Контакт"], ["Machines", "Bundles", "Materials", "Contact"]),
+    "nav": (["Машини", "Матеріали", "Відео", "Контакт"], ["Machines", "Materials", "Videos", "Contact"]),
     "eyebrow": ("Обладнання для виробництва гільз", "Cigarette tube production equipment"),
     "h1": ("Від порожньої гільзи до запакованого блоку", "From empty tube to sealed carton"),
     "lead": ("Набивні машини, целофанатори, запайка і плівка. Ціни відкриті, сервіс і ремонт — наші.",
@@ -145,7 +145,7 @@ S = {
     "facts": ([("9 000", "гільз на годину"), ("8", "машин у каталозі"), ("450 €", "найнижча ціна"), ("Сервіс", "ремонт і запчастини")],
               [("9,000", "tubes per hour"), ("8", "machines in stock list"), ("€450", "lowest price"), ("Service", "repair and spare parts")]),
     "cat_k": ("Каталог", "Catalogue"),
-    "cat_h": ("Вісім машин. Кожна з ціною", "Eight machines. Every one priced"),
+    "cat_h": ("Усі машини з цінами", "Every machine, with prices"),
     "specs": ("Усі характеристики", "Full specs"),
     "save": ("Ви економите", "You save"),
     "incl": ("+ рулон BOPP у подарунок", "+ BOPP roll included"),
@@ -173,11 +173,9 @@ S = {
              ("Real videos", "Every machine is filmed at work on our YouTube.")]),
     "faq_k": ("Питання", "Questions"),
     "faq": ([("Ціни остаточні?", "Ціни в євро. Точну суму з доставкою підтвердимо в Telegram чи Viber."),
-             ("Що входить у зимову пропозицію?", "−{pct}% на будь-яку машину і рулон плівки BOPP у подарунок. До 31 грудня."),
              ("Чи є сервіс?", "Так: обслуговування, ремонт і запчастини."),
              ("Як замовити?", "Натисніть «Замовити» і оберіть Telegram, Viber або дзвінок. Текст замовлення копіюється сам.")],
             [("Are the prices final?", "Prices are in euros. We confirm the total with delivery on Telegram or Viber."),
-             ("What is in the winter offer?", "−{pct}% on any machine plus a BOPP film roll included. Until 31 December."),
              ("Do you offer service?", "Yes: maintenance, repair and spare parts."),
              ("How do I order?", "Press “Order” and choose Telegram, Viber or a call. Your order text is copied for you.")]),
     "end_k": ("Контакт", "Contact"),
@@ -232,22 +230,20 @@ def order_btn(pid_or_name, price_txt, L, cls="b b-ink", label=None):
 
 def machine(i, p, L):
     pid, cat, name, kind, n, unit, desc, img, specs, tag = p
-    _, new = promo_price(pid)
+    price = eur(PRICE[pid], L)
     rows = "".join(f"<li><span>{e(k[L])}</span><span>{e(v[L])}</span></li>" for k, v in specs)
     key = "".join(f"<li><span>{e(k[L])}</span><b>{e(v[L])}</b></li>" for k, v in specs[:3])
     t = f'<em class="tag">{e(tag[L])}</em>' if tag else ""
-    return f'''
-    <article class="m" id="m-{pid}" data-m="{i}">
-      <figure class="m-img"><img src="img/cut/{img}.webp" alt="{e(name[L])}" loading="lazy" decoding="async"></figure>
-      <p class="m-n">{i + 1:02d} <span>/ {len(MACHINES):02d}</span> {t}</p>
+    more = f'<details class="m-s"><summary>{S["specs"][L]}</summary><ul>{rows}</ul></details>' if len(specs) > 3 else ""
+    return f"""
+    <article class="m" id="m-{pid}">
+      <figure class="m-img"><img src="img/cut/{img}.webp" alt="{e(name[L])}" loading="lazy" decoding="async">{t}</figure>
       <h3>{e(name[L])}</h3>
       <p class="m-k">{e(kind[L])}</p>
-      <p class="m-d">{e(desc[L])}</p>
       <ul class="m-key">{key}</ul>
-      {price_html(pid, L)}
-      <div class="m-a">{order_btn(name[L], eur(new, L), L)}
-        <details class="m-s"><summary>{S["specs"][L]}</summary><ul>{rows}</ul></details></div>
-    </article>'''
+      {more}
+      <div class="m-f"><div class="pr"><strong>{price}</strong></div>{order_btn(name[L], price, L)}</div>
+    </article>"""
 
 
 def kits_html(L):
@@ -271,7 +267,10 @@ def kits_html(L):
 def page(L):
     offer_on = PROMO["ON"]
     pct = PROMO["PCT"]
-    machines = "".join(machine(i, p, L) for i, p in enumerate(MACHINES))
+    machines = "".join(
+        f'<div class="grupa"><header class="grupa-h"><h3>{e(t[L])}</h3><span>{e(line[L])}</span></header>'
+        f'<div class="grid">{"".join(machine(i, p, L) for i, p in enumerate(MACHINES) if p[1] == cid)}</div></div>'
+        for cid, _, t, line in CATS if cid != "materialy")
     stage = "".join(f'<img src="img/cut/{p[7]}.webp" alt="" data-st="{i}"{" class=on" if i == 0 else ""} decoding="async">' for i, p in enumerate(MACHINES))
     stage_names = "".join(f'<span data-sn="{i}"{" class=on" if i == 0 else ""}>{e(p[2][L])}</span>' for i, p in enumerate(MACHINES))
     mats = "".join(
@@ -285,7 +284,7 @@ def page(L):
     cheapest = eur(min(promo_price(p[0])[1] for p in MACHINES), L)
     facts = "".join(f'<li><b>{e(cheapest if i == 2 else v)}</b><span>{e(t)}</span></li>' for i, (v, t) in enumerate(S["facts"][L]))
     shift = "".join(f'<li data-sh="{i}"><b>{e(v)}</b><span>{e(t)}</span></li>' for i, (v, t) in enumerate(S["shift"][L]))
-    nav_ids = ["katalog", "komplekty", "materialy", "kontakt"]
+    nav_ids = ["katalog", "materialy", "video", "kontakt"]
     nav = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in zip(nav_ids, S["nav"][L]))
     callouts = "".join(f'<li class="co co{i}"><span>{e(t[L])}</span></li>' for i, t in enumerate(S["callouts"]))
     lang = ('<a href="index.html" aria-current="page">UA</a><a href="en.html" hreflang="en">EN</a>' if L == 0 else
