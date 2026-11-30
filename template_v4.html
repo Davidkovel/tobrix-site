@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="{{LANGCODE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{META}}">
+<meta name="theme-color" content="#434b34">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{META}}">
+<meta property="og:image" content="img/cut/vacuum-filling-machine-electricity.webp">
+<link rel="alternate" hreflang="uk" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#434b34; --olive2:#3a412d; --olive3:#4d5640; --cream:#f1ece0; --mute:rgba(241,236,224,.66); --line:rgba(241,236,224,.16);
+  --sand1:#efe7d6; --sand2:#d2c5a6; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --curva:cubic-bezier(.16,1,.3,1); --wrap:min(1100px,100% - 2*clamp(1.1rem,4vw,2.5rem));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{background:var(--olive);color:var(--cream);font:300 1.02rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+ul{list-style:none}
+.w{width:var(--wrap);margin-inline:auto}
+
+/* шапка */
+.topo{position:fixed;inset:0 0 auto;z-index:20;height:3.4rem;background:rgba(67,75,52,.92);border-bottom:1px solid var(--line)}
+@supports(backdrop-filter:blur(1px)){.topo{background:rgba(67,75,52,.78);backdrop-filter:blur(12px)}}
+.topo .w{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.marca{font-weight:500;letter-spacing:.32em;font-size:.86rem;display:flex;align-items:center;gap:.7rem}
+.marca svg{width:14px;height:20px}
+.menu{display:flex;gap:2rem;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--mute)}
+.menu a{padding:.3rem 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.menu a:hover{color:var(--cream);border-color:var(--cream)}
+.dir{display:flex;align-items:center;gap:1.2rem;font-size:.74rem;letter-spacing:.2em}
+.lang{display:flex;gap:.6rem;padding-left:1.2rem;border-left:1px solid var(--line)}
+.lang a{color:var(--mute)}.lang a[aria-current]{color:var(--cream)}
+.tel{letter-spacing:.08em}
+@media(max-width:900px){.menu{display:none}}
+@media(max-width:420px){.marca{letter-spacing:.2em}.tel{display:none}}
+
+/* hero: машини як на фотостудії */
+.hero{position:relative;margin-top:3.4rem;height:min(72svh,700px);min-height:420px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 20%,var(--sand1) 0%,#e3d8c0 45%,var(--sand2) 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(to top,rgba(67,75,52,.35),transparent)}
+.cena{position:absolute;inset:0;transform-origin:50% 70%;animation:respira 14s ease-in-out infinite alternate}
+@keyframes respira{to{transform:scale(1.06)}}
+.cena img{position:absolute;bottom:13%;object-fit:contain;filter:drop-shadow(0 34px 30px rgba(60,50,30,.35));opacity:0;transform:translateY(60px)}
+.pronto .cena img{opacity:1;transform:none;transition:opacity 1.2s var(--curva),transform 1.6s var(--curva)}
+.cena .c1{left:50%;height:74%;translate:-50% 0;transition-delay:.1s!important}
+.cena .c2{left:3%;height:34%;transition-delay:.35s!important}
+.cena .c3{right:3%;height:30%;transition-delay:.55s!important}
+.cena .c4{left:27%;height:24%;bottom:9%;transition-delay:.75s!important}
+.cena .c5{right:27%;height:22%;bottom:9%;transition-delay:.9s!important}
+@media(max-width:700px){.hero{height:58svh}.cena .c1{height:76%;bottom:12%}.cena .c2,.cena .c3{display:none}}
+.chao{position:absolute;left:8%;right:8%;bottom:9%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,60,40,.28),transparent)}
+.ver{position:absolute;right:1.4rem;bottom:1.4rem;z-index:2;display:flex;align-items:center;gap:.6rem;padding:.7rem 1.1rem;border-radius:99px;
+  background:rgba(58,65,45,.82);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;transition:background .25s}
+.ver:hover{background:var(--olive2)}
+
+/* вступ */
+.intro{padding:clamp(3rem,7vw,5.5rem) 0 clamp(2rem,4vw,3rem)}
+.k{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.intro-g{display:grid;gap:1.6rem;margin-top:1.2rem}
+@media(min-width:900px){.intro-g{grid-template-columns:1.3fr 1fr;align-items:end}}
+h1{font:500 clamp(2.4rem,1.6rem + 3.4vw,4.4rem)/1.02 var(--serif);letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:44ch}
+.intro-n{display:flex;align-items:baseline;gap:.8rem;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.intro-n b{font:500 2.4rem/1 var(--serif)}.intro-n span{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+
+/* кнопки */
+.b{display:inline-flex;align-items:center;gap:.9rem;height:3rem;padding:0 1.5rem;border-radius:99px;background:var(--cream);color:var(--olive2);
+  font-size:.74rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,transform .25s var(--curva)}
+.b i{font-style:normal;transition:transform .25s var(--curva)}
+.b:hover{background:#fff8ea}.b:hover i{transform:translateX(4px)}
+.b-o{background:none;color:var(--cream);border:1px solid rgba(241,236,224,.4)}
+.b-o:hover{background:rgba(241,236,224,.08)}
+.b-s{height:2.6rem;padding:0 1.1rem}
+
+/* група */
+.grp{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap;padding:clamp(3rem,6vw,5rem) 0 0}
+.grp span{font-size:.72rem;letter-spacing:.24em;color:var(--mute)}
+.grp h2{font:500 clamp(2.6rem,1.8rem + 3vw,4rem)/1 var(--serif)}
+.grp p{color:var(--mute);flex-basis:100%}
+
+/* товар — як «поверх» */
+.it{padding:clamp(2.4rem,5vw,4rem) 0;border-top:1px solid var(--line);margin-top:clamp(2rem,4vw,3rem)}
+.grp + .it{margin-top:1.6rem}
+.it-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.it-k{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:.5rem}
+.it h3{font:500 clamp(1.9rem,1.4rem + 1.8vw,2.8rem)/1.05 var(--serif)}
+.it-n{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;white-space:nowrap}
+.it-d{color:var(--mute);max-width:62ch;margin-top:1rem}
+.it-g{display:grid;gap:1.8rem;margin-top:1.8rem}
+@media(min-width:900px){.it-g{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:3rem;align-items:start}}
+.foto{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;
+  background:radial-gradient(110% 100% at 50% 15%,var(--sand1),#e2d7bf 55%,var(--sand2))}
+.foto::after{content:"";position:absolute;left:14%;right:14%;bottom:7%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,60,40,.3),transparent)}
+.foto img{position:absolute;z-index:1;left:50%;bottom:10%;height:72%;width:auto;max-width:76%;object-fit:contain;translate:-50% 0;
+  filter:drop-shadow(0 22px 22px rgba(60,50,30,.3));transition:transform 1.4s var(--curva)}
+.it-f:hover .foto img{transform:scale(1.04)}
+.tag{position:absolute;z-index:2;left:1rem;top:1rem;font-style:normal;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  background:var(--olive2);color:var(--cream);padding:.4rem .8rem;border-radius:99px}
+figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;font-weight:400}
+figcaption span+span{color:var(--mute)}
+.it-sk{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding-bottom:.8rem}
+.it-s ul,.mat ul,.srv{border-top:1px solid var(--line)}
+.it-s li,.mat li,.srv li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.it-s li span:first-child,.mat li span:first-child{color:var(--mute)}
+.it-s li span+span,.mat li span+span{text-align:right;font-weight:400}
+.it-s .pr span+span{font:500 1.5rem/1 var(--serif)}
+.it-s .b{margin-top:1.4rem}
+
+/* матеріали */
+.sec{padding:clamp(4rem,8vw,6rem) 0 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sec-h h2{font:500 clamp(2.6rem,1.8rem + 3vw,4rem)/1 var(--serif)}
+.sec-h p{color:var(--mute)}
+.mats{display:grid;gap:1.6rem;margin-top:2rem}
+@media(min-width:800px){.mats{grid-template-columns:repeat(3,1fr)}}
+.foto-s{aspect-ratio:4/3}
+.foto-s img{height:70%;bottom:14%}
+.mat{display:flex;flex-direction:column}
+.mat h3{font:500 1.7rem/1.1 var(--serif);margin:1rem 0 .4rem}
+.mat>p{color:var(--mute);font-size:.95rem;margin-bottom:1rem}
+.mat-f{margin-top:auto!important;padding-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem}
+.mat-f strong{font:500 1.6rem/1 var(--serif)}
+
+/* відео */
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem}
+@media(max-width:800px){.vids{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:.5rem}.v{scroll-snap-align:start}}
+.v{position:relative;aspect-ratio:9/14;border-radius:16px;overflow:hidden;background:var(--olive2)}
+.v img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transform-origin:50% 60%;filter:saturate(1.15) contrast(1.05);transition:transform 1.2s var(--curva)}
+.v:hover img{transform:scale(1.26)}
+.v::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(40,45,30,.85),transparent 50%)}
+.play{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;
+  background:rgba(241,236,224,.9);color:var(--olive2);font-size:.9rem;padding-left:.2rem;transition:transform .3s var(--curva)}
+.v:hover .play{transform:scale(1.1)}
+.v b{position:absolute;z-index:1;left:1rem;right:1rem;bottom:1rem;font-weight:400;line-height:1.3}
+
+/* сервіс */
+.srv{margin-top:2rem}
+.srv li{font-size:1.05rem}.srv li span:first-child{font:500 1.5rem/1.2 var(--serif)}
+.srv li span+span{color:var(--mute);text-align:right;align-self:center}
+
+/* контакт */
+.fim{margin-top:clamp(4rem,8vw,6rem);background:var(--olive2);padding:clamp(3.5rem,7vw,5.5rem) 0 2rem}
+.fim h2{font:500 clamp(2.6rem,1.8rem + 3vw,4rem)/1 var(--serif)}
+.fim>.w>p{color:var(--mute);margin-top:.8rem}
+.fim-tel{display:inline-block;font:500 clamp(2rem,1.4rem + 2.4vw,3.2rem)/1 var(--serif);margin-top:2rem;letter-spacing:.02em}
+.fim .acts{margin-top:1.4rem}
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;margin-top:4rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--mute)}
+
+/* нижня кнопка на телефоні */
+.dock{position:fixed;left:.8rem;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:19;display:flex;gap:.5rem;transform:translateY(160%);transition:transform .5s var(--curva)}
+.dock.on{transform:none}
+.dock .b{flex:1;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.dock .b-o{flex:none;background:var(--olive2);width:3rem;padding:0;justify-content:center}
+@media(min-width:900px){.dock{display:none}}
+
+/* вікно замовлення */
+.sheet{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;background:rgba(30,34,24,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+@media(min-width:700px){.sheet{place-items:center}}
+.sheet-in{width:min(100%,440px);background:var(--olive);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:1.6rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet-in{border-radius:20px}}
+.sheet h3{font:500 2rem/1.1 var(--serif)}
+.sheet .item{color:var(--mute);margin-top:.4rem}.sheet .item b{color:var(--cream);font-weight:400}
+.sheet .ok{font-size:.85rem;color:#d8e0b8;min-height:1.3rem;margin-top:.4rem}
+.ops{display:grid;gap:.5rem;margin-top:1rem}
+.ops a{display:flex;justify-content:space-between;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:12px;transition:background .25s}
+.ops a:hover{background:var(--olive3)}
+.x{margin-top:1rem;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* поява */
+.js [data-r]{opacity:0;transform:translateY(34px)}
+.js [data-r].vis{opacity:1;transform:none;transition:opacity 1s var(--curva),transform 1.1s var(--curva)}
+.js .it-f[data-r] .foto{clip-path:inset(12% 0 0 0 round 16px)}
+.js .it-f[data-r] .foto img{scale:1.12}
+.js .it-f[data-r].vis .foto{clip-path:inset(0 0 0 0 round 16px);transition:clip-path 1.3s var(--curva)}
+.js .it-f[data-r].vis .foto img{scale:1;transition:scale 1.8s var(--curva),transform 1.4s var(--curva)}
+@media(prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}.js .it-f[data-r] .foto{clip-path:none}.cena{animation:none}.cena img{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="w">
+  <a class="marca" href="#"><svg viewBox="0 0 14 20" aria-hidden="true"><rect x="1" y="4" width="3" height="16" fill="currentColor" opacity=".55"/><rect x="5.5" y="0" width="3" height="20" fill="currentColor"/><rect x="10" y="7" width="3" height="13" fill="currentColor" opacity=".55"/></svg>TOBRIX</a>
+  <nav class="menu" aria-label="Menu">{{NAV}}</nav>
+  <div class="dir"><a class="tel" href="{{TEL_HREF}}">{{TEL}}</a><nav class="lang" aria-label="Language">{{LANG}}</nav></div>
+</div></header>
+
+<main>
+<section class="hero" aria-label="TOBRIX">
+  <div class="cena">
+    <i class="chao"></i>
+    <img class="c2" src="img/cut/filling-machine-nirvana.webp" alt="">
+    <img class="c3" src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="">
+    <img class="c1" src="img/cut/vacuum-filling-machine-electricity.webp" alt="" fetchpriority="high">
+  </div>
+  <a class="ver" href="#video">▶ {{WATCH}}</a>
+</section>
+
+<section class="intro w">
+  <p class="k" data-r>{{K}}</p>
+  <div class="intro-g">
+    <h1 data-r>{{H1}}</h1>
+    <div data-r>
+      <p class="lead">{{LEAD}}</p>
+      <div class="intro-n"><b>{{N}}</b><span>{{TOTAL}}</span></div>
+      <div class="acts"><a class="b" href="#katalog">{{SEE}}<i aria-hidden="true">↓</i></a><a class="b b-o" href="{{TEL_HREF}}">{{TEL}}</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="w" id="katalog">{{ITEMS}}</div>
+
+<section class="sec w" id="materialy">
+  <header class="sec-h" data-r><h2>{{MAT_H}}</h2><p>{{MAT_L}}</p></header>
+  <div class="mats">{{MATS}}</div>
+</section>
+
+<section class="sec w" id="video">
+  <header class="sec-h" data-r><h2>{{VID_H}}</h2><p>{{VID_L}}</p></header>
+  <div class="vids">{{VIDEOS}}</div>
+</section>
+
+<section class="sec w">
+  <header class="sec-h" data-r><h2>{{SRV_H}}</h2></header>
+  <ul class="srv">{{SRV}}</ul>
+</section>
+</main>
+
+<footer class="fim" id="kontakt"><div class="w">
+  <h2 data-r>{{END_H}}</h2>
+  <p data-r>{{END_L}}</p>
+  <a class="fim-tel" href="{{TEL_HREF}}" data-r>{{TEL}}</a>
+  <div class="acts" data-r>
+    <button class="b" type="button" data-pedido="" data-preco="">{{ORDER}}<i aria-hidden="true">→</i></button>
+    <a class="b b-o" href="#" data-tg target="_blank" rel="noopener">Telegram</a>
+    <a class="b b-o" href="#" data-vb>Viber</a>
+  </div>
+  <div class="rodape"><span>© TOBRIX · {{VAT}}</span><span>{{FOOT}}</span><a href="{{YT}}" target="_blank" rel="noopener">YouTube · @tobrix8</a></div>
+</div></footer>
+
+<div class="dock" data-dock>
+  <button class="b" type="button" data-pedido="" data-preco="">{{ORDER}}<i aria-hidden="true">→</i></button>
+  <a class="b b-o" href="{{TEL_HREF}}" aria-label="{{CALL}}">☎</a>
+</div>
+
+<div class="sheet" data-sheet role="dialog" aria-modal="true" aria-labelledby="sheet-h">
+  <div class="sheet-in">
+    <h3 id="sheet-h">{{SHEET_H}}</h3>
+    <p class="item" data-sheet-item></p>
+    <p class="ok" data-sheet-ok></p>
+    <div class="ops">
+      <a data-tg target="_blank" rel="noopener">Telegram <span>↗</span></a>
+      <a data-vb>Viber <span>↗</span></a>
+      <a href="{{TEL_HREF}}">{{CALL}} <span>{{TEL}}</span></a>
+    </div>
+    <button class="x" type="button" data-x>{{CLOSE}}</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var CFG = {{CFG}}, D = document, H = D.documentElement;
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ H.classList.add('pronto'); }); });
+
+  // поява зі скролом: по черзі, характеристики — рядок за рядком
+  if (!reduz && 'IntersectionObserver' in window){
+    H.classList.add('js');
+    var io = new IntersectionObserver(function(es){
+      var k = 0;
+      es.forEach(function(e){ if (e.isIntersecting){ var el = e.target; setTimeout(function(){ el.classList.add('vis'); }, Math.min(k++, 8) * 90); io.unobserve(el); } });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    D.querySelectorAll('[data-r]').forEach(function(x){ io.observe(x); });
+  }
+
+  // месенджери
+  var tg = 'https://t.me/+' + CFG.tel, vb = 'viber://chat?number=%2B' + CFG.tel;
+  D.querySelectorAll('[data-tg]').forEach(function(a){ a.href = tg; });
+  D.querySelectorAll('[data-vb]').forEach(function(a){ a.href = vb; });
+
+  // вікно замовлення: текст копіюється сам
+  var sh = D.querySelector('[data-sheet]'), sItem = sh.querySelector('[data-sheet-item]'), sOk = sh.querySelector('[data-sheet-ok]'), back = null;
+  function abre(btn){
+    back = btn;
+    var item = btn.dataset.pedido, preco = btn.dataset.preco;
+    sItem.textContent = ''; sOk.textContent = '';
+    if (item){
+      var b = D.createElement('b'); b.textContent = item; sItem.appendChild(b);
+      if (preco) sItem.appendChild(D.createTextNode(' · ' + preco));
+      var txt = CFG.msg.replace('{item}', item).replace('{price}', preco);
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ sOk.textContent = '✓ ' + CFG.copied; }, function(){});
+    }
+    sh.classList.add('on');
+    sh.querySelector('.ops a').focus({preventScroll: true});
+  }
+  function fecha(){ sh.classList.remove('on'); if (back) back.focus({preventScroll: true}); }
+  D.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-pedido]'); if (b){ ev.preventDefault(); abre(b); return; }
+    if (ev.target === sh || ev.target.closest('[data-x]')) fecha();
+  });
+  addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && sh.classList.contains('on')) fecha(); });
+
+  // нижня кнопка: після hero і до контакту
+  var dock = D.querySelector('[data-dock]'), ultimo = -1;
+  function quadro(){
+    var y = scrollY;
+    if (y !== ultimo){
+      ultimo = y;
+      var fim = D.getElementById('kontakt').getBoundingClientRect().top;
+      dock.classList.toggle('on', y > innerHeight * .8 && fim > innerHeight * .9);
+    }
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+})();
+</script>
+</body>
+</html>

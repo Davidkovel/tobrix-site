@@ -1,488 +1,420 @@
 <!DOCTYPE html>
-<html lang="uk" data-promo="0">
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOBRIX — обладнання для виробництва гільз. Ціни в €</title>
-<meta name="description" content="Набивні машини до 9 000 шт/год, целофанатори, апарати для запайки, плівка BOPP. Ціни на сайті. Продаж, сервіс і ремонт.">
-<meta name="theme-color" content="#edebe6">
-<meta property="og:title" content="TOBRIX — обладнання для виробництва гільз. Ціни в €">
-<meta property="og:description" content="Набивні машини до 9 000 шт/год, целофанатори, апарати для запайки, плівка BOPP. Ціни на сайті. Продаж, сервіс і ремонт.">
+<title>TOBRIX — машини для набивання і пакування гільз</title>
+<meta name="description" content="Набивні машини до 9 000 шт/год, целофанатори, апарати для запайки, плівка BOPP. Опис, характеристики і ціни. Продаж, сервіс і ремонт.">
+<meta name="theme-color" content="#434b34">
+<meta property="og:title" content="TOBRIX — машини для набивання і пакування гільз">
+<meta property="og:description" content="Набивні машини до 9 000 шт/год, целофанатори, апарати для запайки, плівка BOPP. Опис, характеристики і ціни. Продаж, сервіс і ремонт.">
 <meta property="og:image" content="img/cut/vacuum-filling-machine-electricity.webp">
 <link rel="alternate" hreflang="uk" href="index.html">
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/cut/vacuum-filling-machine-electricity.webp">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#edebe6; --paper2:#e2dfd8; --ink:#111110; --ink2:#1c1b19; --grey:#6d6b66; --line:rgba(17,17,16,.14);
-  --sig:#2b2a27; --sig-t:#4a4843; --on-dark:#edebe6; --grey-d:#a9a69f; --line-d:rgba(237,235,230,.14);
-  --curva:cubic-bezier(.16,1,.3,1); --t-toque:200ms; --t-entra:700ms; --t-cena:1200ms;
-  --f:"Inter Tight",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
-  --s-1:clamp(.74rem,.72rem + .12vw,.82rem); --s0:clamp(.98rem,.94rem + .2vw,1.08rem); --s1:clamp(1.2rem,1.05rem + .6vw,1.6rem);
-  --s2:clamp(1.9rem,1.4rem + 2vw,3.2rem); --s3:clamp(1.9rem,1.4rem + 2vw,3.2rem); --s4:clamp(2.3rem,1.5rem + 3vw,4.4rem);
-  --lado:clamp(1.1rem,3.6vw,3rem); --offer:0px; --topo:4.2rem;
+  --olive:#434b34; --olive2:#3a412d; --olive3:#4d5640; --cream:#f1ece0; --mute:rgba(241,236,224,.66); --line:rgba(241,236,224,.16);
+  --sand1:#efe7d6; --sand2:#d2c5a6; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --curva:cubic-bezier(.16,1,.3,1); --wrap:min(1100px,100% - 2*clamp(1.1rem,4vw,2.5rem));
 }
-html[data-promo="1"]{--offer:2.4rem}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:calc(var(--topo) + var(--offer) + 1rem);-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:400 var(--s0)/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{background:var(--olive);color:var(--cream);font:300 1.02rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
-ul,ol{list-style:none}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:60;background:var(--ink);color:var(--paper);padding:.6rem 1rem}
-.k{font-family:var(--mono);font-size:var(--s-1);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:.6rem}
-
-.h2{font-size:var(--s3);font-weight:600;letter-spacing:-.045em;line-height:.95;margin-top:1rem;max-width:16ch}
-
-/* кнопки */
-.b{display:inline-flex;align-items:center;justify-content:space-between;gap:1.4rem;height:3.2rem;padding:0 1.3rem;font-weight:600;font-size:.98rem;border-radius:2px;white-space:nowrap;
-  transition:background var(--t-toque) var(--curva),color var(--t-toque) var(--curva),border-color var(--t-toque) var(--curva)}
-.b i{font-style:normal;transition:transform var(--t-toque) var(--curva)}
-.b:hover i{transform:translateX(4px)}
-.b-ink{background:var(--ink);color:var(--paper)}
-.b-ink:hover{background:#3a3935}
-.b-sig{background:var(--on-dark);color:var(--ink)}
-.b-sig:hover{background:#fff}
-.b-line{border:1px solid var(--line);color:var(--ink)}
-.b-line:hover{border-color:var(--ink)}
-.dark .b-line{border-color:var(--line-d);color:var(--on-dark)}
-.dark .b-line:hover{border-color:var(--on-dark)}
-
-/* пропозиція */
-.offer{position:fixed;inset:0 0 auto;z-index:21;height:var(--offer);display:flex;align-items:center;justify-content:center;gap:1.4rem;padding:0 var(--lado);
-  background:var(--ink);color:var(--on-dark);font-size:var(--s-1);white-space:nowrap}
-.offer-t::before,.offer-t-s::before{content:"";display:inline-block;width:.45rem;height:.45rem;background:var(--sig);margin-right:.7rem;vertical-align:.08em}
-.offer-t-s{display:none}
-.offer-c{font-family:var(--mono);color:var(--grey-d)}
-.offer-c b{color:var(--sig);font-weight:500;font-variant-numeric:tabular-nums}
-@media(max-width:760px){.offer{justify-content:space-between}.offer-t{display:none}.offer-t-s{display:inline}}
+ul{list-style:none}
+.w{width:var(--wrap);margin-inline:auto}
 
 /* шапка */
-.topo{position:fixed;left:0;right:0;top:var(--offer);z-index:20;height:var(--topo);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--lado);
-  background:rgba(237,235,230,.94);border-bottom:1px solid transparent;transition:border-color var(--t-toque) var(--curva)}
-.topo.lin{border-color:var(--line)}
-@supports(backdrop-filter:blur(1px)){.topo{background:rgba(237,235,230,.82);backdrop-filter:saturate(1.4) blur(14px)}}
-.marca{font-weight:800;font-size:1.15rem;letter-spacing:.14em;display:flex;align-items:center;gap:.55rem}
-.marca::before{content:"";width:.9rem;height:.9rem;background:var(--sig)}
-.menu{display:flex;gap:2rem;font-size:.92rem;color:var(--grey)}
-.menu a{transition:color var(--t-toque)}
-.menu a:hover{color:var(--ink)}
-.topo-d{display:flex;align-items:center;gap:.8rem}
-.lang{display:flex;font-family:var(--mono);font-size:.74rem}
-.lang a{padding:.3rem .45rem;color:var(--grey)}
-.lang a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sig)}
-.tel{font-family:var(--mono);font-size:.82rem;font-variant-numeric:tabular-nums;border:1px solid var(--ink);height:2.4rem;display:inline-flex;align-items:center;padding:0 .9rem;border-radius:2px;white-space:nowrap;transition:background var(--t-toque),color var(--t-toque)}
-.tel:hover{background:var(--ink);color:var(--paper)}
-@media(max-width:980px){.menu{display:none}}
-@media(max-width:420px){.marca{font-size:1rem}.tel{font-size:.72rem;padding:0 .6rem}.lang a{padding:.3rem .3rem}}
+.topo{position:fixed;inset:0 0 auto;z-index:20;height:3.4rem;background:rgba(67,75,52,.92);border-bottom:1px solid var(--line)}
+@supports(backdrop-filter:blur(1px)){.topo{background:rgba(67,75,52,.78);backdrop-filter:blur(12px)}}
+.topo .w{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.marca{font-weight:500;letter-spacing:.32em;font-size:.86rem;display:flex;align-items:center;gap:.7rem}
+.marca svg{width:14px;height:20px}
+.menu{display:flex;gap:2rem;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--mute)}
+.menu a{padding:.3rem 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.menu a:hover{color:var(--cream);border-color:var(--cream)}
+.dir{display:flex;align-items:center;gap:1.2rem;font-size:.74rem;letter-spacing:.2em}
+.lang{display:flex;gap:.6rem;padding-left:1.2rem;border-left:1px solid var(--line)}
+.lang a{color:var(--mute)}.lang a[aria-current]{color:var(--cream)}
+.tel{letter-spacing:.08em}
+@media(max-width:900px){.menu{display:none}}
+@media(max-width:420px){.marca{letter-spacing:.2em}.tel{display:none}}
 
-/* hero */
-.hero{padding:calc(var(--topo) + var(--offer) + clamp(1.5rem,4vw,3.5rem)) var(--lado) 0}
-.hero-g{display:grid;gap:clamp(1.5rem,4vw,3rem);align-items:center}
-@media(min-width:1000px){.hero-g{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
-.hero h1{font-size:var(--s4);font-weight:600;letter-spacing:-.055em;line-height:.92;margin-top:1.4rem}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.hero h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform var(--t-cena) var(--curva)}
-.pronto .hero h1 .w>span{transform:none}
-.lead{font-size:var(--s1);line-height:1.35;color:var(--grey);max-width:30ch;margin-top:1.6rem;letter-spacing:-.01em}
-.hero-a{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
-.live{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--line);display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .8rem;font-size:var(--s-1);color:var(--grey)}
-.live b{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.live i{width:.5rem;height:.5rem;border-radius:50%;background:var(--sig);align-self:center;animation:ponto 1.6s steps(2) infinite}
-@keyframes ponto{50%{opacity:.2}}
-@media(max-width:999px){.hero-g>figure{order:-1}.lead{display:none}.live{margin-top:1.6rem}}
+/* hero: машини як на фотостудії */
+.hero{position:relative;margin-top:3.4rem;height:min(72svh,700px);min-height:420px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 20%,var(--sand1) 0%,#e3d8c0 45%,var(--sand2) 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(to top,rgba(67,75,52,.35),transparent)}
+.cena{position:absolute;inset:0;transform-origin:50% 70%;animation:respira 14s ease-in-out infinite alternate}
+@keyframes respira{to{transform:scale(1.06)}}
+.cena img{position:absolute;bottom:13%;object-fit:contain;filter:drop-shadow(0 34px 30px rgba(60,50,30,.35));opacity:0;transform:translateY(60px)}
+.pronto .cena img{opacity:1;transform:none;transition:opacity 1.2s var(--curva),transform 1.6s var(--curva)}
+.cena .c1{left:50%;height:74%;translate:-50% 0;transition-delay:.1s!important}
+.cena .c2{left:3%;height:34%;transition-delay:.35s!important}
+.cena .c3{right:3%;height:30%;transition-delay:.55s!important}
+.cena .c4{left:27%;height:24%;bottom:9%;transition-delay:.75s!important}
+.cena .c5{right:27%;height:22%;bottom:9%;transition-delay:.9s!important}
+@media(max-width:700px){.hero{height:58svh}.cena .c1{height:76%;bottom:12%}.cena .c2,.cena .c3{display:none}}
+.chao{position:absolute;left:8%;right:8%;bottom:9%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,60,40,.28),transparent)}
+.ver{position:absolute;right:1.4rem;bottom:1.4rem;z-index:2;display:flex;align-items:center;gap:.6rem;padding:.7rem 1.1rem;border-radius:99px;
+  background:rgba(58,65,45,.82);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;transition:background .25s}
+.ver:hover{background:var(--olive2)}
 
-/* стенд з машиною */
-.bench{position:relative;aspect-ratio:1/1;background:var(--paper2);overflow:hidden;isolation:isolate}
-.bench::before{content:"";position:absolute;inset:0;z-index:-1;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px;
-  -webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent);mask-image:radial-gradient(closest-side,#000 35%,transparent)}
-.bench::after{content:"";position:absolute;left:16%;right:16%;bottom:8%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.26),transparent);z-index:-1}
-.bench>img{position:absolute;left:50%;bottom:10%;height:78%;width:auto;max-width:84%;object-fit:contain;translate:-50% 0}
-.bench .ref{position:absolute;left:1rem;top:.9rem;font-family:var(--mono);font-size:.7rem;color:var(--grey);line-height:1.5}
-.bench .ref b{color:var(--ink);font-weight:500}
-@media(max-width:999px){.hero .bench{aspect-ratio:5/4}}
+/* вступ */
+.intro{padding:clamp(3rem,7vw,5.5rem) 0 clamp(2rem,4vw,3rem)}
+.k{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.intro-g{display:grid;gap:1.6rem;margin-top:1.2rem}
+@media(min-width:900px){.intro-g{grid-template-columns:1.3fr 1fr;align-items:end}}
+h1{font:500 clamp(2.4rem,1.6rem + 3.4vw,4.4rem)/1.02 var(--serif);letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:44ch}
+.intro-n{display:flex;align-items:baseline;gap:.8rem;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.intro-n b{font:500 2.4rem/1 var(--serif)}.intro-n span{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
 
-.facts{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--ink);margin-top:clamp(2rem,5vw,4rem)}
-@media(min-width:800px){.facts{grid-template-columns:repeat(4,1fr)}}
-.facts li{padding:1.2rem 1rem 1.4rem 0;border-bottom:1px solid var(--line);display:grid;gap:.3rem}
-@media(min-width:800px){.facts li{border-bottom:0;border-right:1px solid var(--line);padding-left:1.2rem}.facts li:first-child{padding-left:0}.facts li:last-child{border-right:0}}
-.facts b{font-size:var(--s1);font-weight:600;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
-.facts span{font-size:var(--s-1);color:var(--grey)}
+/* кнопки */
+.b{display:inline-flex;align-items:center;gap:.9rem;height:3rem;padding:0 1.5rem;border-radius:99px;background:var(--cream);color:var(--olive2);
+  font-size:.74rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,transform .25s var(--curva)}
+.b i{font-style:normal;transition:transform .25s var(--curva)}
+.b:hover{background:#fff8ea}.b:hover i{transform:translateX(4px)}
+.b-o{background:none;color:var(--cream);border:1px solid rgba(241,236,224,.4)}
+.b-o:hover{background:rgba(241,236,224,.08)}
+.b-s{height:2.6rem;padding:0 1.1rem}
 
-/* каталог: просто список товарів */
-.cat{padding:clamp(3rem,7vw,6rem) var(--lado) 0}
-.grupa{margin-top:clamp(2rem,4vw,3rem)}
-.grupa-h{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;padding-bottom:.8rem;border-bottom:1px solid var(--ink)}
-.grupa-h h3{font-size:var(--s1);font-weight:600;letter-spacing:-.02em}
-.grupa-h span{font-family:var(--mono);font-size:var(--s-1);color:var(--grey)}
-.grid{display:grid}
-@media(max-width:699px){.m{box-shadow:inset 0 -1px 0 var(--line);padding-inline:0}}
-@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
-.m{box-shadow:inset -1px -1px 0 var(--line);padding:1.3rem 1.2rem 1.5rem;display:flex;flex-direction:column}
-.m-img{position:relative;aspect-ratio:4/3;background:var(--paper2);margin-bottom:1rem}
-.m-img img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
-.tag{font-style:normal;font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--paper);padding:.2rem .5rem;position:absolute;left:.7rem;top:.7rem}
-.m h3{font-size:1.15rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.m-k{font-size:var(--s-1);color:var(--grey);margin-top:.3rem}
-.m-key{margin-top:.9rem;font-size:.88rem}
-.m-key li{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-top:1px solid var(--line)}
-.m-key span{color:var(--grey)}
-.m-key b{font-weight:500;text-align:right}
-.m-f{margin-top:auto;padding-top:1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.pr strong{font-size:1.5rem;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.m-f .b{height:2.7rem;padding:0 1rem;gap:.8rem;font-size:.9rem}
-.m-s{margin-top:.7rem;font-size:var(--s-1)}
-.m-s summary{list-style:none;cursor:pointer;color:var(--grey);text-decoration:underline;text-underline-offset:4px;width:max-content}
-.m-s summary::-webkit-details-marker{display:none}
-.m-s summary:hover{color:var(--ink)}
-.m-s ul{margin-top:.4rem}
-.m-s li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line)}
-.m-s li span:first-child{color:var(--grey)}
+/* група */
+.grp{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap;padding:clamp(3rem,6vw,5rem) 0 0}
+.grp span{font-size:.72rem;letter-spacing:.24em;color:var(--mute)}
+.grp h2{font:500 clamp(2.6rem,1.8rem + 3vw,4rem)/1 var(--serif)}
+.grp p{color:var(--mute);flex-basis:100%}
 
-/* темні розділи */
-.dark{background:var(--ink);color:var(--on-dark)}
-.dark .k{color:var(--grey-d)}
-
-/* одна машина за місяць */
-.shift{position:relative;height:240svh;margin-top:clamp(4rem,9vw,8rem)}
-.shift-in{position:sticky;top:0;height:100svh;display:grid;align-content:center;padding:calc(var(--topo) + var(--offer)) var(--lado) 2rem;overflow:hidden}
-.shift-num{font-size:clamp(3.6rem,16vw,16rem);font-weight:600;letter-spacing:-.065em;line-height:.85;font-variant-numeric:tabular-nums;margin:1.4rem 0 2rem}
-.shift-bar{height:2px;background:var(--line-d);position:relative}
-.shift-bar i{position:absolute;inset:0;background:var(--sig);transform-origin:left;transform:scaleX(0)}
-.shift ol{display:grid;grid-template-columns:repeat(3,1fr)}
-.shift li{padding:1rem 1rem 0 0;display:grid;gap:.2rem;color:#5f5c57;transition:color var(--t-entra) var(--curva)}
-.shift li b{font-size:var(--s1);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.shift li span{font-family:var(--mono);font-size:var(--s-1)}
-.shift li.on{color:var(--on-dark)}
-.shift-note{font-family:var(--mono);font-size:.72rem;color:#77746e;margin-top:1.6rem}
-
-/* комплекти */
-.kits{padding:clamp(4rem,9vw,8rem) var(--lado) 0}
-.kits-g{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.4rem}
-@media(min-width:900px){.kits-g{grid-template-columns:1fr 1fr}}
-.kit{background:var(--paper);padding:clamp(1.3rem,3vw,2.4rem);display:flex;flex-direction:column}
-.kit:last-child{background:var(--ink);color:var(--on-dark)}
-.kit:last-child header p,.kit:last-child li em{color:var(--grey-d)}
-.kit:last-child ul,.kit:last-child li{border-color:var(--line-d)}
-.kit:last-child .pr s{color:var(--grey-d)}
-.kit:last-child .pr-n{color:var(--sig)}
-.kit:last-child .b-ink{background:var(--sig);color:var(--ink)}
-.kit:last-child .b-ink:hover{background:var(--on-dark)}
-.kit:last-child li img{background:var(--paper2)}
-.kit header p{font-family:var(--mono);font-size:var(--s-1);color:var(--grey)}
-.kit h3{font-size:var(--s2);font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:.5rem}
-.kit ul{margin:1.6rem 0;border-top:1px solid var(--line)}
-.kit li{display:grid;grid-template-columns:3.6rem 1fr auto;gap:1rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
-.kit li img{width:3.6rem;height:2.8rem;object-fit:contain;padding:.15rem}
-.kit li em{font-style:normal;font-family:var(--mono);font-size:var(--s-1);color:var(--grey);font-variant-numeric:tabular-nums}
-.kit footer{margin-top:auto}
-.kit .pr{margin-top:0}
-.kit .b{margin-top:1.4rem}
-.roll{display:block;width:2.4rem;height:2.4rem;border-radius:50%;margin:auto;background:radial-gradient(circle,var(--paper2) 0 22%,#9aa0a3 23% 26%,#d9dde0 27% 64%,#b7bdc1 65% 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+/* товар — як «поверх» */
+.it{padding:clamp(2.4rem,5vw,4rem) 0;border-top:1px solid var(--line);margin-top:clamp(2rem,4vw,3rem)}
+.grp + .it{margin-top:1.6rem}
+.it-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.it-k{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:.5rem}
+.it h3{font:500 clamp(1.9rem,1.4rem + 1.8vw,2.8rem)/1.05 var(--serif)}
+.it-n{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;white-space:nowrap}
+.it-d{color:var(--mute);max-width:62ch;margin-top:1rem}
+.it-g{display:grid;gap:1.8rem;margin-top:1.8rem}
+@media(min-width:900px){.it-g{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:3rem;align-items:start}}
+.foto{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;
+  background:radial-gradient(110% 100% at 50% 15%,var(--sand1),#e2d7bf 55%,var(--sand2))}
+.foto::after{content:"";position:absolute;left:14%;right:14%;bottom:7%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,60,40,.3),transparent)}
+.foto img{position:absolute;z-index:1;left:50%;bottom:10%;height:72%;width:auto;max-width:76%;object-fit:contain;translate:-50% 0;
+  filter:drop-shadow(0 22px 22px rgba(60,50,30,.3));transition:transform 1.4s var(--curva)}
+.it-f:hover .foto img{transform:scale(1.04)}
+.tag{position:absolute;z-index:2;left:1rem;top:1rem;font-style:normal;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  background:var(--olive2);color:var(--cream);padding:.4rem .8rem;border-radius:99px}
+figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;font-weight:400}
+figcaption span+span{color:var(--mute)}
+.it-sk{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding-bottom:.8rem}
+.it-s ul,.mat ul,.srv{border-top:1px solid var(--line)}
+.it-s li,.mat li,.srv li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.it-s li span:first-child,.mat li span:first-child{color:var(--mute)}
+.it-s li span+span,.mat li span+span{text-align:right;font-weight:400}
+.it-s .pr span+span{font:500 1.5rem/1 var(--serif)}
+.it-s .b{margin-top:1.4rem}
 
 /* матеріали */
-.mats{padding:clamp(4rem,9vw,8rem) var(--lado) 0}
-.mats ul{margin-top:2.4rem;border-top:1px solid var(--ink)}
-.mats li{display:grid;grid-template-columns:3rem 1fr auto auto;gap:1.2rem;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
-.mats li h3{font-size:var(--s1);font-weight:600;letter-spacing:-.025em}
-.mats li p{font-family:var(--mono);font-size:var(--s-1);color:var(--grey)}
-.mats li strong{font-size:var(--s1);font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:640px){.mats li{grid-template-columns:2.6rem 1fr auto}.mats li .b{grid-column:2/-1;justify-self:start;height:2.8rem}}
+.sec{padding:clamp(4rem,8vw,6rem) 0 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.sec-h h2{font:500 clamp(2.6rem,1.8rem + 3vw,4rem)/1 var(--serif)}
+.sec-h p{color:var(--mute)}
+.mats{display:grid;gap:1.6rem;margin-top:2rem}
+@media(min-width:800px){.mats{grid-template-columns:repeat(3,1fr)}}
+.foto-s{aspect-ratio:4/3}
+.foto-s img{height:70%;bottom:14%}
+.mat{display:flex;flex-direction:column}
+.mat h3{font:500 1.7rem/1.1 var(--serif);margin:1rem 0 .4rem}
+.mat>p{color:var(--mute);font-size:.95rem;margin-bottom:1rem}
+.mat-f{margin-top:auto!important;padding-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem}
+.mat-f strong{font:500 1.6rem/1 var(--serif)}
 
 /* відео */
-.vids{margin-top:clamp(4rem,9vw,8rem);padding:clamp(3.5rem,7vw,6rem) var(--lado)}
-.vids-g{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(13rem,1fr);gap:1px;margin-top:2.4rem;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
-.vids-g::-webkit-scrollbar{display:none}
-.v{position:relative;aspect-ratio:9/14;overflow:hidden;scroll-snap-align:start;background:var(--ink2)}
-.v img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter var(--t-entra) var(--curva),transform var(--t-entra) var(--curva)}
-.v:hover img{filter:none;transform:scale(1.03)}
-.v::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.85))}
-.v b{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:1;font-weight:600;line-height:1.2}
-.v-p{position:absolute;z-index:1;top:1rem;left:1rem;width:2.6rem;height:2.6rem;background:var(--sig);display:grid;place-items:center}
-.v-p::before{content:"";border-left:.65rem solid var(--ink);border-top:.4rem solid transparent;border-bottom:.4rem solid transparent;margin-left:.15rem}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem}
+@media(max-width:800px){.vids{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:.5rem}.v{scroll-snap-align:start}}
+.v{position:relative;aspect-ratio:9/14;border-radius:16px;overflow:hidden;background:var(--olive2)}
+.v img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transform-origin:50% 60%;filter:saturate(1.15) contrast(1.05);transition:transform 1.2s var(--curva)}
+.v:hover img{transform:scale(1.26)}
+.v::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(40,45,30,.85),transparent 50%)}
+.play{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;
+  background:rgba(241,236,224,.9);color:var(--olive2);font-size:.9rem;padding-left:.2rem;transition:transform .3s var(--curva)}
+.v:hover .play{transform:scale(1.1)}
+.v b{position:absolute;z-index:1;left:1rem;right:1rem;bottom:1rem;font-weight:400;line-height:1.3}
 
-/* чому + питання */
-.why{padding:clamp(4rem,9vw,8rem) var(--lado) 0}
-.why ul{display:grid;margin-top:2.4rem;border-top:1px solid var(--ink)}
-@media(min-width:760px){.why ul{grid-template-columns:repeat(4,1fr)}}
-.why li{padding:1.4rem 1.2rem 1.6rem 0;border-bottom:1px solid var(--line)}
-@media(min-width:760px){.why li{border-bottom:0;border-right:1px solid var(--line);padding-left:1.2rem}.why li:first-child{padding-left:0}.why li:last-child{border-right:0}}
-.why li b{font-family:var(--mono);font-size:var(--s-1);color:var(--sig-t);font-weight:500}
-.why li h3{font-size:var(--s1);font-weight:600;letter-spacing:-.025em;margin-top:1.4rem}
-.why li p{color:var(--grey);font-size:.95rem;margin-top:.4rem}
-.faq{padding:clamp(4rem,9vw,8rem) var(--lado);display:grid;gap:2rem}
-@media(min-width:900px){.faq{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
-.faq-l{border-top:1px solid var(--ink)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:1.2rem 0;font-size:var(--s1);font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:1rem}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-weight:300;transition:transform var(--t-toque) var(--curva)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{color:var(--grey);padding-bottom:1.3rem;max-width:58ch}
+/* сервіс */
+.srv{margin-top:2rem}
+.srv li{font-size:1.05rem}.srv li span:first-child{font:500 1.5rem/1.2 var(--serif)}
+.srv li span+span{color:var(--mute);text-align:right;align-self:center}
 
 /* контакт */
-.fim{padding:clamp(4rem,9vw,8rem) var(--lado) 2rem}
-.fim .h2{max-width:18ch}
-.fim-g{display:grid;gap:2.4rem;margin-top:3rem;align-items:end}
-@media(min-width:900px){.fim-g{grid-template-columns:1.2fr 1fr}}
-.fim-tel{font-size:clamp(2.4rem,7vw,6rem);font-weight:600;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums;display:inline-block;transition:color var(--t-toque)}
-.fim-tel:hover{color:var(--sig)}
-.fim-a{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
-.clock p{font-family:var(--mono);font-size:var(--s-1);color:var(--grey-d)}
-.clock div{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-d);margin-top:.8rem}
-.clock span{padding:.9rem .8rem .2rem 0;border-right:1px solid var(--line-d)}
-.clock span+span{padding-left:.8rem}
-.clock span:last-child{border-right:0}
-.clock b{display:block;font-size:clamp(2rem,5vw,3.6rem);font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.clock i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--grey-d)}
-.rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem 2rem;margin-top:clamp(3rem,7vw,6rem);padding-top:1.4rem;border-top:1px solid var(--line-d);font-family:var(--mono);font-size:.72rem;color:#8c8983}
-.rodape a:hover{color:var(--on-dark)}
+.fim{margin-top:clamp(4rem,8vw,6rem);background:var(--olive2);padding:clamp(3.5rem,7vw,5.5rem) 0 2rem}
+.fim h2{font:500 clamp(2.6rem,1.8rem + 3vw,4rem)/1 var(--serif)}
+.fim>.w>p{color:var(--mute);margin-top:.8rem}
+.fim-tel{display:inline-block;font:500 clamp(2rem,1.4rem + 2.4vw,3.2rem)/1 var(--serif);margin-top:2rem;letter-spacing:.02em}
+.fim .acts{margin-top:1.4rem}
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;margin-top:4rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--mute)}
 
-/* кнопка замовлення на телефоні */
-.dock{display:none}
-@media(max-width:760px){
-  .dock{position:fixed;z-index:19;left:0;right:0;bottom:0;display:flex;gap:1px;background:var(--line);padding-bottom:env(safe-area-inset-bottom);
-    transform:translateY(110%);transition:transform var(--t-entra) var(--curva)}
-  .dock.on{transform:none}
-  .dock .b{flex:1;height:3.6rem;border-radius:0}
-  .dock .b-line{flex:none;width:3.6rem;justify-content:center;background:var(--paper)}
-  .rodape{padding-bottom:4rem}
-}
+/* нижня кнопка на телефоні */
+.dock{position:fixed;left:.8rem;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:19;display:flex;gap:.5rem;transform:translateY(160%);transition:transform .5s var(--curva)}
+.dock.on{transform:none}
+.dock .b{flex:1;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.dock .b-o{flex:none;background:var(--olive2);width:3rem;padding:0;justify-content:center}
+@media(min-width:900px){.dock{display:none}}
 
 /* вікно замовлення */
-.sheet{position:fixed;inset:0;z-index:50;display:grid;align-items:end;justify-items:center;background:rgba(17,17,16,.45);opacity:0;pointer-events:none;transition:opacity var(--t-toque) var(--curva)}
+.sheet{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;background:rgba(30,34,24,.6);opacity:0;pointer-events:none;transition:opacity .3s}
 .sheet.on{opacity:1;pointer-events:auto}
-.sheet-in{width:min(100%,480px);background:var(--paper);padding:1.6rem var(--lado) calc(1.6rem + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform var(--t-entra) var(--curva)}
-.sheet.on .sheet-in{transform:none}
-@media(min-width:761px){.sheet{align-items:center}.sheet-in{padding:2rem}}
-.sheet h3{font-size:var(--s1);font-weight:600;letter-spacing:-.025em}
-.sheet .item{font-family:var(--mono);font-size:var(--s-1);margin-top:.5rem;color:var(--grey)}
-.sheet .item b{color:var(--ink);font-weight:500}
-.sheet .ok{font-family:var(--mono);font-size:.72rem;color:#1d7a46;margin-top:.6rem;min-height:1.1em}
-.sheet .ops{margin-top:1.2rem;border-top:1px solid var(--ink)}
-.sheet .ops a{display:flex;justify-content:space-between;align-items:center;padding:1.05rem 0;border-bottom:1px solid var(--line);font-weight:600;transition:padding var(--t-toque) var(--curva),color var(--t-toque)}
-.sheet .ops a:hover{padding-left:.4rem;color:var(--sig-t)}
-.sheet .ops a span{font-family:var(--mono);font-size:.76rem;font-weight:400;color:var(--grey)}
-.sheet .x{margin-top:1.2rem;font-family:var(--mono);font-size:var(--s-1);color:var(--grey);text-decoration:underline;text-underline-offset:4px}
+@media(min-width:700px){.sheet{place-items:center}}
+.sheet-in{width:min(100%,440px);background:var(--olive);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:1.6rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet-in{border-radius:20px}}
+.sheet h3{font:500 2rem/1.1 var(--serif)}
+.sheet .item{color:var(--mute);margin-top:.4rem}.sheet .item b{color:var(--cream);font-weight:400}
+.sheet .ok{font-size:.85rem;color:#d8e0b8;min-height:1.3rem;margin-top:.4rem}
+.ops{display:grid;gap:.5rem;margin-top:1rem}
+.ops a{display:flex;justify-content:space-between;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:12px;transition:background .25s}
+.ops a:hover{background:var(--olive3)}
+.x{margin-top:1rem;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 
-/* поява фото: шторка, без розмиття */
-.rv{clip-path:inset(0 0 100% 0);transition:clip-path var(--t-cena) var(--curva)}
-.rv.on{clip-path:inset(0)}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important}
-  .hero h1 .w>span{transform:none}.co span{clip-path:none}.rv{clip-path:none}
-  .shift{height:auto}.shift-in{position:static;height:auto;padding:4rem var(--lado)}
-}
-
-/* ── колір: тютюнова зелень + бурштин, без білого і чорного ── */
-:root{--paper:#1f3329;--paper2:#2a4436;--ink:#f2e7cf;--ink2:#e6d8b8;--grey:#b5b59c;--line:rgba(242,231,207,.15);
-  --sig:#e8b04a;--sig-t:#e8b04a;--on-dark:#f2e7cf;--grey-d:#b5b59c;--line-d:rgba(242,231,207,.15);--glow:rgba(232,176,74,.30)}
-body{background:radial-gradient(1200px 700px at 85% -10%,#2f5040 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#27412f 0%,transparent 60%),var(--paper);background-attachment:fixed}
-.topo{background:rgba(31,51,41,.78)!important}
-.dark{background:#182920;color:var(--on-dark)}
-.b-ink,.b-sig,.dark .b-sig{background:var(--sig);color:#1b2b22}
-.b-ink:hover,.b-sig:hover{background:#f3c768}
-.b-line{border-color:rgba(242,231,207,.35)}
-.tel{border-color:rgba(242,231,207,.45)}
-.tel:hover{background:var(--sig);color:#1b2b22;border-color:var(--sig)}
-.marca::before{background:var(--sig);border-radius:50%}
-.lang a[aria-current]{text-decoration-color:var(--sig)}
-.hero h1{color:var(--ink)}
-.hero h1 em,.h2 em{font-style:normal;color:var(--sig)}
-
-/* машина в hero: тепле світло і легке «дихання» */
-.bench{background:radial-gradient(closest-side,var(--glow),transparent 75%),var(--paper2);border-radius:28px}
-.bench::before{opacity:.5}
-.bench>img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:flutua 6s ease-in-out infinite}
-@keyframes flutua{50%{transform:translateY(-12px) rotate(-1deg)}}
-
-/* картки товарів */
-.grid{gap:1.1rem;margin-top:1.2rem}
-.grupa-h{border-bottom-color:rgba(242,231,207,.35)}
-.grupa-h h3{color:var(--sig)}
-.m{box-shadow:none!important;padding:1.1rem 1.1rem 1.4rem!important;border-radius:22px;border:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(242,231,207,.06),rgba(242,231,207,.02));
-  transition:transform var(--t-entra) var(--curva),border-color var(--t-toque),box-shadow var(--t-entra) var(--curva)}
-.m:hover{transform:translateY(-6px);border-color:rgba(232,176,74,.55);box-shadow:0 24px 50px -20px rgba(0,0,0,.6)!important}
-.m-img{border-radius:16px;overflow:hidden;background:radial-gradient(closest-side,var(--glow),transparent 72%),linear-gradient(160deg,#335441,#243a2f)}
-.m-img img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));transition:transform 900ms var(--curva)}
-.m:hover .m-img img{transform:scale(1.07) rotate(-2deg)}
-.tag{background:var(--sig);color:#1b2b22;border-radius:99px}
-.m h3{font-size:1.25rem;margin-top:.2rem}
-.m-k{color:var(--sig);font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
-.m-d{margin-top:.7rem;color:var(--ink2);line-height:1.5}
-.m-key{margin-top:1rem}
-.m-key li:first-child{border-top-color:rgba(242,231,207,.3)}
-.pr strong{color:var(--ink)}
-
-/* поява зі скролом */
-.anim{opacity:0;transform:translateY(40px)}
-.anim.vis{opacity:1;transform:none;transition:opacity 900ms var(--curva),transform 900ms var(--curva)}
-.anim.vis:hover{transform:translateY(-6px)}
-.fim-tel{font-size:var(--s2)!important}
-.grid:has(> .m:nth-child(2):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-@media(prefers-reduced-motion:reduce){.anim{opacity:1;transform:none}.bench>img{animation:none}}
+/* поява */
+.js [data-r]{opacity:0;transform:translateY(34px)}
+.js [data-r].vis{opacity:1;transform:none;transition:opacity 1s var(--curva),transform 1.1s var(--curva)}
+.js .it-f[data-r] .foto{clip-path:inset(12% 0 0 0 round 16px)}
+.js .it-f[data-r] .foto img{scale:1.12}
+.js .it-f[data-r].vis .foto{clip-path:inset(0 0 0 0 round 16px);transition:clip-path 1.3s var(--curva)}
+.js .it-f[data-r].vis .foto img{scale:1;transition:scale 1.8s var(--curva),transform 1.4s var(--curva)}
+@media(prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}.js .it-f[data-r] .foto{clip-path:none}.cena{animation:none}.cena img{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#katalog">До каталогу</a>
-
-<header class="topo" data-topo>
-  <a class="marca" href="#">TOBRIX</a>
+<header class="topo"><div class="w">
+  <a class="marca" href="#"><svg viewBox="0 0 14 20" aria-hidden="true"><rect x="1" y="4" width="3" height="16" fill="currentColor" opacity=".55"/><rect x="5.5" y="0" width="3" height="20" fill="currentColor"/><rect x="10" y="7" width="3" height="13" fill="currentColor" opacity=".55"/></svg>TOBRIX</a>
   <nav class="menu" aria-label="Menu"><a href="#katalog">Машини</a><a href="#materialy">Матеріали</a><a href="#video">Відео</a><a href="#kontakt">Контакт</a></nav>
-  <div class="topo-d"><nav class="lang" aria-label="Language"><a href="index.html" aria-current="page">UA</a><a href="en.html" hreflang="en">EN</a></nav><a class="tel" href="tel:+380932651714">093 265 17 14</a></div>
-</header>
+  <div class="dir"><a class="tel" href="tel:+380932651714">093 265 17 14</a><nav class="lang" aria-label="Language"><a href="index.html" aria-current="page">UA</a><a href="en.html" hreflang="en">EN</a></nav></div>
+</div></header>
 
 <main>
-<section class="hero">
-  <div class="hero-g">
-    <div>
-      <p class="k">Обладнання для виробництва гільз</p>
-      <h1 data-h1>Від порожньої гільзи до запакованого блоку</h1>
-      <p class="lead">Набивні машини, целофанатори, запайка і плівка. Ціни відкриті, сервіс і ремонт — наші.</p>
-      <div class="hero-a">
-        <a class="b b-ink" href="#katalog"><span>Каталог і ціни</span><i aria-hidden="true">↓</i></a>
-        <button class="b b-line" type="button" data-pedido="" data-preco=""><span>Замовити</span><i aria-hidden="true">→</i></button>
-      </div>
-    </div>
-    <figure class="bench">
-      <img src="img/cut/vacuum-filling-machine-electricity.webp" alt="" fetchpriority="high">
-    </figure>
+<section class="hero" aria-label="TOBRIX">
+  <div class="cena">
+    <i class="chao"></i>
+    <img class="c2" src="img/cut/filling-machine-nirvana.webp" alt="">
+    <img class="c3" src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="">
+    <img class="c1" src="img/cut/vacuum-filling-machine-electricity.webp" alt="" fetchpriority="high">
   </div>
-  <ul class="facts"><li><b>9 000</b><span>гільз на годину</span></li><li><b>8</b><span>машин у каталозі</span></li><li><b>500 €</b><span>найнижча ціна</span></li><li><b>Сервіс</b><span>ремонт і запчастини</span></li></ul>
+  <a class="ver" href="#video">▶ Відео</a>
 </section>
 
-<section class="cat" id="katalog">
-  <p class="k">Каталог</p>
-  <h2 class="h2">Усі машини з цінами</h2>
-  <div class="grupa"><header class="grupa-h"><h3>Набивання</h3><span>Машини, що набивають гільзи тютюном</span></header><div class="grid">
-    <article class="m" id="m-vacuum">
-      <figure class="m-img"><img src="img/cut/vacuum-filling-machine-electricity.webp" alt="Вакуумна набивна машина" loading="lazy" decoding="async"><em class="tag">Найшвидша</em></figure>
-      <h3>Вакуумна набивна машина</h3>
-      <p class="m-k">Електрична · для великого обсягу</p>
-      <p class="m-d">Найшвидша в лінійці. Для великих партій.</p>
-      <ul class="m-key"><li><span>Продуктивність</span><b>до 9 000 шт/год</b></li><li><span>Гільза</span><b>king size, 8,0 мм</b></li><li><span>Привід</span><b>електричний</b></li><li><span>Система різу</span><b>алмазна</b></li><li><span>Ножі</span><b>термооброблена сталь</b></li><li><span>Основа</span><b>алюміній</b></li></ul>
-      
-      <div class="m-f"><div class="pr"><strong>6 800 €</strong></div><button class="b b-ink" type="button" data-pedido="Вакуумна набивна машина" data-preco="6 800 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
-    </article>
-    <article class="m" id="m-nirvana">
-      <figure class="m-img"><img src="img/cut/filling-machine-nirvana.webp" alt="Набивна машина Nirvana" loading="lazy" decoding="async"><em class="tag">Хіт продажу</em></figure>
-      <h3>Набивна машина Nirvana</h3>
-      <p class="m-k">Механічна · гільзи king size</p>
-      <p class="m-d">Механіка без компресора. Алмазний різ.</p>
-      <ul class="m-key"><li><span>Продуктивність</span><b>до 5 600 шт/год</b></li><li><span>Гільза</span><b>king size, фільтр 8,0 мм</b></li><li><span>Система різу</span><b>алмазна</b></li><li><span>Ножі</span><b>термооброблена сталь</b></li><li><span>Основа</span><b>алюміній</b></li></ul>
-      
-      <div class="m-f"><div class="pr"><strong>3 550 €</strong></div><button class="b b-ink" type="button" data-pedido="Набивна машина Nirvana" data-preco="3 550 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
-    </article></div></div><div class="grupa"><header class="grupa-h"><h3>Пакування</h3><span>Целофанатори та запайка плівки</span></header><div class="grid">
-    <article class="m" id="m-integrated">
-      <figure class="m-img"><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="Целофанатор напівавтоматичний" loading="lazy" decoding="async"><em class="tag">Хіт продажу</em></figure>
-      <h3>Целофанатор напівавтоматичний</h3>
-      <p class="m-k">Інтегрована модель · загортання країв</p>
-      <p class="m-d">Сам загортає краї плівки. Від розетки 220 В.</p>
-      <ul class="m-key"><li><span>Продуктивність</span><b>900 пачок/год</b></li><li><span>Тип</span><b>напівавтомат</b></li><li><span>Живлення</span><b>220 В</b></li><li><span>Корпус</span><b>нержавіюча сталь</b></li><li><span>Вага</span><b>20 кг</b></li></ul>
-      
-      <div class="m-f"><div class="pr"><strong>1 500 €</strong></div><button class="b b-ink" type="button" data-pedido="Целофанатор напівавтоматичний" data-preco="1 500 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
-    </article>
-    <article class="m" id="m-premium">
-      <figure class="m-img"><img src="img/cut/packaging-machine-cellophane-premium-model.webp" alt="Целофанатор Premium" loading="lazy" decoding="async"></figure>
-      <h3>Целофанатор Premium</h3>
-      <p class="m-k">Конвертного типу · ручне пакування</p>
-      <p class="m-d">Пачки, парфуми, косметика. Стоїть на столі.</p>
-      <ul class="m-key"><li><span>Тип</span><b>конвертний, ручний</b></li><li><span>Вали</span><b>алюміній</b></li><li><span>Корпус</span><b>нержавіюча сталь</b></li><li><span>Живлення</span><b>220 В</b></li><li><span>Вага</span><b>19 кг</b></li></ul>
-      
-      <div class="m-f"><div class="pr"><strong>1 100 €</strong></div><button class="b b-ink" type="button" data-pedido="Целофанатор Premium" data-preco="1 100 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
-    </article>
-    <article class="m" id="m-semiauto">
-      <figure class="m-img"><img src="img/cut/semi-automatic-packaging-machine.webp" alt="Пакувальна машина напівавтомат" loading="lazy" decoding="async"></figure>
-      <h3>Пакувальна машина напівавтомат</h3>
-      <p class="m-k">Для пачок і коробок</p>
-      <p class="m-d">Пакує коробки сама. Тиха, можна вдома.</p>
-      <ul class="m-key"><li><span>Тип</span><b>напівавтомат</b></li><li><span>Живлення</span><b>220 В</b></li><li><span>Шум</span><b>тиха</b></li><li><span>Вага</span><b>45 кг</b></li><li><span>Плівка</span><b>є в наявності</b></li></ul>
-      
-      <div class="m-f"><div class="pr"><strong>2 500 €</strong></div><button class="b b-ink" type="button" data-pedido="Пакувальна машина напівавтомат" data-preco="2 500 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
-    </article>
-    <article class="m" id="m-dekor">
-      <figure class="m-img"><img src="img/cut/dekor-packing-machine.webp" alt="Пакувальна машина Dekor" loading="lazy" decoding="async"></figure>
-      <h3>Пакувальна машина Dekor</h3>
-      <p class="m-k">Пакування в плівку</p>
-      <p class="m-d">Компактна. Характеристики скажемо телефоном.</p>
-      <ul class="m-key"><li><span>Тип</span><b>пакувальна машина</b></li><li><span>Характеристики</span><b>за запитом</b></li></ul>
-      
-      <div class="m-f"><div class="pr"><strong>1 100 €</strong></div><button class="b b-ink" type="button" data-pedido="Пакувальна машина Dekor" data-preco="1 100 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
-    </article>
-    <article class="m" id="m-classic">
-      <figure class="m-img"><img src="img/cut/gelatin-machine-classic-model.webp" alt="Апарат для запайки Classic" loading="lazy" decoding="async"><em class="tag">Найдоступніша</em></figure>
-      <h3>Апарат для запайки Classic</h3>
-      <p class="m-k">Настільний</p>
-      <p class="m-d">Настільний, з дисплеєм температури.</p>
-      <ul class="m-key"><li><span>Робоча ширина</span><b>до 35 см</b></li><li><span>Температура</span><b>регулюється, дисплей</b></li><li><span>Індикатор нагріву</span><b>є</b></li><li><span>Корпус</span><b>нержавіюча сталь</b></li><li><span>Формат</span><b>настільний</b></li></ul>
-      
-      <div class="m-f"><div class="pr"><strong>500 €</strong></div><button class="b b-ink" type="button" data-pedido="Апарат для запайки Classic" data-preco="500 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
-    </article>
-    <article class="m" id="m-envelope">
-      <figure class="m-img"><img src="img/cut/envelope-type-gelatin-machine-perfume-packaging.webp" alt="Конвертний апарат для запайки" loading="lazy" decoding="async"></figure>
-      <h3>Конвертний апарат для запайки</h3>
-      <p class="m-k">Парфуми · мило · косметика</p>
-      <p class="m-d">Двоє працюють одночасно.</p>
-      <ul class="m-key"><li><span>Робоча зона</span><b>до 30 см</b></li><li><span>Запайка</span><b>точкова</b></li><li><span>Температура</span><b>регулюється, дисплей</b></li><li><span>Корпус</span><b>нержавіюча сталь</b></li><li><span>Вага</span><b>16 кг</b></li></ul>
-      
-      <div class="m-f"><div class="pr"><strong>800 €</strong></div><button class="b b-ink" type="button" data-pedido="Конвертний апарат для запайки" data-preco="800 €"><span>Замовити</span><i aria-hidden="true">→</i></button></div>
-    </article></div></div>
+<section class="intro w">
+  <p class="k" data-r>Обладнання для виробництва гільз</p>
+  <div class="intro-g">
+    <h1 data-r>Від порожньої гільзи<br>до запакованого блоку</h1>
+    <div data-r>
+      <p class="lead">TOBRIX продає машини, що набивають гільзи тютюном, целофанатори, апарати для запайки і плівку. Налаштовуємо, ремонтуємо, тримаємо запчастини.</p>
+      <div class="intro-n"><b>8</b><span>машин у каталозі</span></div>
+      <div class="acts"><a class="b" href="#katalog">Дивитися машини<i aria-hidden="true">↓</i></a><a class="b b-o" href="tel:+380932651714">093 265 17 14</a></div>
+    </div>
+  </div>
 </section>
 
-<section class="mats" id="materialy">
-  <p class="k">Матеріали</p>
-  <h2 class="h2">Плівка і стрічка в наявності</h2>
-  <ul><li><i class="roll" aria-hidden="true"></i><div><h3>Плівка BOPP</h3><p>одна пачка · 12,5 см · рулон</p></div><strong>75 €</strong><button class="b b-line" type="button" data-pedido="Плівка BOPP" data-preco="75 €"><span>Замовити</span><i aria-hidden="true">→</i></button></li><li><i class="roll" aria-hidden="true"></i><div><h3>Плівка BOPP, великий рулон</h3><p>блок 10 пачок · рулон</p></div><strong>110 €</strong><button class="b b-line" type="button" data-pedido="Плівка BOPP, великий рулон" data-preco="110 €"><span>Замовити</span><i aria-hidden="true">→</i></button></li><li><i class="roll" aria-hidden="true"></i><div><h3>Відривна стрічка</h3><p>6 000 м · 2 мм · рулон</p></div><strong>60 €</strong><button class="b b-line" type="button" data-pedido="Відривна стрічка" data-preco="60 €"><span>Замовити</span><i aria-hidden="true">→</i></button></li></ul>
+<div class="w" id="katalog"><div class="grp" data-r><span>01</span><h2>Набивання</h2><p>Машини, що набивають гільзи тютюном</p></div>
+<section class="it" id="m-vacuum">
+  <header class="it-h" data-r>
+    <div><p class="it-k">01 · Електрична · для великого обсягу</p><h3>Вакуумна набивна машина</h3></div>
+    <p class="it-n">9 000 шт/год</p>
+  </header>
+  <p class="it-d" data-r>Електрична машина, яка сама набиває гільзи king size тютюном. Вакуум рівно затягує тютюн, алмазний різ і загартовані ножі тримають точність. Для цеху, де потрібні великі партії щодня.</p>
+  <div class="it-g">
+    <figure class="it-f" data-r>
+      <div class="foto"><em class="tag">Найшвидша</em><img src="img/cut/vacuum-filling-machine-electricity.webp" alt="Вакуумна набивна машина" loading="lazy" decoding="async"></div>
+      <figcaption><span>Вакуумна набивна машина</span><span>6 800 €</span></figcaption>
+    </figure>
+    <div class="it-s">
+      <p class="it-sk">Характеристики</p>
+      <ul><li data-r><span>Продуктивність</span><span>до 9 000 шт/год</span></li><li data-r><span>Гільза</span><span>king size, 8,0 мм</span></li><li data-r><span>Привід</span><span>електричний</span></li><li data-r><span>Система різу</span><span>алмазна</span></li><li data-r><span>Ножі</span><span>термооброблена сталь</span></li><li data-r><span>Основа</span><span>алюміній</span></li><li data-r class="pr"><span>Ціна</span><span>6 800 €</span></li></ul>
+      <button class="b" type="button" data-pedido="Вакуумна набивна машина" data-preco="6 800 €">Замовити<i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</section>
+<section class="it" id="m-nirvana">
+  <header class="it-h" data-r>
+    <div><p class="it-k">02 · Механічна · гільзи king size</p><h3>Набивна машина Nirvana</h3></div>
+    <p class="it-n">5 600 шт/год</p>
+  </header>
+  <p class="it-d" data-r>Механічна набивна машина без компресора: менше деталей, менше поломок. Алюмінієва основа, алмазний різ. Добрий старт для малого виробництва.</p>
+  <div class="it-g">
+    <figure class="it-f" data-r>
+      <div class="foto"><em class="tag">Хіт продажу</em><img src="img/cut/filling-machine-nirvana.webp" alt="Набивна машина Nirvana" loading="lazy" decoding="async"></div>
+      <figcaption><span>Набивна машина Nirvana</span><span>3 550 €</span></figcaption>
+    </figure>
+    <div class="it-s">
+      <p class="it-sk">Характеристики</p>
+      <ul><li data-r><span>Продуктивність</span><span>до 5 600 шт/год</span></li><li data-r><span>Гільза</span><span>king size, фільтр 8,0 мм</span></li><li data-r><span>Система різу</span><span>алмазна</span></li><li data-r><span>Ножі</span><span>термооброблена сталь</span></li><li data-r><span>Основа</span><span>алюміній</span></li><li data-r class="pr"><span>Ціна</span><span>3 550 €</span></li></ul>
+      <button class="b" type="button" data-pedido="Набивна машина Nirvana" data-preco="3 550 €">Замовити<i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</section><div class="grp" data-r><span>02</span><h2>Пакування</h2><p>Целофанатори та запайка плівки</p></div>
+<section class="it" id="m-integrated">
+  <header class="it-h" data-r>
+    <div><p class="it-k">03 · Інтегрована модель · загортання країв</p><h3>Целофанатор напівавтоматичний</h3></div>
+    <p class="it-n">900 пачок/год</p>
+  </header>
+  <p class="it-d" data-r>Загортає пачку в целофан і сам підгинає краї плівки. Працює від звичайної розетки 220 В, корпус з нержавіючої сталі.</p>
+  <div class="it-g">
+    <figure class="it-f" data-r>
+      <div class="foto"><em class="tag">Хіт продажу</em><img src="img/cut/cellophane-semi-automatic-integrated-model.webp" alt="Целофанатор напівавтоматичний" loading="lazy" decoding="async"></div>
+      <figcaption><span>Целофанатор напівавтоматичний</span><span>1 500 €</span></figcaption>
+    </figure>
+    <div class="it-s">
+      <p class="it-sk">Характеристики</p>
+      <ul><li data-r><span>Продуктивність</span><span>900 пачок/год</span></li><li data-r><span>Тип</span><span>напівавтомат</span></li><li data-r><span>Живлення</span><span>220 В</span></li><li data-r><span>Корпус</span><span>нержавіюча сталь</span></li><li data-r><span>Вага</span><span>20 кг</span></li><li data-r class="pr"><span>Ціна</span><span>1 500 €</span></li></ul>
+      <button class="b" type="button" data-pedido="Целофанатор напівавтоматичний" data-preco="1 500 €">Замовити<i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</section>
+<section class="it" id="m-premium">
+  <header class="it-h" data-r>
+    <div><p class="it-k">04 · Конвертного типу · ручне пакування</p><h3>Целофанатор Premium</h3></div>
+    <p class="it-n">19 кг</p>
+  </header>
+  <p class="it-d" data-r>Ручний целофанатор конвертного типу. Стоїть на столі, пакує пачки, парфуми й косметику. Вали алюмінієві, корпус нержавіючий.</p>
+  <div class="it-g">
+    <figure class="it-f" data-r>
+      <div class="foto"><img src="img/cut/packaging-machine-cellophane-premium-model.webp" alt="Целофанатор Premium" loading="lazy" decoding="async"></div>
+      <figcaption><span>Целофанатор Premium</span><span>1 100 €</span></figcaption>
+    </figure>
+    <div class="it-s">
+      <p class="it-sk">Характеристики</p>
+      <ul><li data-r><span>Тип</span><span>конвертний, ручний</span></li><li data-r><span>Вали</span><span>алюміній</span></li><li data-r><span>Корпус</span><span>нержавіюча сталь</span></li><li data-r><span>Живлення</span><span>220 В</span></li><li data-r><span>Вага</span><span>19 кг</span></li><li data-r class="pr"><span>Ціна</span><span>1 100 €</span></li></ul>
+      <button class="b" type="button" data-pedido="Целофанатор Premium" data-preco="1 100 €">Замовити<i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</section>
+<section class="it" id="m-semiauto">
+  <header class="it-h" data-r>
+    <div><p class="it-k">05 · Для пачок і коробок</p><h3>Пакувальна машина напівавтомат</h3></div>
+    <p class="it-n">45 кг</p>
+  </header>
+  <p class="it-d" data-r>Напівавтомат для пачок і коробок. Працює тихо, тож підходить навіть для невеликого приміщення. Плівка до нього є в наявності.</p>
+  <div class="it-g">
+    <figure class="it-f" data-r>
+      <div class="foto"><img src="img/cut/semi-automatic-packaging-machine.webp" alt="Пакувальна машина напівавтомат" loading="lazy" decoding="async"></div>
+      <figcaption><span>Пакувальна машина напівавтомат</span><span>2 500 €</span></figcaption>
+    </figure>
+    <div class="it-s">
+      <p class="it-sk">Характеристики</p>
+      <ul><li data-r><span>Тип</span><span>напівавтомат</span></li><li data-r><span>Живлення</span><span>220 В</span></li><li data-r><span>Шум</span><span>тиха</span></li><li data-r><span>Вага</span><span>45 кг</span></li><li data-r><span>Плівка</span><span>є в наявності</span></li><li data-r class="pr"><span>Ціна</span><span>2 500 €</span></li></ul>
+      <button class="b" type="button" data-pedido="Пакувальна машина напівавтомат" data-preco="2 500 €">Замовити<i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</section>
+<section class="it" id="m-dekor">
+  <header class="it-h" data-r>
+    <div><p class="it-k">06 · Пакування в плівку</p><h3>Пакувальна машина Dekor</h3></div>
+    <p class="it-n">Пакування в плівку</p>
+  </header>
+  <p class="it-d" data-r>Компактна машина для пакування в плівку. Точні характеристики і комплектацію скажемо телефоном.</p>
+  <div class="it-g">
+    <figure class="it-f" data-r>
+      <div class="foto"><img src="img/cut/dekor-packing-machine.webp" alt="Пакувальна машина Dekor" loading="lazy" decoding="async"></div>
+      <figcaption><span>Пакувальна машина Dekor</span><span>1 100 €</span></figcaption>
+    </figure>
+    <div class="it-s">
+      <p class="it-sk">Характеристики</p>
+      <ul><li data-r><span>Тип</span><span>пакувальна машина</span></li><li data-r><span>Характеристики</span><span>за запитом</span></li><li data-r class="pr"><span>Ціна</span><span>1 100 €</span></li></ul>
+      <button class="b" type="button" data-pedido="Пакувальна машина Dekor" data-preco="1 100 €">Замовити<i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</section>
+<section class="it" id="m-classic">
+  <header class="it-h" data-r>
+    <div><p class="it-k">07 · Настільний</p><h3>Апарат для запайки Classic</h3></div>
+    <p class="it-n">35 см робоча зона</p>
+  </header>
+  <p class="it-d" data-r>Настільний апарат для запайки плівки з дисплеєм температури і індикатором нагріву. Робоча ширина до 35 см.</p>
+  <div class="it-g">
+    <figure class="it-f" data-r>
+      <div class="foto"><em class="tag">Найдоступніша</em><img src="img/cut/gelatin-machine-classic-model.webp" alt="Апарат для запайки Classic" loading="lazy" decoding="async"></div>
+      <figcaption><span>Апарат для запайки Classic</span><span>500 €</span></figcaption>
+    </figure>
+    <div class="it-s">
+      <p class="it-sk">Характеристики</p>
+      <ul><li data-r><span>Робоча ширина</span><span>до 35 см</span></li><li data-r><span>Температура</span><span>регулюється, дисплей</span></li><li data-r><span>Індикатор нагріву</span><span>є</span></li><li data-r><span>Корпус</span><span>нержавіюча сталь</span></li><li data-r><span>Формат</span><span>настільний</span></li><li data-r class="pr"><span>Ціна</span><span>500 €</span></li></ul>
+      <button class="b" type="button" data-pedido="Апарат для запайки Classic" data-preco="500 €">Замовити<i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</section>
+<section class="it" id="m-envelope">
+  <header class="it-h" data-r>
+    <div><p class="it-k">08 · Парфуми · мило · косметика</p><h3>Конвертний апарат для запайки</h3></div>
+    <p class="it-n">2 робочі місця</p>
+  </header>
+  <p class="it-d" data-r>Апарат для запайки конвертом: парфуми, мило, косметика. Два робочі місця — двоє людей працюють одночасно.</p>
+  <div class="it-g">
+    <figure class="it-f" data-r>
+      <div class="foto"><img src="img/cut/envelope-type-gelatin-machine-perfume-packaging.webp" alt="Конвертний апарат для запайки" loading="lazy" decoding="async"></div>
+      <figcaption><span>Конвертний апарат для запайки</span><span>800 €</span></figcaption>
+    </figure>
+    <div class="it-s">
+      <p class="it-sk">Характеристики</p>
+      <ul><li data-r><span>Робоча зона</span><span>до 30 см</span></li><li data-r><span>Запайка</span><span>точкова</span></li><li data-r><span>Температура</span><span>регулюється, дисплей</span></li><li data-r><span>Корпус</span><span>нержавіюча сталь</span></li><li data-r><span>Вага</span><span>16 кг</span></li><li data-r class="pr"><span>Ціна</span><span>800 €</span></li></ul>
+      <button class="b" type="button" data-pedido="Конвертний апарат для запайки" data-preco="800 €">Замовити<i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</section></div>
+
+<section class="sec w" id="materialy">
+  <header class="sec-h" data-r><h2>Матеріали</h2><p>Плівка й відривна стрічка — в наявності.</p></header>
+  <div class="mats"><article class="mat" data-r>
+      <div class="foto foto-s"><img src="img/cut/bopp-film.webp" alt="Плівка BOPP" loading="lazy"></div>
+      <h3>Плівка BOPP</h3><p>Прозора плівка BOPP для поштучного пакування пачок.</p>
+      <ul><li><span>Призначення</span><span>одна пачка</span></li><li><span>Ширина</span><span>12,5 см</span></li><li><span>Продаж</span><span>рулон</span></li></ul>
+      <div class="mat-f"><strong>75 €</strong><button class="b b-s" type="button" data-pedido="Плівка BOPP" data-preco="75 €">Замовити<i aria-hidden="true">→</i></button></div>
+    </article><article class="mat" data-r>
+      <div class="foto foto-s"><img src="img/cut/bopp-film-big-roll.webp" alt="Плівка BOPP, великий рулон" loading="lazy"></div>
+      <h3>Плівка BOPP, великий рулон</h3><p>Широкий рулон BOPP, щоб загортати блок з десяти пачок.</p>
+      <ul><li><span>Призначення</span><span>блок 10 пачок</span></li><li><span>Продаж</span><span>рулон</span></li></ul>
+      <div class="mat-f"><strong>110 €</strong><button class="b b-s" type="button" data-pedido="Плівка BOPP, великий рулон" data-preco="110 €">Замовити<i aria-hidden="true">→</i></button></div>
+    </article><article class="mat" data-r>
+      <div class="foto foto-s"><img src="img/cut/easy-release-tape.webp" alt="Відривна стрічка" loading="lazy"></div>
+      <h3>Відривна стрічка</h3><p>Відривна стрічка: смужка, за яку покупець відкриває пачку.</p>
+      <ul><li><span>Довжина</span><span>6 000 м</span></li><li><span>Ширина</span><span>2 мм</span></li><li><span>Продаж</span><span>рулон</span></li></ul>
+      <div class="mat-f"><strong>60 €</strong><button class="b b-s" type="button" data-pedido="Відривна стрічка" data-preco="60 €">Замовити<i aria-hidden="true">→</i></button></div>
+    </article></div>
 </section>
 
-<section class="vids dark" id="video">
-  <p class="k">У роботі</p>
-  <h2 class="h2">Кожна машина — на відео</h2>
-  <div class="vids-g"><a class="v" href="https://www.youtube.com/shorts/8m4XbjEc7zs" target="_blank" rel="noopener">
-      <img src="media/8m4XbjEc7zs-v.jpg" alt="" loading="lazy"><span class="v-p" aria-hidden="true"></span><b>Набивання до 8000 шт/год</b></a><a class="v" href="https://www.youtube.com/shorts/W5ccOzmd4oE" target="_blank" rel="noopener">
-      <img src="media/W5ccOzmd4oE-v.jpg" alt="" loading="lazy"><span class="v-p" aria-hidden="true"></span><b>Целофанатор у роботі</b></a><a class="v" href="https://www.youtube.com/shorts/ajmGqmzQUH0" target="_blank" rel="noopener">
-      <img src="media/ajmGqmzQUH0-v.jpg" alt="" loading="lazy"><span class="v-p" aria-hidden="true"></span><b>Пакування гільз у пакети</b></a><a class="v" href="https://www.youtube.com/shorts/lWKtS33xzOQ" target="_blank" rel="noopener">
-      <img src="media/lWKtS33xzOQ-v.jpg" alt="" loading="lazy"><span class="v-p" aria-hidden="true"></span><b>Набивання 1800 шт/год</b></a></div>
+<section class="sec w" id="video">
+  <header class="sec-h" data-r><h2>Машини в роботі</h2><p>Короткі відео з нашого YouTube.</p></header>
+  <div class="vids"><a class="v" data-r href="https://www.youtube.com/shorts/8m4XbjEc7zs" target="_blank" rel="noopener">
+      <img src="media/8m4XbjEc7zs-v.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><b>Набивання до 8000 шт/год</b></a><a class="v" data-r href="https://www.youtube.com/shorts/W5ccOzmd4oE" target="_blank" rel="noopener">
+      <img src="media/W5ccOzmd4oE-v.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><b>Целофанатор у роботі</b></a><a class="v" data-r href="https://www.youtube.com/shorts/ajmGqmzQUH0" target="_blank" rel="noopener">
+      <img src="media/ajmGqmzQUH0-v.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><b>Пакування гільз у пакети</b></a><a class="v" data-r href="https://www.youtube.com/shorts/lWKtS33xzOQ" target="_blank" rel="noopener">
+      <img src="media/lWKtS33xzOQ-v.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><b>Набивання 1800 шт/год</b></a></div>
 </section>
 
-<section class="why">
-  <p class="k">Чому TOBRIX</p>
-  <ul><li><b>01</b><h3>Ціни відкриті</h3><p>Не треба дзвонити, щоб дізнатися ціну.</p></li><li><b>02</b><h3>Сервіс і ремонт</h3><p>Налаштуємо, відремонтуємо, підкажемо після продажу.</p></li><li><b>03</b><h3>Запчастини в наявності</h3><p>Ножі, вали і деталі без місяця очікування.</p></li><li><b>04</b><h3>Реальні відео</h3><p>Кожну машину видно в роботі на нашому YouTube.</p></li></ul>
-</section>
-
-<section class="faq">
-  <div><p class="k">Питання</p></div>
-  <div class="faq-l"><details><summary>Ціни остаточні?</summary><p>Ціни в євро. Точну суму з доставкою підтвердимо в Telegram чи Viber.</p></details><details><summary>Чи є сервіс?</summary><p>Так: обслуговування, ремонт і запчастини.</p></details><details><summary>Як замовити?</summary><p>Натисніть «Замовити» і оберіть Telegram, Viber або дзвінок. Текст замовлення копіюється сам.</p></details></div>
+<section class="sec w">
+  <header class="sec-h" data-r><h2>Сервіс</h2></header>
+  <ul class="srv"><li data-r><span>Налаштування</span><span>при покупці</span></li><li data-r><span>Ремонт</span><span>усіх машин з каталогу</span></li><li data-r><span>Запчастини</span><span>ножі, вали, деталі в наявності</span></li><li data-r><span>Доставка</span><span>по Україні</span></li></ul>
 </section>
 </main>
 
-<footer class="fim dark" id="kontakt">
-  <p class="k">Контакт</p>
-  <h2 class="h2">Ціна, наявність і доставка — за одне повідомлення</h2>
-  <div class="fim-g">
-    <div>
-      <a class="fim-tel" href="tel:+380932651714">093 265 17 14</a>
-      <div class="fim-a">
-        <button class="b b-sig" type="button" data-pedido="" data-preco=""><span>Замовити</span><i aria-hidden="true">→</i></button>
-        <a class="b b-line" href="#" data-tg target="_blank" rel="noopener"><span>Telegram</span><i aria-hidden="true">↗</i></a>
-        <a class="b b-line" href="#" data-vb><span>Viber</span><i aria-hidden="true">↗</i></a>
-      </div>
-    </div>
-    
+<footer class="fim" id="kontakt"><div class="w">
+  <h2 data-r>Контакт</h2>
+  <p data-r>Ціна, наявність і доставка — одним дзвінком або повідомленням.</p>
+  <a class="fim-tel" href="tel:+380932651714" data-r>093 265 17 14</a>
+  <div class="acts" data-r>
+    <button class="b" type="button" data-pedido="" data-preco="">Замовити<i aria-hidden="true">→</i></button>
+    <a class="b b-o" href="#" data-tg target="_blank" rel="noopener">Telegram</a>
+    <a class="b b-o" href="#" data-vb>Viber</a>
   </div>
   <div class="rodape"><span>© TOBRIX · Ціни в євро, доставка окремо.</span><span>Продаж, обслуговування та ремонт обладнання для гільз</span><a href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener">YouTube · @tobrix8</a></div>
-</footer>
+</div></footer>
 
 <div class="dock" data-dock>
-  <button class="b b-ink" type="button" data-pedido="" data-preco=""><span>Замовити</span><i aria-hidden="true">→</i></button>
-  <a class="b b-line" href="tel:+380932651714" aria-label="Подзвонити">☎</a>
+  <button class="b" type="button" data-pedido="" data-preco="">Замовити<i aria-hidden="true">→</i></button>
+  <a class="b b-o" href="tel:+380932651714" aria-label="Подзвонити">☎</a>
 </div>
 
 <div class="sheet" data-sheet role="dialog" aria-modal="true" aria-labelledby="sheet-h">
@@ -501,37 +433,24 @@ body{background:radial-gradient(1200px 700px at 85% -10%,#2f5040 0%,transparent 
 
 <script>
 (function(){
-  var CFG = {"end": null, "u": ["д", "год", "хв", "с"], "msg": "Вітаю! Хочу замовити: {item}. Ціна на сайті: {price}.", "tel": "380932651714", "L": 0, "copied": "Текст замовлення скопійовано. Вставте його в чат.", "rate": 9000};
+  var CFG = {"msg": "Вітаю! Хочу замовити: {item}. Ціна на сайті: {price}.", "tel": "380932651714", "copied": "Текст замовлення скопійовано. Вставте його в чат."}, D = document, H = D.documentElement;
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var D = document;
-  function sep(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, CFG.L ? ',' : ' '); }
-  function p2(x){ return (x < 10 ? '0' : '') + x; }
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ H.classList.add('pronto'); }); });
 
-  // заголовок по словах
-  var h1 = D.querySelector('[data-h1]');
-  h1.innerHTML = h1.textContent.split(' ').map(function(w, i){
-    return '<span class="w"><span style="transition-delay:' + (i * 60) + 'ms">' + w + '</span></span>';
-  }).join(' ');
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ D.documentElement.classList.add('pronto'); }); });
+  // поява зі скролом: по черзі, характеристики — рядок за рядком
+  if (!reduz && 'IntersectionObserver' in window){
+    H.classList.add('js');
+    var io = new IntersectionObserver(function(es){
+      var k = 0;
+      es.forEach(function(e){ if (e.isIntersecting){ var el = e.target; setTimeout(function(){ el.classList.add('vis'); }, Math.min(k++, 8) * 90); io.unobserve(el); } });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    D.querySelectorAll('[data-r]').forEach(function(x){ io.observe(x); });
+  }
 
   // месенджери
   var tg = 'https://t.me/+' + CFG.tel, vb = 'viber://chat?number=%2B' + CFG.tel;
   D.querySelectorAll('[data-tg]').forEach(function(a){ a.href = tg; });
   D.querySelectorAll('[data-vb]').forEach(function(a){ a.href = vb; });
-
-
-  // зворотний відлік
-  if (CFG.end){
-    var fimT = new Date(CFG.end).getTime(), cd = D.querySelector('[data-cd]'), r = {};
-    D.querySelectorAll('[data-r]').forEach(function(b){ r[b.dataset.r] = b; });
-    (function tick(){
-      var t = Math.max(0, fimT - Date.now()), d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60, s = Math.floor(t / 1e3) % 60;
-      if (cd) cd.textContent = d + CFG.u[0] + ' ' + p2(h) + ':' + p2(m) + ':' + p2(s);
-      if (r.d){ r.d.textContent = d; r.h.textContent = p2(h); r.m.textContent = p2(m); r.s.textContent = p2(s); }
-      if (t <= 0){ var o = D.querySelector('[data-offer]'); if (o) o.remove(); D.documentElement.dataset.promo = '0'; var c = D.querySelector('[data-clock]'); if (c) c.remove(); return; }
-      setTimeout(tick, 1000 - Date.now() % 1000);
-    })();
-  }
 
   // вікно замовлення: текст копіюється сам
   var sh = D.querySelector('[data-sheet]'), sItem = sh.querySelector('[data-sheet-item]'), sOk = sh.querySelector('[data-sheet-ok]'), back = null;
@@ -555,43 +474,17 @@ body{background:radial-gradient(1200px 700px at 85% -10%,#2f5040 0%,transparent 
   });
   addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && sh.classList.contains('on')) fecha(); });
 
-  // шторка для фото
-  var rvs = D.querySelectorAll('.v');
-  if (!reduz && 'IntersectionObserver' in window){
-    rvs.forEach(function(x){ x.classList.add('rv'); });
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); }, {rootMargin: '0px 0px -8% 0px'});
-    rvs.forEach(function(x){ io.observe(x); });
-  }
-
-
-  // картки з'являються по черзі
-  if (!reduz && 'IntersectionObserver' in window){
-    var cs = D.querySelectorAll('.m, .mats li, .why li, .v');
-    cs.forEach(function(c){ c.classList.add('anim'); });
-    var io2 = new IntersectionObserver(function(es){
-      var k = 0;
-      es.forEach(function(e){ if (e.isIntersecting){ var el = e.target; setTimeout(function(){ el.classList.add('vis'); }, (k++) * 110); io2.unobserve(el); } });
-    }, {rootMargin: '0px 0px -6% 0px'});
-    cs.forEach(function(c){ io2.observe(c); });
-  }
-  // ── один цикл rAF: лише шапка і нижня кнопка ──
-  var topo = D.querySelector('[data-topo]'), dock = D.querySelector('[data-dock]');
-  var vh = 0, fimTop = 0, heroBot = 0, ultimo = -1;
-  function mede(){
-    vh = innerHeight; var y = scrollY;
-    fimTop = D.getElementById('kontakt').getBoundingClientRect().top + y;
-    heroBot = D.querySelector('.hero').getBoundingClientRect().bottom + y;
-  }
+  // нижня кнопка: після hero і до контакту
+  var dock = D.querySelector('[data-dock]'), ultimo = -1;
   function quadro(){
     var y = scrollY;
     if (y !== ultimo){
       ultimo = y;
-      topo.classList.toggle('lin', y > 10);
-      dock.classList.toggle('on', y > heroBot - vh * .3 && y + vh < fimTop + 80);
+      var fim = D.getElementById('kontakt').getBoundingClientRect().top;
+      dock.classList.toggle('on', y > innerHeight * .8 && fim > innerHeight * .9);
     }
     requestAnimationFrame(quadro);
   }
-  mede(); addEventListener('resize', function(){ mede(); ultimo = -1; }); addEventListener('load', function(){ mede(); ultimo = -1; });
   requestAnimationFrame(quadro);
 })();
 </script>
