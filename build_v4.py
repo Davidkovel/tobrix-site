@@ -40,9 +40,10 @@ T = {
     "nav": (["Машини", "Матеріали", "Відео", "Контакт"], ["Machines", "Materials", "Videos", "Contact"]),
     "watch": ("Відео", "Video"),
     "k": ("Обладнання для виробництва гільз", "Cigarette tube production equipment"),
-    "h1": ("Від порожньої гільзи<br>до запакованого блоку", "From an empty tube<br>to a sealed carton"),
-    "lead": ("TOBRIX продає машини, що набивають гільзи тютюном, целофанатори, апарати для запайки і плівку. Налаштовуємо, ремонтуємо, тримаємо запчастини.",
-             "TOBRIX sells machines that fill tubes with tobacco, overwrappers, film sealers and film. We set them up, repair them and keep spare parts."),
+    "h1": ("Машини, що <em>набивають гільзи</em> і пакують пачки", "Machines that <em>fill cigarette tubes</em> and wrap packs"),
+    "lead": ("Тут усі машини TOBRIX: фото, опис, характеристики і ціна. Обрали — натисніть «Замовити», і ми відповімо в Telegram, Viber або передзвонимо.",
+             "Every TOBRIX machine is here: photo, description, specs and price. Found one? Press “Order” and we reply on Telegram or Viber, or call you back."),
+    "passos": (["Набиває гільзи тютюном", "Загортає пачки в целофан", "Запаює плівку"], ["Fills tubes with tobacco", "Wraps packs in cellophane", "Seals the film"]),
     "total": ("машин у каталозі", "machines in the catalogue"),
     "see": ("Дивитися машини", "See the machines"),
     "order": ("Замовити", "Order"),
@@ -105,6 +106,15 @@ def item(no, p, L):
 </section>'''
 
 
+KINO = [("vacuum", ("Крок 1 · Набивання", "Step 1 · Filling"), ("Набиває гільзи тютюном", "Fills tubes with tobacco"), ("9 000 шт/год", "9,000 pcs/h")),
+        ("integrated", ("Крок 2 · Пакування", "Step 2 · Wrapping"), ("Загортає пачки в целофан", "Wraps packs in cellophane"), ("900 пачок/год", "900 packs/h")),
+        ("classic", ("Крок 3 · Запайка", "Step 3 · Sealing"), ("Запаює плівку", "Seals the film"), ("до 35 см", "up to 35 cm")),
+        ("bopp", ("Матеріали", "Materials"), ("Плівка й відривна стрічка", "Film and tear tape"), ("в наявності", "in stock"))]
+
+
+VM = {"8m4XbjEc7zs": "vacuum", "W5ccOzmd4oE": "integrated", "ajmGqmzQUH0": "semiauto", "lWKtS33xzOQ": "nirvana"}
+
+
 def page(L):
     body, no = [], 0
     for cid, num, title, line in CATS:
@@ -122,11 +132,16 @@ def page(L):
       <div class="mat-f"><strong>{eur(PRICE[p[0]], L)}</strong>{btn(p[2][L], eur(PRICE[p[0]], L), L, "b b-s")}</div>
     </article>''' for p in P if p[1] == "materialy")
     vids = "".join(f'''<a class="v" data-r href="https://www.youtube.com/shorts/{v}" target="_blank" rel="noopener">
-      <img src="media/{v}-v.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><b>{e(t[L])}</b></a>''' for v, t in VIDEOS)
+      <span class="foto v-f"><img src="img/cut/{BY[VM[v]][7]}.webp" alt="" loading="lazy"></span><span class="play" aria-hidden="true">▶</span><b>{e(t[L])}</b><small>YouTube</small></a>''' for v, t in VIDEOS)
     srv = "".join(f'<li data-r><span>{e(a)}</span><span>{e(b)}</span></li>' for a, b in T["srv"][L])
     nav = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in zip(["katalog", "materialy", "video", "kontakt"], T["nav"][L]))
     lang = ('<a href="index.html" aria-current="page">UA</a><a href="en.html" hreflang="en">EN</a>' if L == 0 else
             '<a href="index.html" hreflang="uk">UA</a><a href="en.html" aria-current="page">EN</a>')
+    cenas = "".join(f'''<a class="cena-k" data-cena href="#{"materialy" if pid == "bopp" else "m-" + pid}">
+        <div class="kino-t"><div><p>{e(k[L])}</p><h3>{e(h[L])}</h3></div><b>{e(n[L])}</b></div>
+        <img src="img/cut/{IMG.get(pid) or BY[pid][7]}.webp" alt="{e(h[L])}"{' fetchpriority="high"' if pid == "vacuum" else ' loading="lazy"'}></a>''' for pid, k, h, n in KINO)
+    barras = "<i></i>" * len(KINO)
+    passos = "".join(f"<li><b>{i + 1}</b>{e(x)}</li>" for i, x in enumerate(T["passos"][L]))
     cfg = {"msg": T["msg"][L], "tel": TEL_INT, "copied": T["copied"][L]}
     rep = {"LANGCODE": ("uk", "en")[L], "TITLE": e(T["title"][L]), "META": e(T["meta"][L]), "NAV": nav, "LANG": lang,
            "TEL": TEL, "TEL_HREF": "tel:+" + TEL_INT, "WATCH": T["watch"][L], "K": T["k"][L], "H1": T["h1"][L],
@@ -134,7 +149,7 @@ def page(L):
            "ITEMS": "".join(body), "MAT_H": T["mat_h"][L], "MAT_L": T["mat_l"][L], "MATS": mats,
            "VID_H": T["vid_h"][L], "VID_L": T["vid_l"][L], "VIDEOS": vids, "SRV_H": T["srv_h"][L], "SRV": srv,
            "END_H": T["end_h"][L], "END_L": T["end_l"][L], "YT": YOUTUBE, "FOOT": T["foot"][L], "VAT": T["vat"][L],
-           "SHEET_H": T["sheet_h"][L], "CALL": T["call"][L], "CLOSE": T["close"][L], "CFG": json.dumps(cfg, ensure_ascii=False)}
+           "SHEET_H": T["sheet_h"][L], "CALL": T["call"][L], "CLOSE": T["close"][L], "CFG": json.dumps(cfg, ensure_ascii=False), "CENAS": cenas, "BARRAS": barras, "PASSOS": passos}
     tpl = pathlib.Path(__file__).with_name("template_v4.html").read_text(encoding="utf-8")
     for k, v in rep.items():
         tpl = tpl.replace("{{" + k + "}}", v)
