@@ -1,0 +1,54 @@
+/* ===== Пачка, що збирається по ходу сторінки (як яхта в De Antonio) =====
+   Між розділами — сцена на весь екран: гільза → сигарета → 20 у пачці → плівка й запайка → стрічка → пачка летить на кнопку дзвінка. */
+
+/* бокова смуга з маленькою гільзою більше не потрібна — об'єкт живе в центрі сцен */
+:root{--pista:0px}
+.objeto,.pista-linha{display:none!important}
+.heroi{margin-right:0}
+
+/* швидкий старт: заставка TOBRIX коротша, заголовок видно до 2 с */
+.intro{animation-delay:.5s;animation-duration:.6s}
+.intro b{animation-duration:550ms}
+
+.cena{position:relative;height:230vh;height:230svh}
+.cena-palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.cena-obj{position:relative;z-index:2;width:clamp(170px,26vw,360px);aspect-ratio:240/380;
+  transform:translate3d(var(--vx,0px),var(--vy,0px),0) scale(var(--vs,1));will-change:transform;
+  filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.cena-obj svg{width:100%;height:100%;display:block;overflow:visible}
+.cena-obj .obj-etq{display:none}
+
+/* підпис глави: великий номер + назва, з'являється і йде разом зі сценою */
+.cena-leg{position:absolute;z-index:1;left:var(--g);top:50%;translate:0 -50%;margin:0;max-width:min(30vw,420px);
+  opacity:var(--lo,0);transform:translate3d(0,calc((1 - var(--lo,0)) * 24px),0)}
+.cena-leg b{display:block;font-size:clamp(64px,10vw,170px);font-weight:300;line-height:.8;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1px rgba(242,237,228,.35)}
+.cena-leg strong{display:block;margin-top:.35em;font-size:clamp(28px,3.6vw,56px);font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--papel)}
+.cena-leg span{display:block;margin-top:.7em;font-size:clamp(15px,1.15vw,18px);color:var(--nevoa);max-width:26ch}
+.cena:is([data-cena="2"],[data-cena="4"]) .cena-leg{left:auto;right:var(--g);text-align:right}
+.cena:is([data-cena="2"],[data-cena="4"]) .cena-leg span{margin-left:auto}
+
+/* тонка шкала кроку під об'єктом */
+.cena-passos{position:absolute;z-index:1;bottom:clamp(90px,14vh,140px);left:50%;translate:-50% 0;display:flex;gap:8px;opacity:var(--lo,0)}
+.cena-passos i{width:26px;height:2px;background:rgba(242,237,228,.18)}
+.cena-passos i.on{background:var(--ambar)}
+
+/* 20 сигарет у пачці (фільтри зверху, два ряди по 10) */
+.o-fileiras{opacity:var(--fil,0);transform:translateY(calc((1 - var(--fil,0)) * -34px))}
+
+/* кнопка дзвінка «ловить» пачку */
+@keyframes apanha{0%{transform:scale(1)}35%{transform:scale(1.09)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+.doca-tel.apanha{animation:apanha .7s var(--curva)}
+
+@media (max-width:820px){
+  .cena{height:200vh;height:200svh}
+  .cena-obj{width:min(58vw,260px);margin-top:-2vh}
+  .cena-leg,.cena:is([data-cena="2"],[data-cena="4"]) .cena-leg{left:var(--g);right:var(--g);top:calc(env(safe-area-inset-top) + 74px);translate:none;max-width:none;text-align:left}
+  .cena:is([data-cena="2"],[data-cena="4"]) .cena-leg span{margin-left:0}
+  .cena-leg{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:end}
+  .cena-leg b{font-size:64px;grid-row:span 2}
+  .cena-leg strong{margin-top:0;font-size:30px}
+  .cena-leg span{margin-top:.35em;font-size:14px}
+  .cena-passos{bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.cena{height:auto}.cena-palco{position:relative;height:auto;padding:12vh 0}}
