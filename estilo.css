@@ -594,3 +594,5 @@ html .doca.rod-doca,html:not(.passou) .doca.rod-doca{justify-self:center;padding
   .rodape{padding-left:40px}
   .topo{padding-left:40px}
 }
+/* телефон: блок набивних машин — ширина як була раніше (від 16px), щоб характеристики не стискались */
+@media (max-width:820px){ main > #nabyvannia{margin-left:-24px} }
