@@ -49,19 +49,19 @@
     if (etq !== etqAtual) { etqAtual = etq; etqEl.textContent = etq; }
 
     // ciclo contínuo: cada ~85% de ecrã uma gílza enche-se de tabaco e cai no maço; no fim o maço fecha (filme, selagem, fita)
-    const P = Math.max(vh, (doc.scrollHeight - vh * 1.6) * 0.86 / 3), cc = Math.min(2.999, Math.max(0, (y - vh * 0.6) / P)), kc = Math.floor(cc), f = cc - kc;
+    const P = Math.max(vh * 0.7, (doc.scrollHeight - vh * 1.6) * 0.86 / 5), cc = Math.min(4.999, Math.max(0, (y - vh * 0.6) / P)), kc = Math.floor(cc), f = cc - kc;
     const prog = y / Math.max(1, doc.scrollHeight - vh);
     const fp = cl((prog - 0.86) / 0.12);
     const fx = (p, a, b) => cl((p - a) / (b - a));
-    const cheias = Math.min(10, Math.round((kc + (f > 0.92 ? 1 : 0)) * 10 / 3));
+    const cheias = Math.min(10, (kc + (f > 0.92 ? 1 : 0)) * 2);
     const v = {
       ox: (x * vw - ow / 2).toFixed(1) + 'px',
       oy: (yy * vh - oh / 2).toFixed(1) + 'px',
       os: (sc * (telemovel ? 0.5 : 0.74)).toFixed(3),
-      fill: (fp > 0 ? 1 : fx(f, 0.06, 0.68)).toFixed(3),
-      entra: (fp > 0 ? 1 : suave(fx(f, 0.7, 0.92))).toFixed(3),
+      fill: (fp > 0 ? 1 : fx(f, 0.03, 0.8)).toFixed(3),
+      entra: (fp > 0 ? 1 : suave(fx(f, 0.8, 0.95))).toFixed(3),
       caixa: '1',
-      tubo: (fp > 0 ? 0 : (kc === 0 ? 1 : fx(f, 0, 0.06)) * (1 - fx(f, 0.9, 0.985))).toFixed(3),
+      tubo: (fp > 0 ? 0 : (kc === 0 ? 1 : fx(f, 0, 0.03)) * (1 - fx(f, 0.94, 0.995))).toFixed(3),
       filme: fx(fp, 0, 0.45).toFixed(3),
       calor: (fx(fp, 0.4, 0.7) * (1 - 0.7 * fx(fp, 0.8, 1))).toFixed(3),
       fita: fx(fp, 0.6, 1).toFixed(3),
