@@ -11,7 +11,7 @@
 <meta property="og:description" content="Набивання, пакування, запайка. Машини й матеріали для виробництва гільз.">
 <meta property="og:image" content="img/cut/vacuum-filling-machine-electricity.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=13">
+<link rel="stylesheet" href="estilo.css?v=18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOBRIX","telephone":"+380932651714","sameAs":["https://www.youtube.com/@tobrix8"]}</script>
 <script>(function(){try{var c=document.createElement('canvas');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(c.getContext('webgl2')||c.getContext('webgl')))document.documentElement.classList.add('i3d')}catch(e){};setTimeout(function(){var i=document.querySelector('[data-intro]');if(i&&!i.classList.contains('pronto')){i.remove();dispatchEvent(new Event('intro:fim'))}},2600)})()</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
@@ -166,7 +166,7 @@
 </section>
 
 <!-- 3. ВІДЕО: власні обкладинки -->
-<section class="sec filmes" data-etapa="1.5" aria-label="Відео з роботи">
+<section data-sem-obj class="sec filmes" data-etapa="1.5" aria-label="Відео з роботи">
   <div class="dupla">
     <h2 class="t-l" data-entra>Знято<br><em>в цеху.</em></h2>
     <a class="txt filmes-yt" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" data-entra>Короткі відео з наших машин. Усі — на каналі TOBRIX <i>→</i></a>
@@ -183,7 +183,7 @@
 </section>
 
 <!-- 4. ПАКУВАННЯ -->
-<section class="sec pak" id="pakuvannia" data-etapa="2" data-x=".12" data-y=".46" data-s=".8">
+<section data-sem-obj class="sec pak" id="pakuvannia" data-etapa="2" data-x=".12" data-y=".46" data-s=".8">
   <div class="dupla">
     <h2 class="t-l" data-entra>Пачка<br><em>в плівці.</em></h2>
     <p class="txt" data-entra>Целофанатори загортають пачку в прозору плівку BOPP. Від розетки 220 В, корпус з нержавіючої сталі.</p>
@@ -249,16 +249,28 @@
       <a class="mat-tel" href="tel:+380932651714">Ціна: 093 265 17 14 <i>→</i></a>
     </article>
   </div>
-  <p class="servico" data-entra><span>Обслуговування і ремонт</span><i>·</i><span>Запчастини в наявності</span><i>·</i><span>Підбір під ваш обсяг</span></p>
+  <ul class="servico" data-entra><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обслуговування і ремонт</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Запчастини в наявності</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Підбір машини під ваш обсяг</span></li></ul>
 </section>
 
 </main>
 
 <footer class="rodape">
   <div class="rod-tel">
-    <h2>Скільки коштує і чи є в наявності?</h2>
-    <p>Ціна залежить від комплектації. Подзвоніть — назвемо точну ціну і строк за хвилину.</p>
-    <a class="rod-btn" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>093 265 17 14</a>
+    <div class="rod-esq">
+    <p class="rod-etq">Ціна й наявність</p>
+    <h2>Ціну скажемо<br><em>за один дзвінок.</em></h2>
+    <ol class="rod-passos">
+      <li><b>1</b><span>Подзвоніть на <a href="tel:+380932651714">093 265 17 14</a></span></li>
+      <li><b>2</b><span>Скажіть, що пакуєте і скільки штук на день</span></li>
+      <li><b>3</b><span>Отримайте ціну, наявність і строк доставки</span></li>
+    </ol>
+    </div>
+    <div class="rod-cartao">
+      <p class="rod-c-t">Дзвоніть — відповідаємо одразу</p>
+    <a class="rod-btn" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg><span><small>Подзвонити зараз</small>093 265 17 14</span></a>
+    <button class="rod-copia" type="button" data-copia="093 265 17 14">Скопіювати номер</button>
+      <p class="rod-c-n">Продаж, налаштування, сервіс і запчастини по всій Україні</p>
+    </div>
   </div>
   <p class="rod-marca">TOBRIX</p>
   <nav aria-label="Розділи"><a href="#nabyvannia">Набивання</a><a href="#pakuvannia">Пакування</a><a href="#zapaika">Запайка</a><a href="#materialy">Матеріали</a></nav>
@@ -271,7 +283,7 @@
   <a class="doca-yt" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" aria-label="YouTube TOBRIX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15.1V8.9l5.8 3.1z" fill="currentColor"/></svg></a>
 </nav>
 
-<script src="js/app.js?v=11" defer></script>
+<script src="js/app.js?v=13" defer></script>
 <script src="js/rasto.js?v=2" defer></script>
 <script type="module" src="js/intro3d.js?v=7"></script>
 </body>

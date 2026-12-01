@@ -28,6 +28,7 @@
   let ultimo = '', etqAtual = '';
   const etqEl = obj.querySelector('[data-etq]');
   const filtros = [...obj.querySelectorAll('.o-f')];
+  const semObj = [...document.querySelectorAll('[data-sem-obj]')];
   function pintar() {
     const y = scrollY;
     let i = 0;
@@ -56,7 +57,7 @@
     const v = {
       ox: (x * vw - ow / 2).toFixed(1) + 'px',
       oy: (yy * vh - oh / 2).toFixed(1) + 'px',
-      os: (sc * (telemovel ? 0.55 : 0.82)).toFixed(3),
+      os: (sc * (telemovel ? 0.5 : 0.74)).toFixed(3),
       fill: (fp > 0 ? 1 : fx(f, 0.06, 0.68)).toFixed(3),
       entra: (fp > 0 ? 1 : suave(fx(f, 0.7, 0.92))).toFixed(3),
       caixa: '1',
@@ -65,7 +66,7 @@
       calor: (fx(fp, 0.4, 0.7) * (1 - 0.7 * fx(fp, 0.8, 1))).toFixed(3),
       fita: fx(fp, 0.6, 1).toFixed(3),
       etq: (k > 0.9 ? 1 : 0).toString(),
-      vis: suave(cl((y / vh - 0.45) / 0.35)).toFixed(3),
+      vis: (suave(cl((y / vh - 0.45) / 0.35)) * (semObj.some((s) => { const r = s.getBoundingClientRect(); return r.top < vh * 0.8 && r.bottom > vh * 0.2; }) ? 0 : 1)).toFixed(3),
       cheias: String(fp > 0 ? 10 : cheias),
       feitas: String(kc + (f > 0.92 ? 1 : 0)),
     };
@@ -181,4 +182,11 @@
     addEventListener('resize', por);
     por();
   }
+
+  /* ---- copiar o número ---- */
+  document.querySelectorAll('[data-copia]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copia); b.textContent = 'Скопійовано ✓'; }
+    catch (e) { b.textContent = b.dataset.copia; }
+    setTimeout(() => { b.textContent = 'Скопіювати номер'; }, 2200);
+  }));
 })();
