@@ -383,3 +383,20 @@ html:not(.passou) .doca{opacity:0;pointer-events:none;translate:-50% 30px}
 }
 .heroi-acoes .pilula-linha{gap:.55em}
 .heroi-acoes .pilula-linha svg{width:1.05em;height:1.05em}
+/* телефон: нічого не виїжджає вбік, сторінка не рухається вліво-вправо */
+html,body{overflow-x:clip;max-width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+img,video,svg{max-width:100%}
+.zap-grade>*{min-width:0}
+.z-it img{width:100%;max-width:min(420px,100%);height:auto}
+.tels-palco{overflow-x:clip}
+.car-pista{max-width:100%}
+/* нижня кнопка дзвінка: номер завжди влазить у ширину екрана */
+@media (max-width:820px){
+  .doca{left:10px;right:10px;gap:6px}
+  .doca-tel{min-width:0;padding:0 .6em 0 2.6em}
+  .doca-tel b{font-size:clamp(16px,5.4vw,21px);white-space:nowrap}
+  .doca-tel span{font-size:clamp(9px,2.7vw,11px);white-space:nowrap;letter-spacing:.04em}
+  .doca-tel svg{left:14px}
+}
+@media (max-width:340px){.doca-yt{display:none!important}}
