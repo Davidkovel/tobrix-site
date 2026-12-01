@@ -41,9 +41,9 @@
     const s = A.e + (B.e - A.e) * t;
     const m = suave(cl((t - 0.4) / 0.6));
     // herói: grande ao lado do título; depois vive na pista da direita
-    const pista = telemovel ? 58 : 150;
+    const pista = telemovel ? 64 : 150;
     // herói limpo (vídeo + título ao centro): a gílza já espera na pista e só aparece ao sair do herói
-    const h0 = { x: (vw - pista / 2 - (telemovel ? 8 : 0)) / vw, y: 0.46, s: 1 };
+    const h0 = { x: (doc.clientWidth - pista / 2) / vw, y: 0.46, s: 1 };
     const k = i === 0 ? suave(cl(t / 0.8)) : 1;
     const x = h0.x;
     const yy = h0.y + (0.46 - h0.y) * k, sc = h0.s + (1 - h0.s) * k;
@@ -63,7 +63,7 @@
     const v = {
       ox: (x * vw - ow / 2).toFixed(1) + 'px',
       oy: (yy * vh - oh / 2).toFixed(1) + 'px',
-      os: (sc * (telemovel ? 0.5 : 0.74)).toFixed(3),
+      os: (sc * (telemovel ? 0.38 : 0.74)).toFixed(3),
       fill: (fp > 0 ? 1 : fx(f, 0.03, 0.8)).toFixed(3),
       entra: (fp > 0 ? 1 : suave(fx(f, 0.8, 0.95))).toFixed(3),
       caixa: '1',
@@ -132,7 +132,8 @@
   document.querySelectorAll('[data-carrossel]').forEach((c) => {
     const pista = c.querySelector('[data-pista]'), n = c.querySelector('[data-n]');
     const cartoes = [...pista.children], total = String(cartoes.length).padStart(2, '0');
-    const passo = () => cartoes[0].offsetWidth + 28;
+    const passo = () => cartoes[0].offsetWidth + (parseFloat(getComputedStyle(pista).columnGap) || 0);
+    const barra = c.querySelector('[data-prog-car]');
     const ir = (d) => pista.scrollBy({ left: d * passo(), behavior: calmo ? 'auto' : 'smooth' });
     c.querySelector('[data-ant]').onclick = () => ir(-1);
     c.querySelector('[data-seg]').onclick = () => ir(1);
@@ -140,6 +141,8 @@
     let atual = -1;
     pista.addEventListener('scroll', () => {
       const i = Math.min(cartoes.length - 1, Math.round(pista.scrollLeft / passo()));
+      const max = pista.scrollWidth - pista.clientWidth;
+      if (barra) barra.style.transform = 'scaleX(' + (max > 0 ? (1 / cartoes.length) + (1 - 1 / cartoes.length) * pista.scrollLeft / max : 1).toFixed(4) + ')';
       if (i !== atual) { atual = i; n.textContent = String(i + 1).padStart(2, '0') + ' / ' + total; }
     }, { passive: true });
     let x0 = 0, s0 = 0, arr = false;

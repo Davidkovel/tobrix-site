@@ -24,7 +24,7 @@
   function quadro(agora) {
     const y = scrollY, dy = y - yAnt; yAnt = y;
     vel += (dy - vel) * 0.25;
-    rot += (Math.max(-9, Math.min(9, vel * 0.35)) - rot) * 0.12;
+    rot += (Math.max(-3, Math.min(3, vel * 0.12)) - rot) * 0.08;
     obj.style.setProperty('--orot', rot.toFixed(2) + 'deg');
 
     const vis = parseFloat(getComputedStyle(obj).opacity) || 0;
@@ -54,6 +54,8 @@
 
     const prog = parseFloat(doc.style.getPropertyValue('--prog')) || 0;
     doc.style.setProperty('--cvis', vis > 0.5 ? '1' : '0');
+    doc.style.setProperty('--esteira', Math.max(0, Math.round(r.top + r.height * 0.12)) + 'px');
+    if (r.width) doc.style.setProperty('--esteira-x', Math.round(r.left + r.width / 2) + 'px');
     if (cont) {
       const N = parseInt(obj.style.getPropertyValue('--feitas')) || 0;
       if (N !== ultimoN) { ultimoN = N; cont.textContent = N.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
