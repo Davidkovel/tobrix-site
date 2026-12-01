@@ -271,7 +271,12 @@ main{padding-right:var(--pista)}
 .mat-tel{margin-top:10px;padding-top:16px;border-top:1px solid rgba(242,237,228,.12);font-size:1.05rem;font-weight:500;color:var(--ambar-2)}
 .mat-tel i{font-style:normal;transition:transform var(--t-toque) var(--curva);display:inline-block}
 @media (hover:hover) and (pointer:fine){.mat-tel:hover i{transform:translateX(4px)}}
-.rod-tel{font-size:var(--f-xxl)}
+.rod-tel{font-size:inherit;justify-items:start;gap:clamp(14px,2vh,22px);letter-spacing:0;line-height:1.3}
+.rod-tel h2{margin:0;font-size:clamp(30px,4.4vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--papel)}
+.rod-tel p{margin:0;max-width:34em;font-size:clamp(16px,1.3vw,19px);color:var(--nevoa)}
+.rod-btn{display:inline-flex;align-items:center;gap:.55em;margin-top:.4em;padding:.6em 1.2em .6em 1em;border-radius:999px;background:var(--ambar-2);color:var(--fundo);font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:-.01em;transition:filter .2s}
+.rod-btn svg{width:1em;height:1em}
+.rodape .rod-btn:hover{color:var(--fundo);filter:brightness(1.1)}
 @media (max-width:820px){.mats{grid-template-columns:1fr;padding-left:0}}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 .heroi-t .ln>span{animation-delay:1.15s}.heroi-t .ln:nth-child(2)>span{animation-delay:1.27s}
@@ -311,3 +316,18 @@ main{padding-right:var(--pista)}
 .filmes-yt{color:var(--nevoa)}
 .rolo{object-fit:contain;aspect-ratio:1;filter:drop-shadow(0 20px 26px rgba(0,0,0,.5))}
 @media (max-width:820px){.tels-palco{height:calc(62svh + 40px)}.tel{width:calc(62svh * .5625);margin-left:calc(62svh * -.28125)}}
+
+/* telemóvel: шапка суцільна, номер — одна зрозуміла кнопка знизу */
+@media (max-width:820px){
+  .topo{mix-blend-mode:normal;background:rgba(14,11,8,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    padding:calc(env(safe-area-inset-top) + 12px) var(--g) 12px;border-bottom:1px solid rgba(242,237,228,.08)}
+  .topo-cta{display:none!important}
+  .doca{padding:5px}
+  .doca a{height:58px}
+  .doca-tel{flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:0 1em;line-height:1.1;position:relative}
+  .doca-tel span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:600}
+  .doca-tel b{font-size:20px;letter-spacing:.01em}
+  .doca-tel svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:22px;height:22px}
+  .doca-yt{width:58px}
+}
+@media (max-width:820px){.rod-tel{padding-right:var(--pista)}}
