@@ -53,13 +53,13 @@
 
     // ciclo contínuo: cada ~85% de ecrã uma gílza enche-se de tabaco e cai no maço; no fim o maço fecha (filme, selagem, fita)
     // enchimento contínuo até à secção «Запайка» (5 gílzas), aí filme + selagem a brilhar, em «Матеріали» a fita
-    const fimEnc = zapA - vh * 0.55, P = Math.max(vh * 0.5, (fimEnc - vh * 0.6) / 5);
-    const cc = Math.min(4.999, Math.max(0, (y - vh * 0.6) / P)), kc = Math.floor(cc), f = cc - kc;
+    const fimEnc = zapA - vh * 0.55, P = Math.max(vh * 0.5, (fimEnc - vh * 0.6) / 7);
+    const cc = Math.min(6.999, Math.max(0, (y - vh * 0.6) / P)), kc = Math.floor(cc), f = cc - kc;
     const fs = cl((y - fimEnc) / Math.max(1, (matA - vh * 0.4) - fimEnc));
     const fp = y > fimEnc ? 1 : 0;
     const fita = cl((y - (matA - vh * 0.4)) / (vh * 0.9));
     const fx = (p, a, b) => cl((p - a) / (b - a));
-    const cheias = Math.min(10, (kc + (f > 0.92 ? 1 : 0)) * 2);
+    const cheias = Math.min(10, Math.round((kc + (f > 0.92 ? 1 : 0)) * 10 / 7));
     const v = {
       ox: (x * vw - ow / 2).toFixed(1) + 'px',
       oy: (yy * vh - oh / 2).toFixed(1) + 'px',
