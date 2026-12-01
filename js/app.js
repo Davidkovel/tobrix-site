@@ -198,5 +198,5 @@
 
   /* esconder a doca fixa quando o botão do bloco de preço está à vista (não duplicar) */
   const rd = document.querySelector('.rod-doca');
-  if (rd && 'IntersectionObserver' in window) new IntersectionObserver((e) => doc.classList.toggle('ve-rod', e[0].isIntersecting)).observe(rd);
+  if (rd && 'IntersectionObserver' in window) new IntersectionObserver((e) => doc.classList.toggle('ve-rod', e[0].isIntersecting || e[0].boundingClientRect.top < 0)).observe(rd);
 })();
