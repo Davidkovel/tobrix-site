@@ -22,7 +22,7 @@
         x: parseFloat(el.dataset.x), y: parseFloat(el.dataset.y), s: parseFloat(el.dataset.s),
       };
     });
-    const zt = document.getElementById('zapaika'), mt = document.getElementById('materialy');
+    const zt = document.getElementById('zapaika') || document.getElementById('video'), mt = document.getElementById('materialy') || document.getElementById('kontakt');
     zapA = zt ? zt.getBoundingClientRect().top + scrollY : 1e9;
     matA = mt ? mt.getBoundingClientRect().top + scrollY : 1e9;
     ultimo = '';
