@@ -29,38 +29,33 @@
 
     const vis = parseFloat(getComputedStyle(obj).opacity) || 0;
     const r = obj.getBoundingClientRect();
-    // точка, звідки сиплеться: верх гільзи (поки вона гільза) або верх пачки
-    const caixa = parseFloat(obj.style.getPropertyValue('--caixa')) || 0;
+    const os = obj.style;
+    const fill = parseFloat(os.getPropertyValue('--fill')) || 0;
+    const entra = parseFloat(os.getPropertyValue('--entra')) || 0;
+    const tubo = parseFloat(os.getPropertyValue('--tubo')) || 0;
+    // boca da gílza (topo aberto) no ecrã: no viewBox y = 30 - 130·(1 - entra)
     const sx = r.left + r.width / 2 - left;
-    const sy = r.top + r.height * (caixa > 0.5 ? 0.4 : 0.09);
-    const n = Math.min(14, Math.abs(dy) * 0.35) * vis;
+    const sy = r.top + r.height * ((30 - 130 * (1 - entra)) / 380);
+    const aEncher = vis > 0.3 && tubo > 0.5 && fill > 0.02 && fill < 0.99 && entra < 0.05;
+    const n = aEncher ? Math.min(9, 1 + Math.abs(dy) * 0.4) : 0;
     for (let i = 0; i < n; i++) {
-      migalhas.push({ x: sx + (Math.random() - 0.5) * 6, y: sy + y + (Math.random() - 0.5) * Math.abs(dy), vx: (Math.random() - 0.5) * 0.35,
-        s: 0.8 + Math.random() * 1.8, c: cores[(Math.random() * cores.length) | 0], t: agora, vida: 1400 + Math.random() * 1200 });
+      migalhas.push({ x: sx + (Math.random() - 0.5) * 46, y: sy - 40 - Math.random() * 140, vx: 0, vy: 1 + Math.random() * 2,
+        s: 1.2 + Math.random() * 2, c: cores[(Math.random() * cores.length) | 0], rot: Math.random() * 3, alvo: sy });
     }
     ctx.clearRect(0, 0, W, H);
-    // тонка «піна» сліду над гільзою
-    if (vis > 0.05) {
-      const g = ctx.createLinearGradient(0, sy - H * 0.45, 0, sy);
-      g.addColorStop(0, 'rgba(201,138,69,0)'); g.addColorStop(1, `rgba(201,138,69,${0.35 * vis * Math.min(1, 0.25 + Math.abs(vel) / 30)})`);
-      ctx.fillStyle = g; ctx.fillRect(sx - 1, sy - H * 0.45, 2, H * 0.45);
-    }
     for (let i = migalhas.length - 1; i >= 0; i--) {
-      const m = migalhas[i], idade = (agora - m.t) / m.vida;
-      if (idade >= 1) { migalhas.splice(i, 1); continue; }
-      m.x += m.vx * (1 + idade * 2);
-      const py = m.y - y;
-      if (py < -10 || py > H + 10) continue;
-      ctx.globalAlpha = (1 - idade) * 0.9;
-      ctx.fillStyle = m.c;
-      ctx.fillRect(m.x, py, m.s, m.s * 0.7);
+      const m = migalhas[i];
+      m.vy += 0.35; m.x += (sx - m.x) * 0.09; m.y += m.vy; m.rot += 0.2;
+      if (m.y >= m.alvo - 2 || migalhas.length > 400) { migalhas.splice(i, 1); continue; }
+      ctx.globalAlpha = 0.95;
+      ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.rot); ctx.fillStyle = m.c; ctx.fillRect(-m.s, -m.s * 0.35, m.s * 2, m.s * 0.7); ctx.restore();
     }
     ctx.globalAlpha = 1;
 
     const prog = parseFloat(doc.style.getPropertyValue('--prog')) || 0;
     doc.style.setProperty('--cvis', vis > 0.5 ? '1' : '0');
     if (cont) {
-      const N = Math.round(prog * 9000);
+      const N = parseInt(obj.style.getPropertyValue('--feitas')) || 0;
       if (N !== ultimoN) { ultimoN = N; cont.textContent = N.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
     }
     if (migalhas.length || Math.abs(rot) > 0.05 || Math.abs(dy) > 0) requestAnimationFrame(quadro);

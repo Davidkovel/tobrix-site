@@ -27,6 +27,7 @@
 
   let ultimo = '', etqAtual = '';
   const etqEl = obj.querySelector('[data-etq]');
+  const filtros = [...obj.querySelectorAll('.o-f')];
   function pintar() {
     const y = scrollY;
     let i = 0;
@@ -38,27 +39,35 @@
     // herói: grande ao lado do título; depois vive na pista da direita
     const pista = telemovel ? 58 : 150;
     // herói limpo (vídeo + título ao centro): a gílza já espera na pista e só aparece ao sair do herói
-    const h0 = { x: (vw - pista / 2) / vw, y: 0.46, s: 1 };
+    const h0 = { x: (vw - pista / 2 - (telemovel ? 8 : 0)) / vw, y: 0.46, s: 1 };
     const k = i === 0 ? suave(cl(t / 0.8)) : 1;
-    const x = (h0.x + ((vw - pista / 2) / vw - h0.x) * k);
+    const x = h0.x;
     const yy = h0.y + (0.46 - h0.y) * k, sc = h0.s + (1 - h0.s) * k;
     const nomes = ['Гільза', 'Набивання', 'Набивання', 'Пакування', 'Запайка', 'Плівка і стрічка'];
     const etq = nomes[Math.min(nomes.length - 1, Math.round(s < 1.75 ? Math.floor(s + 0.2) : s < 2.5 ? 3 : s < 3.6 ? 4 : 5))];
     if (etq !== etqAtual) { etqAtual = etq; etqEl.textContent = etq; }
 
+    // ciclo contínuo: cada ~85% de ecrã uma gílza enche-se de tabaco e cai no maço; no fim o maço fecha (filme, selagem, fita)
+    const P = vh * 0.85, cc = Math.max(0, (y - vh * 0.6) / P), kc = Math.floor(cc), f = cc - kc;
+    const prog = y / Math.max(1, doc.scrollHeight - vh);
+    const fp = cl((prog - 0.86) / 0.12);
+    const fx = (p, a, b) => cl((p - a) / (b - a));
+    const cheias = Math.min(10, kc + (f > 0.92 ? 1 : 0));
     const v = {
       ox: (x * vw - ow / 2).toFixed(1) + 'px',
       oy: (yy * vh - oh / 2).toFixed(1) + 'px',
-      os: (sc * (1 - (telemovel ? 0.45 : 0.3) * cl((s - 1.45) / 0.5))).toFixed(3),
-      fill: cl((s - 0.12) / 0.88).toFixed(3),
-      entra: suave(cl((s - 1.6) / 0.4)).toFixed(3),
-      caixa: cl((s - 1.45) / 0.35).toFixed(3),
-      tubo: (1 - cl((s - 2.0) / 0.25)).toFixed(3),
-      filme: cl((s - 2.05) / 0.75).toFixed(3),
-      calor: (cl((s - 2.85) / 0.3) * (1 - 0.7 * cl((s - 3.45) / 0.4))).toFixed(3),
-      fita: cl((s - 3.75) / 0.6).toFixed(3),
+      os: (sc * (telemovel ? 0.55 : 0.82)).toFixed(3),
+      fill: (fp > 0 ? 1 : fx(f, 0.06, 0.68)).toFixed(3),
+      entra: (fp > 0 ? 1 : suave(fx(f, 0.7, 0.92))).toFixed(3),
+      caixa: '1',
+      tubo: (fp > 0 ? 0 : (kc === 0 ? 1 : fx(f, 0, 0.06)) * (1 - fx(f, 0.9, 0.985))).toFixed(3),
+      filme: fx(fp, 0, 0.45).toFixed(3),
+      calor: (fx(fp, 0.4, 0.7) * (1 - 0.7 * fx(fp, 0.8, 1))).toFixed(3),
+      fita: fx(fp, 0.6, 1).toFixed(3),
       etq: (k > 0.9 ? 1 : 0).toString(),
       vis: suave(cl((y / vh - 0.45) / 0.35)).toFixed(3),
+      cheias: String(fp > 0 ? 10 : cheias),
+      feitas: String(kc + (f > 0.92 ? 1 : 0)),
     };
     doc.style.setProperty('--hq', cl(y / (vh * 0.7)).toFixed(3));
     doc.classList.toggle('passou', y > vh * 0.6);
@@ -66,6 +75,7 @@
     if (chave === ultimo) return;
     ultimo = chave;
     for (const n in v) obj.style.setProperty('--' + n, v[n]);
+    filtros.forEach((c, i) => c.classList.toggle('on', i < +v.cheias * 2));
     doc.style.setProperty('--prog', (y / Math.max(1, doc.scrollHeight - vh)).toFixed(4));
   }
 

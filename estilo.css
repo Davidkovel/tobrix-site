@@ -423,3 +423,7 @@ html.i3d .intro.sai{animation:cortina .7s var(--curva) forwards}
   .pista-linha{display:block!important}
   .contador{display:none}
 }
+/* гільза в смузі: над пачкою, наповнюється і опускається в неї */
+.objeto .o-tubo{transform:translateY(calc((var(--entra,0) - 1) * 130px))}
+.o-f{opacity:0;transform-box:fill-box;transform-origin:50% 50%;transform:translateY(-14px);transition:opacity .35s var(--curva),transform .35s var(--curva)}
+.o-f.on{opacity:1;transform:none}
