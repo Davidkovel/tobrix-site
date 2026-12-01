@@ -8,7 +8,7 @@
   /* ---- a assinatura: a gilza que percorre a página ---- */
   const obj = document.querySelector('[data-objeto]');
   const etapas = [...document.querySelectorAll('[data-etapa]')];
-  let vw = 0, vh = 0, ow = 0, oh = 0, ancoras = [], telemovel = false;
+  let vw = 0, vh = 0, ow = 0, oh = 0, ancoras = [], telemovel = false, zapA = 1e9, matA = 1e9;
 
   function medir() {
     vw = innerWidth; vh = innerHeight;
@@ -22,6 +22,9 @@
         x: parseFloat(el.dataset.x), y: parseFloat(el.dataset.y), s: parseFloat(el.dataset.s),
       };
     });
+    const zt = document.getElementById('zapaika'), mt = document.getElementById('materialy');
+    zapA = zt ? zt.getBoundingClientRect().top + scrollY : 1e9;
+    matA = mt ? mt.getBoundingClientRect().top + scrollY : 1e9;
     ultimo = '';
   }
 
@@ -49,9 +52,12 @@
     if (etq !== etqAtual) { etqAtual = etq; etqEl.textContent = etq; }
 
     // ciclo contínuo: cada ~85% de ecrã uma gílza enche-se de tabaco e cai no maço; no fim o maço fecha (filme, selagem, fita)
-    const P = Math.max(vh * 0.7, (doc.scrollHeight - vh * 1.6) * 0.86 / 5), cc = Math.min(4.999, Math.max(0, (y - vh * 0.6) / P)), kc = Math.floor(cc), f = cc - kc;
-    const prog = y / Math.max(1, doc.scrollHeight - vh);
-    const fp = cl((prog - 0.86) / 0.12);
+    // enchimento contínuo até à secção «Запайка» (5 gílzas), aí filme + selagem a brilhar, em «Матеріали» a fita
+    const fimEnc = zapA - vh * 0.55, P = Math.max(vh * 0.5, (fimEnc - vh * 0.6) / 5);
+    const cc = Math.min(4.999, Math.max(0, (y - vh * 0.6) / P)), kc = Math.floor(cc), f = cc - kc;
+    const fs = cl((y - fimEnc) / Math.max(1, (matA - vh * 0.4) - fimEnc));
+    const fp = y > fimEnc ? 1 : 0;
+    const fita = cl((y - (matA - vh * 0.4)) / (vh * 0.9));
     const fx = (p, a, b) => cl((p - a) / (b - a));
     const cheias = Math.min(10, (kc + (f > 0.92 ? 1 : 0)) * 2);
     const v = {
@@ -62,9 +68,9 @@
       entra: (fp > 0 ? 1 : suave(fx(f, 0.8, 0.95))).toFixed(3),
       caixa: '1',
       tubo: (fp > 0 ? 0 : (kc === 0 ? 1 : fx(f, 0, 0.03)) * (1 - fx(f, 0.94, 0.995))).toFixed(3),
-      filme: fx(fp, 0, 0.45).toFixed(3),
-      calor: (fx(fp, 0.4, 0.7) * (1 - 0.7 * fx(fp, 0.8, 1))).toFixed(3),
-      fita: fx(fp, 0.6, 1).toFixed(3),
+      filme: fx(fs, 0, 0.3).toFixed(3),
+      calor: (fx(fs, 0.25, 0.5) * (1 - 0.65 * fx(fs, 0.85, 1)) * (fita > 0 ? 1 - 0.7 * fita : 1)).toFixed(3),
+      fita: fita.toFixed(3),
       etq: (k > 0.9 ? 1 : 0).toString(),
       vis: (suave(cl((y / vh - 0.45) / 0.35)) * (semObj.some((s) => { const r = s.getBoundingClientRect(); return r.top < vh * 0.8 && r.bottom > vh * 0.2; }) ? 0 : 1)).toFixed(3),
       cheias: String(fp > 0 ? 10 : cheias),

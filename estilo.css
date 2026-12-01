@@ -523,3 +523,13 @@ html .doca.rod-doca,html:not(.passou) .doca.rod-doca{justify-self:center;padding
 /* номер у шапці — лівіше від смуги з гільзою */
 @media (min-width:821px){.topo{padding-right:calc(var(--pista) + 8px)}}
 @media (max-width:820px){html .doca.rod-doca,html:not(.passou) .doca.rod-doca{width:100%;justify-self:stretch;display:flex}.rod-doca .doca-tel{flex:1}}
+/* запайка: пачка світиться від нагріву */
+.o-costura{stroke-width:4.5;filter:drop-shadow(0 0 8px #ff6a1a) drop-shadow(0 0 3px #ffb070)}
+.objeto{filter:drop-shadow(0 30px 40px rgba(0,0,0,.5)) drop-shadow(0 0 calc(var(--calor,0) * 34px) rgba(255,110,30,calc(var(--calor,0) * .85)))}
+.objeto .o-caixa rect:nth-child(2),.objeto .o-frente rect:first-child{transition:fill .3s}
+/* телефон: без зайвих порожнеч між розділами */
+@media (max-width:820px){
+  .sec{padding-top:72px}
+  ul.servico{margin-top:48px}
+  .rodape{padding-top:80px}
+}
