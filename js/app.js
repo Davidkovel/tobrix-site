@@ -49,11 +49,11 @@
     if (etq !== etqAtual) { etqAtual = etq; etqEl.textContent = etq; }
 
     // ciclo contínuo: cada ~85% de ecrã uma gílza enche-se de tabaco e cai no maço; no fim o maço fecha (filme, selagem, fita)
-    const P = vh * 0.85, cc = Math.max(0, (y - vh * 0.6) / P), kc = Math.floor(cc), f = cc - kc;
+    const P = Math.max(vh, (doc.scrollHeight - vh * 1.6) * 0.86 / 3), cc = Math.min(2.999, Math.max(0, (y - vh * 0.6) / P)), kc = Math.floor(cc), f = cc - kc;
     const prog = y / Math.max(1, doc.scrollHeight - vh);
     const fp = cl((prog - 0.86) / 0.12);
     const fx = (p, a, b) => cl((p - a) / (b - a));
-    const cheias = Math.min(10, kc + (f > 0.92 ? 1 : 0));
+    const cheias = Math.min(10, Math.round((kc + (f > 0.92 ? 1 : 0)) * 10 / 3));
     const v = {
       ox: (x * vw - ow / 2).toFixed(1) + 'px',
       oy: (yy * vh - oh / 2).toFixed(1) + 'px',
@@ -189,4 +189,8 @@
     catch (e) { b.textContent = b.dataset.copia; }
     setTimeout(() => { b.textContent = 'Скопіювати номер'; }, 2200);
   }));
+
+  /* esconder a doca fixa quando o botão do bloco de preço está à vista (não duplicar) */
+  const rd = document.querySelector('.rod-doca');
+  if (rd && 'IntersectionObserver' in window) new IntersectionObserver((e) => doc.classList.toggle('ve-rod', e[0].isIntersecting)).observe(rd);
 })();
