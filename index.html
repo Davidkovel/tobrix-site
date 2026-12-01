@@ -11,8 +11,10 @@
 <meta property="og:description" content="Набивання, пакування, запайка. Машини й матеріали для виробництва гільз.">
 <meta property="og:image" content="img/cut/vacuum-filling-machine-electricity.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=10">
+<link rel="stylesheet" href="estilo.css?v=11">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOBRIX","telephone":"+380932651714","sameAs":["https://www.youtube.com/@tobrix8"]}</script>
+<script>(function(){try{var c=document.createElement('canvas');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(c.getContext('webgl2')||c.getContext('webgl')))document.documentElement.classList.add('i3d')}catch(e){}})()</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.170.0/build/three.module.min.js" crossorigin>
 </head>
 <body>
 <a class="saltar" href="#conteudo">До змісту</a>
@@ -27,6 +29,8 @@
 
 <!-- Підпис сайту: гільза, що йде сторінкою. Наповнюється, лягає в пачку, пачка в плівці, запайка, стрічка. -->
 <div class="pista-linha" aria-hidden="true"><i></i></div>
+<canvas class="rasto" data-rasto aria-hidden="true"></canvas>
+<p class="contador" data-contador aria-hidden="true">набито <b>0</b> гільз</p>
 <div class="objeto" data-objeto aria-hidden="true">
   <svg viewBox="0 0 240 380" class="obj-svg">
     <defs>
@@ -105,7 +109,7 @@
 <main id="conteudo">
 
 <!-- 1. ГЕРОЙ -->
-<div class="intro" data-intro aria-hidden="true"><b>TOBRIX</b></div>
+<div class="intro" data-intro aria-hidden="true"><b>TOBRIX</b><small>натисніть, щоб пропустити</small></div>
 <section class="heroi" data-etapa="0" data-x=".72" data-y=".48" data-s="1.7">
   <div class="heroi-video" aria-hidden="true">
     <div class="heroi-kb"><video autoplay muted loop playsinline preload="auto" poster="video/heroi.webp?v=6"><source src="video/heroi.mp4?v=6" type="video/mp4"></video></div>
@@ -264,6 +268,8 @@
   <a class="doca-yt" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" aria-label="YouTube TOBRIX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15.1V8.9l5.8 3.1z" fill="currentColor"/></svg></a>
 </nav>
 
-<script src="js/app.js?v=7" defer></script>
+<script src="js/app.js?v=9" defer></script>
+<script src="js/rasto.js?v=1" defer></script>
+<script type="module" src="js/intro3d.js?v=2"></script>
 </body>
 </html>

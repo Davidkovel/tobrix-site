@@ -49,7 +49,7 @@
     const v = {
       ox: (x * vw - ow / 2).toFixed(1) + 'px',
       oy: (yy * vh - oh / 2).toFixed(1) + 'px',
-      os: sc.toFixed(3),
+      os: (sc * (1 - (telemovel ? 0.45 : 0.3) * cl((s - 1.45) / 0.5))).toFixed(3),
       fill: cl((s - 0.12) / 0.88).toFixed(3),
       entra: suave(cl((s - 1.6) / 0.4)).toFixed(3),
       caixa: cl((s - 1.45) / 0.35).toFixed(3),
@@ -79,12 +79,12 @@
   addEventListener('load', () => { medir(); pintar(); });
   medir(); pintar();
   const heroi = document.querySelector('.heroi');
-  setTimeout(() => heroi && heroi.classList.add('vivo'), calmo ? 0 : 1250);
-  if (!calmo) {
-    obj.style.opacity = '0';
-    setTimeout(() => { obj.style.opacity = ''; obj.classList.add('abre'); }, 1150);
-    setTimeout(() => obj.classList.remove('abre'), 2600);
-    setTimeout(() => document.querySelector('[data-intro]')?.remove(), 2400);
+  // заставка 3D (html.i3d) сама каже, коли закінчилась; без неї — коротка заставка-текст
+  const vivo = () => heroi && heroi.classList.add('vivo');
+  if (doc.classList.contains('i3d')) addEventListener('intro:fim', vivo, { once: true });
+  else {
+    setTimeout(vivo, calmo ? 0 : 1250);
+    if (!calmo) setTimeout(() => document.querySelector('[data-intro]')?.remove(), 2400);
   }
 
   /* ---- entradas e números ---- */
