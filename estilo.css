@@ -642,3 +642,13 @@ html .doca.rod-doca,html:not(.passou) .doca.rod-doca{justify-self:center;padding
 .rod-doca .doca-tel b{font-size:clamp(24px,2.3vw,32px)}
 .topo-cta{font-size:1rem;padding:.8em 1.35em;font-weight:600}
 .doca-fb svg{width:22px;height:22px}
+/* картка без таблиці: назва + велика цифра, як раніше */
+.t-linhas{display:none}
+.tovar h3{font-size:clamp(22px,1.8vw,28px);margin:22px 0 2px}
+.t-sub{margin:2px 0 0;color:var(--nevoa);font-size:16px}
+.t-num{margin:10px 0 0;color:var(--nevoa);font-size:16px}
+.t-num b{font-size:clamp(34px,3vw,44px);font-weight:600;color:var(--papel);letter-spacing:-.03em;margin-right:.15em}
+.t-pe{margin-top:auto;padding-top:18px}
+.tovar{gap:0}
+.tovar .t-num + .t-pe,.tovar h3 + .t-pe{margin-top:22px}
+@media (max-width:820px){.doca .doca-yt{width:48px}.doca{gap:5px}}
