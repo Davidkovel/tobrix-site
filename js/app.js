@@ -133,14 +133,34 @@
     const pista = c.querySelector('[data-pista]'), n = c.querySelector('[data-n]');
     const cartoes = [...pista.children], total = String(cartoes.length).padStart(2, '0');
     const passo = () => cartoes[0].offsetWidth + (parseFloat(getComputedStyle(pista).columnGap) || 0);
+    const pos = (i) => Math.min(pista.scrollWidth - pista.clientWidth, cartoes[i].offsetLeft - cartoes[0].offsetLeft);
     const barra = c.querySelector('[data-prog-car]');
-    const ir = (d) => pista.scrollBy({ left: d * passo(), behavior: calmo ? 'auto' : 'smooth' });
+    const fim = () => pista.scrollWidth - pista.clientWidth;
+    const indice = () => { if (pista.scrollLeft >= fim() - 4) return cartoes.length - 1; let m = 0; cartoes.forEach((_, i) => { if (Math.abs(pos(i) - pista.scrollLeft) < Math.abs(pos(m) - pista.scrollLeft)) m = i; }); return m; };
+    let alvoI = null, animId = 0;
+    const anima = (alvo) => {
+      cancelAnimationFrame(animId);
+      const de = pista.scrollLeft, t0 = performance.now(), dur = calmo ? 1 : 480;
+      pista.style.scrollSnapType = 'none';
+      const passoA = (t) => {
+        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        pista.scrollLeft = de + (alvo - de) * e;
+        if (p < 1) animId = requestAnimationFrame(passoA); else { pista.style.scrollSnapType = ''; alvoI = null; }
+      };
+      animId = requestAnimationFrame(passoA);
+    };
+    const ir = (d) => {
+      let i = (alvoI ?? indice()) + d;
+      const agora = alvoI == null ? pista.scrollLeft : pos(alvoI);
+      while (i > 0 && i < cartoes.length - 1 && Math.abs(pos(i) - agora) < 4) i += d;
+      i = Math.max(0, Math.min(cartoes.length - 1, i)); alvoI = i; anima(pos(i));
+    };
     c.querySelector('[data-ant]').onclick = () => ir(-1);
     c.querySelector('[data-seg]').onclick = () => ir(1);
     pista.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); ir(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); ir(-1); } });
     let atual = -1;
     pista.addEventListener('scroll', () => {
-      const i = Math.min(cartoes.length - 1, Math.round(pista.scrollLeft / passo()));
+      const i = indice();
       const max = pista.scrollWidth - pista.clientWidth;
       if (barra) barra.style.transform = 'scaleX(' + (max > 0 ? (1 / cartoes.length) + (1 - 1 / cartoes.length) * pista.scrollLeft / max : 1).toFixed(4) + ')';
       if (i !== atual) { atual = i; n.textContent = String(i + 1).padStart(2, '0') + ' / ' + total; }
@@ -156,7 +176,7 @@
       arr = false; pista.classList.remove('arrasta');
       const d = e.clientX - x0, p = passo();
       const alvo = Math.round((s0 - d) / p + (Math.abs(d) > 40 ? -Math.sign(d) * 0.3 : 0)) * p;
-      pista.scrollTo({ left: alvo, behavior: calmo ? 'auto' : 'smooth' });
+      anima(Math.max(0, Math.min(fim(), alvo)));
     };
     pista.addEventListener('pointerup', solta); pista.addEventListener('pointercancel', solta);
   });
