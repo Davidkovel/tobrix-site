@@ -152,14 +152,14 @@ function iniciar() {
     PI.push({ x: B.x0 + Math.random() * (B.x1 - B.x0), z: B.z0 + Math.random() * (B.z1 - B.z0), y: B.y0 + Math.pow(u, 0.8) * 0.5, r: [Math.random() * 6, Math.random() * 6, Math.random() * 6], s: [0.018 + Math.random() * 0.014, 0.005, 0.012 + Math.random() * 0.012] });
   }
   const JS = [];
-  for (let k = 0; k < SN; k++) { jato.setColorAt(k, cores[k % 5]); JS.push({ t0: Math.random() * 0.85, x: 0, z: 0, r: Math.random() * 6, s: 0.017 + Math.random() * 0.012 }); }
+  for (let k = 0; k < SN; k++) { jato.setColorAt(k, cores[k % 5]); JS.push({ t0: Math.random() * 0.4, x: 0, z: 0, r: Math.random() * 6, s: 0.017 + Math.random() * 0.012 }); }
   pilha.castShadow = true; cena.add(pilha, jato);
   const nada = new THREE.Matrix4().makeScale(0, 0, 0);
 
   // цикли набивання (прискорюються)
-  const ciclos = []; let t = 0.55, d = 1.05;
-  for (let i = 0; i < 7; i++) { ciclos.push({ t0: t, d }); t += d * 0.78; d = Math.max(0.34, d * 0.72); }
-  const T_NOME = t + 0.15, T_SAI = T_NOME + 0.55;
+  const ciclos = []; let t = 0.3, d = 0.6;
+  for (let i = 0; i < 6; i++) { ciclos.push({ t0: t, d }); t += d * 0.78; d = Math.max(0.22, d * 0.7); }
+  const T_NOME = t + 0.05, T_SAI = T_NOME + 0.4;
   const prontas = [];
   const lugarLoto = (n) => new THREE.Vector3(MX + 0.05, 0.085 + Math.floor(n / 5) * 0.1, lotZ - 0.22 + (n % 5) * 0.11);
 
@@ -181,7 +181,7 @@ function iniciar() {
 
     // рівень тютюну: росте під час засипання, трохи падає з кожною сигаретою
     const feitas = ciclos.filter((c) => T > c.t0 + c.d * 0.75).length;
-    const nivel = 0.08 + 0.42 * ease(fx(T, 0.05, 0.95)) - feitas * 0.03;
+    const nivel = 0.08 + 0.42 * ease(fx(T, 0.03, 0.6)) - feitas * 0.03;
     for (let k = 0; k < QN; k++) {
       const p = PI[k];
       if (p.y > B.y0 + nivel) { pilha.setMatrixAt(k, nada); continue; }
@@ -191,8 +191,8 @@ function iniciar() {
     pilha.instanceMatrix.needsUpdate = true;
     // струмінь зверху (як із мішка) — перша секунда
     for (let k = 0; k < SN; k++) {
-      const j = JS[k], u = (T - j.t0) / 0.55;
-      if (T > 1.15 || u < 0 || u > 1) { jato.setMatrixAt(k, nada); continue; }
+      const j = JS[k], u = (T - j.t0) / 0.35;
+      if (T > 0.8 || u < 0 || u > 1) { jato.setMatrixAt(k, nada); continue; }
       const y = 2.7 - u * u * (2.7 - (B.y0 + nivel));
       const abre = 0.04 + u * 0.22;
       pv.set(0.55 + Math.sin(k * 12.9) * abre, y, Math.cos(k * 7.3) * abre * 0.7);
@@ -230,7 +230,7 @@ function iniciar() {
     pistao.position.x = 0.05 - empurra * 0.28;
     pintarEcra(ciclos.filter((c) => T > c.t0 + c.d * 0.72).length);
 
-    const kc = ease(fx(T, 0.9, T_SAI));
+    const kc = ease(fx(T, 0.3, T_SAI));
     cam.position.lerpVectors(camA, camB, kc);
     pv.lerpVectors(olhaA, olhaB, kc); cam.lookAt(pv);
     r.render(cena, cam);
