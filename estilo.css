@@ -374,3 +374,12 @@ html:not(.passou) .doca{opacity:0;pointer-events:none;translate:-50% 30px}
   .heroi-acoes .pilula{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.heroi-kb video{animation:none}.heroi-t .ln>span,.heroi-acoes{opacity:1;filter:none;translate:0 0}}
+/* телефон: гільза в смузі 40 px виглядала як збій — на телефоні її немає, контент на всю ширину */
+@media (max-width:820px){
+  :root{--pista:0px}
+  .objeto,.pista-linha{display:none!important}
+  .heroi-acoes .pilula{min-height:56px;font-size:17px}
+  .heroi-acoes .pilula svg{width:18px;height:18px}
+}
+.heroi-acoes .pilula-linha{gap:.55em}
+.heroi-acoes .pilula-linha svg{width:1.05em;height:1.05em}
