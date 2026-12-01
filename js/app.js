@@ -37,7 +37,8 @@
     const m = suave(cl((t - 0.4) / 0.6));
     // herói: grande ao lado do título; depois vive na pista da direita
     const pista = telemovel ? 58 : 150;
-    const h0 = telemovel ? { x: 0.5, y: 0.3, s: 3 } : { x: 0.7, y: 0.48, s: 2.9 };
+    // herói limpo (vídeo + título ao centro): a gílza já espera na pista e só aparece ao sair do herói
+    const h0 = { x: (vw - pista / 2) / vw, y: 0.46, s: 1 };
     const k = i === 0 ? suave(cl(t / 0.8)) : 1;
     const x = (h0.x + ((vw - pista / 2) / vw - h0.x) * k);
     const yy = h0.y + (0.46 - h0.y) * k, sc = h0.s + (1 - h0.s) * k;
@@ -57,7 +58,10 @@
       calor: (cl((s - 2.85) / 0.3) * (1 - 0.7 * cl((s - 3.45) / 0.4))).toFixed(3),
       fita: cl((s - 3.75) / 0.6).toFixed(3),
       etq: (k > 0.9 ? 1 : 0).toString(),
+      vis: suave(cl((y / vh - 0.45) / 0.35)).toFixed(3),
     };
+    doc.style.setProperty('--hq', cl(y / (vh * 0.7)).toFixed(3));
+    doc.classList.toggle('passou', y > vh * 0.6);
     const chave = Object.values(v).join();
     if (chave === ultimo) return;
     ultimo = chave;
@@ -74,6 +78,8 @@
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { medir(); pintar(); }, 120); });
   addEventListener('load', () => { medir(); pintar(); });
   medir(); pintar();
+  const heroi = document.querySelector('.heroi');
+  setTimeout(() => heroi && heroi.classList.add('vivo'), calmo ? 0 : 1250);
   if (!calmo) {
     obj.style.opacity = '0';
     setTimeout(() => { obj.style.opacity = ''; obj.classList.add('abre'); }, 1150);
