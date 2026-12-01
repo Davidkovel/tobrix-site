@@ -37,7 +37,7 @@
     const m = suave(cl((t - 0.4) / 0.6));
     // herói: grande ao lado do título; depois vive na pista da direita
     const pista = telemovel ? 58 : 150;
-    const h0 = telemovel ? { x: (vw - pista / 2) / vw, y: 0.46, s: 1 } : { x: 0.905, y: 0.5, s: 2.6 };
+    const h0 = telemovel ? { x: 0.5, y: 0.3, s: 3 } : { x: 0.7, y: 0.48, s: 2.9 };
     const k = i === 0 ? suave(cl(t / 0.8)) : 1;
     const x = (h0.x + ((vw - pista / 2) / vw - h0.x) * k);
     const yy = h0.y + (0.46 - h0.y) * k, sc = h0.s + (1 - h0.s) * k;
