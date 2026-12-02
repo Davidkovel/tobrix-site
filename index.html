@@ -11,9 +11,9 @@
 <meta property="og:description" content="Машини для набивання гільз до 8 000 шт/год. Ціна й наявність — за один дзвінок.">
 <meta property="og:image" content="https://davidkovel.github.io/tobrix-site/img/m/01.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/intertight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tobrix.css?v=1">
+<link rel="preload" href="fonts/robotoflex-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tobrix.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOBRIX","telephone":"+380932651714","sameAs":["https://www.youtube.com/@tobrix8","https://www.facebook.com/profile.php?id=61580108110819"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -21,12 +21,26 @@
 <a class="saltar" href="#mashyny">До каталогу</a>
 
 <header class="topo" data-topo>
-  <a class="marca" href="#" aria-label="TOBRIX, на початок">TOBRIX</a>
-  <nav class="topo-nav" aria-label="Розділи">
-    <a href="#mashyny">Машини</a><a href="#yak">Як працює</a><a href="#video">Відео</a><a href="#kontakt">Контакти</a>
+  <nav class="topo-lado" aria-label="Розділи">
+    <a href="#mashyny">Машини</a><a href="#yak">Як працює</a><a href="#video">Відео</a>
   </nav>
-  <a class="btn btn-latao topo-tel" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg><span>093 265 17 14</span></a>
+  <a class="topo-logo" href="#" aria-label="TOBRIX, на початок" data-topo-link>TOBRIX</a>
+  <div class="topo-lado topo-dir">
+    <a class="topo-ic topo-tel" href="tel:+380932651714" aria-label="Подзвонити 093 265 17 14"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg></a>
+    <a class="btn btn-branco topo-cta-orig" href="tel:+380932651714" tabindex="-1" aria-hidden="true">093 265 17 14</a>
+    <button class="topo-ic menu-botao" type="button" aria-expanded="false" aria-controls="menu" data-menu-botao><span></span><span></span><b class="sr">Меню</b></button>
+  </div>
 </header>
+<!-- o botão numa camada própria, fora da mistura em diferença: fica sólido -->
+<div class="topo-cta"><a class="btn btn-branco" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>093 265 17 14</a></div>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="menu-lista" data-menu-lista aria-label="Машини"></nav>
+  <div class="menu-pe">
+    <nav class="menu-sec"><a href="#mashyny">Каталог</a><a href="#yak">Як працює</a><a href="#video">Відео</a><a href="#kontakt">Контакти</a></nav>
+    <a class="btn btn-latao" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>093 265 17 14</a>
+  </div>
+</div>
 
 <!-- Підпис сайту: справжня 3D-гільза, що летить сторінкою, крутиться й набивається тютюном -->
 <canvas class="cig" data-cig aria-hidden="true"></canvas>
@@ -153,7 +167,7 @@
   <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="js/site.js?v=1" defer></script>
-<script type="module" src="js/cig.js?v=1"></script>
+<script src="js/site.js?v=2" defer></script>
+<script type="module" src="js/cig.js?v=2"></script>
 </body>
 </html>

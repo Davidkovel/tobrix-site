@@ -177,29 +177,35 @@
 
   /* ---- passos «як працює»: acendem conforme o scroll (lido 1x por frame só quando há scroll) ---- */
   const yak = $('#yak'), passos = $$('[data-passos] li');
-  const topo = $('[data-topo]'), docaEl = $('[data-doca]'), cat = $('#mashyny'), rod = $('#kontakt'), filmes = $('#video');
-  let yakT = 0, yakH = 1, catT = 0, catB = 0, rodT = 0, vh = innerHeight, lastY = 0, pedido = false;
-  function medir() {
-    vh = innerHeight;
-    yakT = yak.offsetTop; yakH = yak.offsetHeight - vh;
-    catT = cat.offsetTop; catB = filmes.offsetTop; rodT = rod.offsetTop;
-  }
-  function doca() {
-    const y = scrollY;
-    docaEl.classList.toggle('fora', fi.open || y + vh > rodT + 160);
-  }
+  const docaEl = $('[data-doca]'), rod = $('#kontakt');
+  let yakT = 0, yakH = 1, rodT = 0, vh = innerHeight, pedido = false, rolou = null;
+  function medir() { vh = innerHeight; yakT = yak.offsetTop; yakH = yak.offsetHeight - vh; rodT = rod.offsetTop; }
+  function doca() { docaEl.classList.toggle('fora', fi.open || menuAberto || scrollY + vh > rodT + 160); }
   function quadro() {
     pedido = false;
-    const y = scrollY;
-    const p = (y - yakT) / yakH;
+    const y = scrollY, p = (y - yakT) / yakH;
     passos.forEach((li, i) => li.classList.toggle('on', p > i * 0.3 - 0.05));
-    topo.classList.toggle('solido', y > vh * 0.5);
-    topo.classList.toggle('claro', y + 40 >= catT && y + 40 < catB);
-    topo.classList.toggle('esconde', y > lastY + 4 && y > vh && !fi.open);
-    if (y < lastY - 4) topo.classList.remove('esconde');
-    lastY = y;
+    const r = y > vh * 0.6; if (r !== rolou) { rolou = r; document.body.classList.toggle('rolou', r); }
     doca();
   }
+
+  /* ---- menu de ecrã inteiro (telemóvel) ---- */
+  const menu = $('[data-menu]'), mb = $('[data-menu-botao]');
+  let menuAberto = false;
+  $('[data-menu-lista]').innerHTML = M.map((m, i) => `<button data-i="${i}" style="transition-delay:${60 + i * 30}ms"><img src="img/m/${m.n}-s.webp" alt="" width="52" height="52" loading="lazy"><span>${m.nome}<small>№${m.n}${m.v ? ' · ' + fmt(m.v) + ' шт/год' : ''}</small></span><em>${m.p ? fmt(m.p) + ' $' : 'дзвінок'}</em></button>`).join('');
+  function menuSet(v) {
+    menuAberto = v; mb.setAttribute('aria-expanded', v);
+    document.documentElement.classList.toggle('menu-on', v);
+    if (v) { menu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('aberto'))); }
+    else { menu.classList.remove('aberto'); setTimeout(() => { if (!menuAberto) menu.hidden = true; }, calmo ? 0 : 500); }
+    doca();
+  }
+  mb.addEventListener('click', () => menuSet(!menuAberto));
+  menu.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]'); if (b) { menuSet(false); abre(+b.dataset.i); return; }
+    if (e.target.closest('a')) menuSet(false);
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuAberto) menuSet(false); });
   addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });
   addEventListener('resize', () => { medir(); quadro(); });
   addEventListener('load', () => { medir(); quadro(); });

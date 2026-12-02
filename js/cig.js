@@ -41,7 +41,7 @@ const papel = tex(1024, 512, (g, w, h) => {
   for (let x = 0; x < w; x += 7) { g.fillStyle = 'rgba(0,0,0,.025)'; g.fillRect(x, 0, 1, h); }
   // impressão TOBRIX junto ao filtro (v pequeno = fundo do canvas)
   g.save(); g.translate(w * 0.26, h * 0.86); g.rotate(-Math.PI / 2);
-  g.fillStyle = '#b08a55'; g.font = '600 30px "Inter Tight", Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#b08a55'; g.font = '500 30px Archivo, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText('T O B R I X', 0, 0); g.restore();
 });
 const cortica = tex(1024, 256, (g, w, h) => {
