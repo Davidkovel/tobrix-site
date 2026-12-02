@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/robotoflex-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tobrix.css?v=11">
+<link rel="stylesheet" href="tobrix.css?v=13">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOBRIX","telephone":"+380932651714","sameAs":["https://www.youtube.com/@tobrix8","https://www.facebook.com/profile.php?id=61580108110819"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -96,11 +96,22 @@
 </section>
 
 <section class="serv" id="servis" aria-label="Сервіс">
-  <h2 class="t2" data-entra>Після покупки&nbsp;—<br>ми поруч.</h2>
-  <div class="serv-lista">
-    <a class="serv-l" href="tel:+380932651714" data-entra><b>Обслуговування і ремонт</b><span>Обслуговуємо й ремонтуємо машини для набивання гільз.</span><i>Подзвонити <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></a>
-    <a class="serv-l" href="tel:+380932651714" data-entra><b>Запчастини в наявності</b><span>Запчастини до машин — у наявності, назвіть модель.</span><i>Подзвонити <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></a>
-    <a class="serv-l" href="tel:+380932651714" data-entra><b>Підбір під ваш обсяг</b><span>Скажіть, скільки сигарет на день потрібно, — підберемо машину.</span><i>Подзвонити <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></a>
+  <div class="serv-esq">
+    <h2 class="t2" data-entra>Після покупки&nbsp;—<br>ми поруч.</h2>
+    <div class="serv-tags" data-entra>
+      <a class="serv-tag" href="tel:+380932651714"><b>Обслуговування і ремонт</b><span>машин для набивання гільз</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <a class="serv-tag" href="tel:+380932651714"><b>Запчастини в наявності</b><span>назвіть модель — підкажемо</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
+    </div>
+  </div>
+  <div class="pick" data-pick data-entra>
+    <div class="pick-txt">
+      <p class="pick-etq">Підбір під ваш обсяг · потягніть</p>
+      <p class="pick-num"><output data-pick-n>3 500</output><small>гільз на годину</small></p>
+      <input class="pick-r" type="range" min="0" max="4" step="1" value="1" data-pick-r aria-label="Скільки гільз на годину">
+      <div class="pick-esc" data-pick-esc></div>
+      <button class="pick-m" type="button" data-pick-m><span><b data-pick-nome></b><small data-pick-info></small></span><i>Деталі <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></button>
+    </div>
+    <div class="pick-foto"><img data-pick-img src="img/m/05.webp" width="800" height="1000" alt="" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -178,7 +189,7 @@
   <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="js/site.js?v=7" defer></script>
+<script src="js/site.js?v=8" defer></script>
 <script type="module" src="js/cig.js?v=8"></script>
 </body>
 </html>

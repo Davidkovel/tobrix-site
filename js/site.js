@@ -214,4 +214,40 @@
   medir(); quadro();
 
   $$('[data-topo-link]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' }); }));
+  // Підбір: повзунок за швидкістю → найдешевша набивна машина, що її тягне
+  (() => {
+    const r = $('[data-pick-r]'); if (!r) return;
+    const nab = M.map((m, i) => ({ ...m, i })).filter((m) => m.c === 'nab');
+    const V = [...new Set(nab.map((m) => m.v))].sort((a, b) => a - b);
+    const escolhe = (v) => nab.filter((m) => m.v >= v && m.p).sort((a, b) => a.p - b.p || a.v - b.v)[0];
+    const out = $('[data-pick-n]'), img = $('[data-pick-img]'), esc = $('[data-pick-esc]');
+    r.max = V.length - 1;
+    esc.innerHTML = V.map((v, k) => `<button type="button" data-k="${k}">${fmt(v)}</button>`).join('');
+    let atual = null, cont = 0;
+    function conta(de, para) {
+      if (calmo) { out.textContent = fmt(para); return; }
+      const t0 = performance.now(), id = ++cont;
+      const f = (t) => { if (id !== cont) return; const k = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - k, 4);
+        out.textContent = fmt(Math.round((de + (para - de) * e) / 50) * 50); if (k < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    }
+    function poe(k, ini) {
+      const v = V[k], m = escolhe(v);
+      r.value = k; r.style.setProperty('--p', (k / (V.length - 1)) * 100 + '%');
+      $$('button', esc).forEach((b, j) => b.classList.toggle('on', j === k));
+      ini ? (out.textContent = fmt(v)) : conta(Number(out.textContent.replace(/\D/g, '')) || v, v);
+      $('[data-pick-nome]').textContent = `№${m.n} · ${m.nome}`;
+      $('[data-pick-info]').textContent = `${fmt(m.v)} шт/год · ${fmt(m.p)} $`;
+      if (atual !== m.n) {
+        atual = m.n; const src = `img/m/${m.n}.webp`;
+        if (ini) img.src = src;
+        else { img.classList.add('troca'); setTimeout(() => { img.src = src; img.decode().catch(() => {}).then(() => img.classList.remove('troca')); }, 200); }
+      }
+      $('[data-pick-m]').dataset.i = m.i;
+    }
+    r.addEventListener('input', () => poe(+r.value));
+    esc.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) poe(+b.dataset.k); });
+    $('[data-pick-m]').addEventListener('click', (e) => abre(+e.currentTarget.dataset.i));
+    poe(Math.max(0, V.indexOf(3500)), true);
+  })();
 })();
