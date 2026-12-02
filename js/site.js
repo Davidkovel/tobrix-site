@@ -175,10 +175,12 @@
 
   /* ---- passos «як працює»: acendem conforme o scroll (lido 1x por frame só quando há scroll) ---- */
   const yak = $('#yak'), passos = $$('[data-passos] li');
-  const docaEl = $('[data-doca]'), rod = $('#kontakt');
+  const docaEl = $('[data-doca]'), rod = $('#kontakt'), base = $('.rod-base');
+  let baseT = 0, sobeAnt = -1;
   let yakT = 0, yakH = 1, rodT = 0, vh = innerHeight, pedido = false, rolou = null;
-  function medir() { vh = innerHeight; yakT = yak.offsetTop; yakH = yak.offsetHeight - vh; rodT = rod.offsetTop; }
-  function doca() { docaEl.classList.toggle('fora', fi.open || menuAberto || !rolou); }
+  function medir() { vh = innerHeight; yakT = yak.offsetTop; yakH = yak.offsetHeight - vh; rodT = rod.offsetTop; baseT = base.getBoundingClientRect().top + scrollY - 14; }
+  function sobe() { const v = Math.max(0, Math.round(vh - (baseT - scrollY))); if (v !== sobeAnt) { sobeAnt = v; docaEl.style.setProperty('--sobe', v); } }
+  function doca() { sobe(); docaEl.classList.toggle('fora', fi.open || menuAberto || !rolou || (innerWidth <= 720 && scrollY + vh > rodT + vh * 0.35)); }
   function quadro() {
     pedido = false;
     const y = scrollY, p = (y - yakT) / yakH;
