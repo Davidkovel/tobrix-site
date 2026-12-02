@@ -228,8 +228,8 @@ svg{width:1em;height:1em;flex:none}
 .doca a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:999px;color:var(--pedra);transition:background var(--t-toque) var(--curva)}
 .doca a:hover{background:rgba(235,231,224,.1)}
 .doca svg{width:19px;height:19px}
-.doca .doca-cta{display:flex;gap:8px;padding:0 20px;background:var(--latao);color:var(--noite);font-weight:500}
-.doca .doca-cta:hover{background:#d4a868}
+.doca .doca-cta{display:flex;gap:8px;padding:0 20px;background:var(--pedra);color:var(--noite);font-weight:500}
+.doca .doca-cta:hover{background:#fff}
 
 /* 11 — ficha da máquina */
 .ficha{position:fixed;inset:0;margin:auto;width:min(1180px,calc(100% - 48px));height:min(760px,calc(100% - 48px));max-width:none;max-height:none;padding:0;border:0;border-radius:28px;
