@@ -3,260 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOBRIX · Від гільзи до пачки</title>
-<meta name="description" content="Машини для набивання гільз до 9 000 шт/год, целофанатори, апарати для запайки, плівка BOPP і відривна стрічка. TOBRIX, Україна.">
+<title>TOBRIX · Машини для набивання гільз</title>
+<meta name="description" content="Машини для набивання гільз до 8 000 шт/год, укладання в пачку, пакувальні машини та бункер-подрібнювач. TOBRIX, в наявності.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0e0b09">
+<meta name="theme-color" content="#0c0b0a">
 <meta property="og:title" content="TOBRIX · Від гільзи до пачки">
-<meta property="og:description" content="Набивання, пакування, запайка. Машини й матеріали для виробництва гільз.">
-<meta property="og:image" content="img/cut/vacuum-filling-machine-electricity.webp">
+<meta property="og:description" content="Машини для набивання гільз до 8 000 шт/год. Ціна й наявність — за один дзвінок.">
+<meta property="og:image" content="https://davidkovel.github.io/tobrix-site/img/m/01.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=59">
+<link rel="preload" href="fonts/intertight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tobrix.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOBRIX","telephone":"+380932651714","sameAs":["https://www.youtube.com/@tobrix8","https://www.facebook.com/profile.php?id=61580108110819"]}</script>
-<script>(function(){try{var c=document.createElement('canvas');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(c.getContext('webgl2')||c.getContext('webgl')))document.documentElement.classList.add('i3d')}catch(e){};setTimeout(function(){var i=document.querySelector('[data-intro]');if(i&&!i.classList.contains('pronto')){i.remove();dispatchEvent(new Event('intro:fim'))}},2600)})()</script>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
-<link rel="modulepreload" href="https://unpkg.com/three@0.170.0/build/three.module.min.js" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="saltar" href="#conteudo">До змісту</a>
+<a class="saltar" href="#mashyny">До каталогу</a>
 
 <header class="topo" data-topo>
   <a class="marca" href="#" aria-label="TOBRIX, на початок">TOBRIX</a>
   <nav class="topo-nav" aria-label="Розділи">
-    <a href="#katalog">Каталог</a><a href="#video">Відео</a><a href="#kontakt">Контакти</a>
+    <a href="#mashyny">Машини</a><a href="#yak">Як працює</a><a href="#video">Відео</a><a href="#kontakt">Контакти</a>
   </nav>
-  <a class="pilula topo-cta" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg><b>093 265 17 14</b></a>
+  <a class="btn btn-latao topo-tel" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg><span>093 265 17 14</span></a>
 </header>
 
-<!-- Підпис сайту: гільза, що йде сторінкою. Наповнюється, лягає в пачку, пачка в плівці, запайка, стрічка. -->
-<div class="pista-linha" aria-hidden="true"><i></i></div>
-<canvas class="rasto" data-rasto aria-hidden="true"></canvas>
-<p class="contador" data-contador aria-hidden="true">набито <b>0</b> гільз</p>
-<div class="objeto" data-objeto aria-hidden="true">
-  <svg viewBox="0 0 240 380" class="obj-svg">
-    <defs>
-      <linearGradient id="cil" x1="0" x2="1">
-        <stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".28" stop-color="#fff" stop-opacity=".0"/>
-        <stop offset=".42" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
-        <stop offset="1" stop-color="#000" stop-opacity=".42"/>
-      </linearGradient>
-      <pattern id="tab" width="14" height="10" patternUnits="userSpaceOnUse">
-        <rect width="14" height="10" fill="#6b4421"/>
-        <path d="M0 3 C4 1 8 6 14 2 M0 8 C5 6 9 10 14 7" stroke="#8f5c2c" stroke-width="1.6" fill="none"/>
-        <path d="M2 0 L6 10 M9 0 L11 10" stroke="#4a2c13" stroke-width=".9" opacity=".7"/>
-      </pattern>
-      <pattern id="cortica" width="9" height="9" patternUnits="userSpaceOnUse">
-        <rect width="9" height="9" fill="#c98a45"/>
-        <circle cx="2" cy="3" r="1" fill="#9c6229"/><circle cx="7" cy="7" r=".8" fill="#a86d32"/><circle cx="6" cy="1.5" r=".5" fill="#e0a868"/>
-      </pattern>
-      <linearGradient id="brilho" x1="0" y1="0" x2="1" y2="1">
-        <stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>
-      <clipPath id="clipTubo"><rect x="104" y="30" width="32" height="226" rx="3"/></clipPath>
-      <clipPath id="clipCaixa"><rect x="36" y="150" width="168" height="214" rx="6"/></clipPath>
-    </defs>
+<!-- Підпис сайту: справжня 3D-гільза, що летить сторінкою, крутиться й набивається тютюном -->
+<canvas class="cig" data-cig aria-hidden="true"></canvas>
 
-    <!-- пачка (з'являється на етапі пакування) -->
-    <g class="o-caixa">
-      <ellipse cx="120" cy="370" rx="96" ry="7" fill="#000" opacity=".45"/>
-      <rect x="36" y="150" width="168" height="214" rx="6" fill="#efe9de"/>
-      <rect x="36" y="150" width="168" height="214" rx="6" fill="url(#cil)" opacity=".5"/>
-      <rect x="36" y="150" width="168" height="58" rx="6" fill="#e2dacb"/>
-      <path d="M36 208 H204" stroke="#cfc5b3" stroke-width="2"/>
-      <text x="120" y="292" text-anchor="middle" class="o-txt">TOBRIX</text>
-      <path d="M72 312 H168" stroke="#c98a45" stroke-width="3"/>
-    </g>
+<main>
 
-    <!-- гільза -->
-    <g class="o-tubo">
-      <g clip-path="url(#clipTubo)">
-        <rect x="104" y="30" width="32" height="170" fill="#f6f2ea"/>
-        <rect class="o-tabaco" x="104" y="30" width="32" height="170" fill="url(#tab)"/>
-        <rect x="104" y="30" width="32" height="170" fill="#f6f2ea" opacity=".42"/>
-        <rect x="104" y="200" width="32" height="56" fill="url(#cortica)"/>
-        <path d="M104 200 H136" stroke="#e9c48f" stroke-width="2"/>
-        <rect x="104" y="30" width="32" height="226" fill="url(#cil)"/>
-      </g>
-      <ellipse class="o-boca" cx="120" cy="30" rx="16" ry="4.5" fill="#2b1a0c" stroke="#f6f2ea" stroke-width="1.5"/>
-    </g>
-
-    <!-- фільтри готових сигарет у пачці (по 2 за кожну) -->
-    <g class="o-fileiras"><circle class="o-f" cx="50.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="65.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="80.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="95.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="110.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="125.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="140.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="155.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="170.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="185.0" cy="182" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="57.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="72.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="87.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="102.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="117.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="132.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="147.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="162.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="177.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/><circle class="o-f" cx="192.5" cy="196" r="7.2" fill="url(#cortica)" stroke="#a46b31" stroke-width=".8"/></g>
-    <!-- передня стінка пачки: гільза ховається за нею -->
-    <g class="o-frente">
-      <rect x="36" y="208" width="168" height="156" rx="0" fill="#efe9de"/>
-      <rect x="36" y="208" width="168" height="156" fill="url(#cil)" opacity=".45"/>
-      <text x="120" y="296" text-anchor="middle" class="o-txt">TOBRIX</text>
-      <path d="M72 316 H168" stroke="#c98a45" stroke-width="3"/>
-    </g>
-
-    <!-- целофан -->
-    <g class="o-filme">
-      <rect x="31" y="145" width="178" height="224" rx="9" fill="#dfe9ef" fill-opacity=".10" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/>
-      <g clip-path="url(#clipCaixa)"><rect class="o-brilho" x="-200" y="140" width="240" height="240" fill="url(#brilho)"/></g>
-    </g>
-    <!-- запайка: шви нагріваються -->
-    <g class="o-calor">
-      <path d="M33 147 H207" class="o-costura"/><path d="M33 367 H207" class="o-costura"/>
-      <path d="M33 147 V367" class="o-costura"/><path d="M207 147 V367" class="o-costura"/>
-    </g>
-    <!-- відривна стрічка -->
-    <g class="o-fita">
-      <path d="M28 182 H212" pathLength="1" class="o-fita-linha"/>
-      <path d="M212 176 h12 v12 h-12" fill="#d49a52" class="o-fita-aba"/>
-    </g>
-  </svg>
-  <p class="obj-etq" data-etq>Гільза</p>
-</div>
-
-<main id="conteudo">
-
-<!-- 1. ГЕРОЙ -->
-<div class="intro" data-intro aria-hidden="true"><b>TOBRIX</b><small>натисніть, щоб пропустити</small></div>
-<section class="heroi" data-etapa="0" data-x=".72" data-y=".48" data-s="1.7">
-  <div class="heroi-video" aria-hidden="true">
-    <div class="heroi-kb"><video autoplay muted loop playsinline preload="auto" poster="video/heroi.webp?v=6"><source src="video/heroi.mp4?v=6" type="video/mp4"></video></div>
-    <div class="heroi-veu"></div>
+<section class="heroi" data-k="heroi">
+  <div class="heroi-media" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="video/heroi.webp?v=6"><source src="video/heroi.mp4?v=6" type="video/mp4"></video>
   </div>
   <div class="heroi-txt">
-    <h1 class="heroi-t"><span class="ln"><span>Від гільзи</span></span><span class="ln"><span><em>до пачки.</em></span></span></h1>
-    <p class="sr">Машини для набивання гільз, целофанатори й запайка. Одна лінія — від порожньої гільзи до запаяної пачки.</p>
+    <h1 class="heroi-t"><span class="ln"><span>Від гільзи</span></span><span class="ln"><span>до пачки.</span></span></h1>
+    <p class="heroi-p">Машини для набивання гільз і пакування.<br>До 8&nbsp;000 гільз на годину. Усе в наявності.</p>
     <div class="heroi-acoes">
-      <a class="pilula pilula-clara" href="#katalog">Дивитися машини <i>—</i></a>
-      <a class="pilula pilula-linha" href="tel:+380932651714" aria-label="Подзвонити 093 265 17 14"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>093 265 17 14</a>
+      <a class="btn btn-claro" href="#mashyny">Обрати машину <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <a class="btn btn-linha" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>Подзвонити</a>
+    </div>
+  </div>
+  <a class="heroi-desce" href="#yak" aria-label="Далі"><i></i></a>
+</section>
+
+<!-- Як працює: гільза в центрі набивається тютюном, поки гортаєте -->
+<section class="yak" id="yak" data-k="yak">
+  <div class="yak-palco">
+    <p class="yak-etq">Як працює машина</p>
+    <ol class="yak-passos" data-passos>
+      <li>Тютюн — у бункер.</li>
+      <li>Гільза — на носик.</li>
+      <li>Набито. Наступна.</li>
+    </ol>
+    <div class="yak-num">
+      <p class="yak-big"><b data-conta="8000">8 000</b><span>гільз за годину</span></p>
+      <p class="yak-sub">Одна готова сигарета кожні 0,45&nbsp;с — на машині №01.</p>
     </div>
   </div>
 </section>
 
-<!-- 2. КАТАЛОГ: машини по порядку, 01–12 -->
-<section class="sec cat" id="katalog" data-etapa="1" data-x=".86" data-y=".5" data-s=".8">
-  <div class="dupla">
-    <h2 class="t-l" data-entra>Машини<br><em>в наявності.</em></h2>
+<section class="cat" id="mashyny" data-k="cat">
+  <div class="cat-topo">
+    <h2 class="t2" data-entra>Машини<br>в наявності.</h2>
+    <div class="cat-dir" data-entra>
+      <p>Натисніть на машину: продуктивність, ціна, відео в роботі й замовлення в один дотик.</p>
+      <div class="filtros" role="tablist" aria-label="Тип машини" data-filtros>
+        <button role="tab" aria-selected="true" data-f="*">Усі <small>12</small></button>
+        <button role="tab" aria-selected="false" data-f="nab">Набивні <small>7</small></button>
+        <button role="tab" aria-selected="false" data-f="ukl">Укладання <small>3</small></button>
+        <button role="tab" aria-selected="false" data-f="pak">Пакування <small>1</small></button>
+        <button role="tab" aria-selected="false" data-f="aks">Бункер <small>1</small></button>
+      </div>
+    </div>
   </div>
-  <div class="tovary">
-    <article class="tovar" id="t01" data-entra>
-      <div class="t-foto"><span class="t-n">01</span><img src="img/tovary/01.webp" width="639" height="800" alt="TOBRIX №1: Механічна" loading="lazy"></div>
-      <h3>Механічна</h3>
-      <p class="t-num"><b>8 000</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>8 500</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t02" data-entra>
-      <div class="t-foto"><span class="t-n">02</span><img src="img/tovary/02.webp" width="729" height="800" alt="TOBRIX №2: Механічна" loading="lazy"></div>
-      <h3>Механічна</h3>
-      <p class="t-num"><b>5 000</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco t-preco-q">Ціна за дзвінком</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t03" data-entra>
-      <div class="t-foto"><span class="t-n">03</span><img src="img/tovary/03.webp" width="675" height="800" alt="TOBRIX №3: Механічна" loading="lazy"></div>
-      <h3>Механічна</h3>
-      <p class="t-num"><b>8 000</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>4 000</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t04" data-entra>
-      <div class="t-foto"><span class="t-n">04</span><img src="img/tovary/04.webp" width="738" height="800" alt="TOBRIX №4: Пневматична" loading="lazy"></div>
-      <h3>Пневматична</h3>
-      <p class="t-num"><b>4 000</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>2 670</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t05" data-entra>
-      <div class="t-foto"><span class="t-n">05</span><img src="img/tovary/05.webp" width="800" height="791" alt="TOBRIX №5: Механічна" loading="lazy"></div>
-      <h3>Механічна</h3>
-      <p class="t-num"><b>3 500</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>1 800</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t06" data-entra>
-      <div class="t-foto"><span class="t-n">06</span><img src="img/tovary/06.webp" width="800" height="730" alt="TOBRIX №6: Пневматична" loading="lazy"></div>
-      <h3>Пневматична</h3>
-      <p class="t-num"><b>3 500</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>2 100</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t07" data-entra>
-      <div class="t-foto"><span class="t-n">07</span><img src="img/tovary/07.webp" width="800" height="624" alt="TOBRIX №7: Пневматична" loading="lazy"></div>
-      <h3>Пневматична</h3>
-      <p class="t-num"><b>1 800</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>1 600</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t08" data-entra>
-      <div class="t-foto"><span class="t-n">08</span><img src="img/tovary/08.webp" width="800" height="645" alt="TOBRIX №8: 2 ряди" loading="lazy"></div>
-      <h3>2 ряди</h3><p class="t-sub">конфігурація 10–10 шт</p>
-      <p class="t-num"><b>500</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>1 900</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t09" data-entra>
-      <div class="t-foto"><span class="t-n">09</span><img src="img/tovary/09.webp" width="800" height="645" alt="TOBRIX №9: 3 ряди" loading="lazy"></div>
-      <h3>3 ряди</h3><p class="t-sub">конфігурація 7–6–7 шт</p>
-      <p class="t-num"><b>500</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>1 850</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t10" data-entra>
-      <div class="t-foto"><span class="t-n">10</span><img src="img/tovary/10.webp" width="488" height="398" alt="TOBRIX №10: 3 ряди" loading="lazy"></div>
-      <h3>3 ряди</h3><p class="t-sub">конфігурація 7–6–7 шт</p>
-      <p class="t-num"><b>500</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>1 850</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t11" data-entra>
-      <div class="t-foto"><span class="t-n">11</span><img src="img/tovary/11.webp?v=2" width="571" height="800" alt="TOBRIX №11: Пакувальна" loading="lazy"></div>
-      <h3>Пакувальна</h3>
-      <p class="t-num"><b>500</b> шт/год</p>
-      <div class="t-pe"><p class="t-preco"><b>2 500</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-    <article class="tovar" id="t12" data-entra>
-      <div class="t-foto"><span class="t-n">12</span><img src="img/tovary/12.webp?v=2" width="580" height="505" alt="TOBRIX №12: Бункер-подрібнювач" loading="lazy"></div>
-      <h3>Бункер-подрібнювач</h3><p class="t-sub">шнекова система 24 В, два мотори · підходить до всіх машин</p>
-      
-      <div class="t-pe"><p class="t-preco"><b>550</b> $</p><a class="t-tel" href="tel:+380932651714">Замовити <i>→</i></a></div>
-    </article>
-  </div>
+  <div class="grelha" data-grelha></div>
 </section>
 
-<!-- 3. ВІДЕО: власні обкладинки -->
-<section class="sec filmes" id="video" data-etapa="1.5" aria-label="Відео з роботи">
-  <div class="dupla">
-    <h2 class="t-l" data-entra>Знято<br><em>в цеху.</em></h2>
-    <a class="txt filmes-yt" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" data-entra>Наші машини в роботі. Більше — на каналі TOBRIX <i>→</i></a>
+<section class="filmes" id="video" data-k="video" aria-label="Відео з роботи">
+  <div class="filmes-topo">
+    <h2 class="t2" data-entra>Знято<br>в цеху.</h2>
+    <a class="ligacao" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" data-entra>Більше на каналі TOBRIX <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
   </div>
-  <div class="tels" data-tels>
-    <div class="tels-palco"><figure class="tel ativo"><div class="tel-ecra"><video muted loop playsinline preload="none" poster="video/tov/01.webp" data-src="video/tov/01.mp4"></video></div>
-      <figcaption>№01 · механічна · 8 000 шт/год<a href="#t01">Дивитися →</a></figcaption></figure><figure class="tel"><div class="tel-ecra"><video muted loop playsinline preload="none" poster="video/tov/05.webp" data-src="video/tov/05.mp4"></video></div>
-      <figcaption>№05 · механічна · 3 500 шт/год<a href="#t05">Дивитися →</a></figcaption></figure><figure class="tel"><div class="tel-ecra"><video muted loop playsinline preload="none" poster="video/tov/06.webp" data-src="video/tov/06.mp4"></video></div>
-      <figcaption>№06 · пневматична · 3 500 шт/год<a href="#t06">Дивитися →</a></figcaption></figure><figure class="tel"><div class="tel-ecra"><video muted loop playsinline preload="none" poster="video/tov/08.webp" data-src="video/tov/08.mp4"></video></div>
-      <figcaption>№08 · укладання в пачку<a href="#t08">Дивитися →</a></figcaption></figure><figure class="tel"><div class="tel-ecra"><video muted loop playsinline preload="none" poster="video/tov/11.webp" data-src="video/tov/11.mp4"></video></div>
-      <figcaption>№11 · пакувальна<a href="#t11">Дивитися →</a></figcaption></figure></div>
-    <div class="tels-ctl"><button class="seta" data-tant aria-label="Попереднє відео">←</button><span class="car-n" data-tn>01 / 05</span><button class="seta" data-tseg aria-label="Наступне відео">→</button></div>
-  </div>
+  <div class="fita" data-fita tabindex="0" aria-label="Відео, гортайте вбік"></div>
+  <div class="fita-ctl"><button class="seta" data-fant aria-label="Попереднє відео"><svg viewBox="0 0 24 24"><use href="#i-seta"/></svg></button><button class="seta" data-fseg aria-label="Наступне відео"><svg viewBox="0 0 24 24"><use href="#i-seta"/></svg></button></div>
 </section>
 
 </main>
 
-<footer class="rodape" id="kontakt">
-  <div class="rod-tel">
-    <div class="rod-esq">
-    <p class="rod-etq">Ціна й наявність</p>
-    <h2>Ціну скажемо<br><em>за один дзвінок.</em></h2>
-    <ol class="rod-passos">
-      <li><b>1</b><span>Подзвоніть на <a href="tel:+380932651714">093 265 17 14</a></span></li>
-      <li><b>2</b><span>Назвіть номер машини з каталогу</span></li>
-      <li><b>3</b><span>Отримайте ціну, наявність і строк доставки</span></li>
-    </ol>
+<footer class="rodape" id="kontakt" data-k="fim">
+  <div class="rod-cta">
+    <p class="rod-etq">Ціна, наявність, доставка</p>
+    <h2 class="t2">Усе скажемо<br>за один дзвінок.</h2>
+    <a class="rod-num" href="tel:+380932651714">093 265 17 14</a>
+    <p class="rod-txt">Подзвоніть і назвіть номер машини з каталогу.</p>
+    <div class="rod-acoes">
+      <a class="btn btn-latao" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>Подзвонити</a>
+      <a class="btn btn-linha" href="sms:+380932651714?&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%BD%D1%8F!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0%20TOBRIX."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sms"/></svg>Написати SMS</a>
     </div>
-    <nav class="doca rod-doca" aria-label="Подзвонити">
-  <a class="doca-tel" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg><span>Подзвонити · ціна й наявність</span><b>093 265 17 14</b></a>
-</nav>
   </div>
-  <p class="rod-marca">TOBRIX</p>
-  <nav aria-label="Розділи"><a href="#katalog">Каталог</a><a href="#video">Відео</a><a href="#kontakt">Контакти</a></nav>
-  <p><a href="tel:+380932651714">093 265 17 14</a> · <a href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.facebook.com/profile.php?id=61580108110819" target="_blank" rel="noopener">Facebook</a></p>
-  <a class="rod-topo" href="#" data-topo-link>Нагору ↑</a>
+  <div class="rod-base">
+    <p class="rod-marca">TOBRIX</p>
+    <nav aria-label="Розділи"><a href="#mashyny">Машини</a><a href="#yak">Як працює</a><a href="#video">Відео</a></nav>
+    <p class="rod-redes"><a href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/profile.php?id=61580108110819" target="_blank" rel="noopener">Facebook</a><a href="#" data-topo-link>Нагору ↑</a></p>
+  </div>
 </footer>
 
-<nav class="doca" aria-label="Зв’язок">
-  <a class="doca-tel" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg><span>Подзвонити · ціна й наявність</span><b>093 265 17 14</b></a>
-  <a class="doca-yt" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" aria-label="YouTube TOBRIX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15.1V8.9l5.8 3.1z" fill="currentColor"/></svg></a>
-  <a class="doca-yt doca-fb" href="https://www.facebook.com/profile.php?id=61580108110819" target="_blank" rel="noopener" aria-label="Facebook TOBRIX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z" fill="currentColor"/></svg></a>
+<!-- Телефон: кнопки під великим пальцем -->
+<nav class="doca" aria-label="Зв’язок" data-doca>
+  <a class="btn btn-latao" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>Подзвонити</a>
+  <a class="btn btn-vidro" href="#mashyny">Машини</a>
 </nav>
 
-<script src="js/app.js?v=50" defer></script>
-<script src="js/rasto.js?v=5" defer></script>
-<script type="module" src="js/intro3d.js?v=7"></script>
+<!-- Картка машини -->
+<dialog class="ficha" data-ficha aria-labelledby="f-nome">
+  <div class="f-corpo">
+    <div class="f-media" data-fmedia>
+      <img data-fimg alt="" width="800" height="1000">
+      <video data-fvid muted loop playsinline preload="none" hidden></video>
+      <button class="f-play" data-fplay hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Відео в роботі</span></button>
+    </div>
+    <div class="f-info">
+      <p class="f-n" data-fn></p>
+      <h2 class="f-nome" id="f-nome" data-fnome></h2>
+      <p class="f-sub" data-fsub></p>
+      <dl class="f-dados">
+        <div data-fvel><dt>Продуктивність</dt><dd><b data-fv></b> шт/год</dd></div>
+        <div><dt>Ціна</dt><dd data-fp></dd></div>
+      </dl>
+      <p class="f-txt" data-ftxt></p>
+      <div class="f-acoes">
+        <a class="btn btn-latao" data-ftel href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>Подзвонити</a>
+        <a class="btn btn-linha-e" data-fsms href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sms"/></svg>SMS</a>
+      </div>
+      <div class="f-nav">
+        <button data-fant><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg><span>Попередня</span></button>
+        <span data-fpos></span>
+        <button data-fseg><span>Наступна</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <button class="f-fecha" data-ffecha aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script src="js/site.js?v=1" defer></script>
+<script type="module" src="js/cig.js?v=1"></script>
 </body>
 </html>
