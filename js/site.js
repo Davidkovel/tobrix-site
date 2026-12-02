@@ -178,7 +178,7 @@
   const docaEl = $('[data-doca]'), rod = $('#kontakt');
   let yakT = 0, yakH = 1, rodT = 0, vh = innerHeight, pedido = false, rolou = null;
   function medir() { vh = innerHeight; yakT = yak.offsetTop; yakH = yak.offsetHeight - vh; rodT = rod.offsetTop; }
-  function doca() { docaEl.classList.toggle('fora', fi.open || menuAberto || scrollY + vh > rodT + 160); }
+  function doca() { docaEl.classList.toggle('fora', fi.open || menuAberto); }
   function quadro() {
     pedido = false;
     const y = scrollY, p = (y - yakT) / yakH;
