@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/robotoflex-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tobrix.css?v=20">
+<link rel="stylesheet" href="tobrix.css?v=21">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOBRIX","telephone":"+380932651714","sameAs":["https://www.youtube.com/@tobrix8","https://www.facebook.com/profile.php?id=61580108110819"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -97,7 +97,8 @@
 
 <section class="serv" id="servis" aria-label="Сервіс">
   <p class="serv-t" data-entra>Після покупки — ми поруч</p>
-  <ul class="serv-lista" data-entra><li><a href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обслуговування і ремонт</span></a></li><li><a href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Запчастини в наявності</span></a></li><li><a href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Підбір під ваш обсяг</span></a></li></ul>
+  <div class="sv-rail" aria-hidden="true"><i class="sv-trilho"></i><div class="sv-cig"><b class="sv-tub"><i class="sv-tab"></i></b><b class="sv-fil"></b></div></div>
+  <ul class="serv-lista"><li><a href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обслуговування і ремонт</span></a></li><li><a href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Запчастини в наявності</span></a></li><li><a href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Підбір під ваш обсяг</span></a></li></ul>
 </section>
 
 <section class="filmes" id="video" data-k="video" aria-label="Відео з роботи">
@@ -176,5 +177,13 @@
 
 <script src="js/site.js?v=10" defer></script>
 <script type="module" src="js/cig.js?v=8"></script>
+<script>
+(()=>{const sec=document.getElementById('servis');if(!sec)return;const rail=sec.querySelector('.sv-rail'),cig=sec.querySelector('.sv-cig'),tab=sec.querySelector('.sv-tab'),li=[...sec.querySelectorAll('.serv-lista li')];
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){li.forEach(e=>e.classList.add('lit'));tab.style.transform='scaleX(1)';cig.style.transform=`translateX(${rail.clientWidth-cig.offsetWidth}px)`;return}
+let p=-1,raf=0;const upd=()=>{raf=0;const r=sec.getBoundingClientRect(),vh=innerHeight;let q=(vh*.92-r.top)/(vh*.92-vh*.3);q=Math.max(0,Math.min(1,q));if(Math.abs(q-p)<.001)return;p=q;
+const W=rail.clientWidth-cig.offsetWidth;cig.style.transform=`translateX(${q*W}px)`;tab.style.transform=`scaleX(${q})`;
+const tip=q*W+cig.offsetWidth,base=rail.getBoundingClientRect().left;const col=li[1]&&li[0].getBoundingClientRect().top!==li[1].getBoundingClientRect().top;li.forEach((e,i)=>{const b=e.getBoundingClientRect();e.classList.toggle('lit',q>=.999||(col?q>=(i+.7)/3:tip>=b.left-base+b.width*.5))})};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',()=>{p=-1;upd()});upd()})();
+</script>
 </body>
 </html>
