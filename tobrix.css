@@ -175,17 +175,25 @@ svg{width:1em;height:1em;flex:none}
 .m-ver svg{width:20px;height:20px;transition:transform var(--t-toque) var(--curva)}
 .m:hover .m-ver svg{transform:translateX(5px)}
 
-/* 07b — serviço: três linhas grandes, cada uma liga */
-.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(90px,11vw,160px) var(--g);display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;gap:var(--g);align-items:start}
-.serv-lista{border-top:1px solid var(--linha-c)}
-.serv-l{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:clamp(22px,2.4vw,34px) 0;border-bottom:1px solid var(--linha-c)}
-.serv-l b{font-size:var(--f3);font-weight:300;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;transition:color var(--t-toque) var(--curva)}
-.serv-l span{grid-column:1;color:var(--nevoa);max-width:44ch}
-.serv-l i{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:14px;font-weight:500;font-stretch:108%;display:inline-flex;align-items:center;gap:8px;color:var(--latao);opacity:.75;transition:opacity var(--t-toque) var(--curva)}
-.serv-l i svg{width:18px;height:18px;transition:transform var(--t-toque) var(--curva)}
-.serv-l:hover b{color:var(--latao-h)}
-.serv-l:hover i{opacity:1}
-.serv-l:hover i svg{transform:translateX(4px)}
+/* 07b — serviço: três painéis de vídeo da oficina; o que está sob o cursor abre-se */
+.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(90px,11vw,160px) var(--g)}
+.serv-topo{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--g);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.serv-topo p{color:var(--nevoa);max-width:36ch;font-size:var(--f2);line-height:1.45}
+.serv-paineis{display:flex;gap:clamp(10px,1.2vw,18px);height:min(74vh,680px)}
+.sp{position:relative;flex:1 1 0;min-width:0;border-radius:var(--raio);overflow:hidden;isolation:isolate;background:#1a1816;
+  transition:flex-grow var(--t-cena) var(--curva),opacity var(--t-cena) var(--curva),transform var(--t-cena) var(--curva)}
+.serv-paineis:not(:hover) .sp:first-child,.sp:hover,.sp:focus-visible{flex-grow:1.8}
+.sp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transform:scale(1.04);transition:transform var(--t-cena) var(--curva)}
+.sp:hover video{transform:scale(1)}
+.sp::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,11,10,.15) 0%,rgba(12,11,10,0) 35%,rgba(12,11,10,.88) 100%)}
+.sp-txt{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2.2vw,32px);display:grid;gap:10px;justify-items:start}
+.sp-txt b{font-size:var(--f3);font-weight:300;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;max-width:14ch}
+.sp-txt>span{color:rgba(248,246,242,.75);max-width:32ch;font-size:15px}
+.sp-txt .btn{font-style:normal;margin-top:8px;height:44px;padding:0 18px;font-size:14px}
+.sp-txt .btn svg{width:16px;height:16px}
+.sp-txt>span,.sp-txt .btn{opacity:0;transform:translateY(10px);transition:opacity var(--t-entra) var(--curva),transform var(--t-entra) var(--curva)}
+.serv-paineis:not(:hover) .sp:first-child .sp-txt>span,.serv-paineis:not(:hover) .sp:first-child .sp-txt .btn,
+.sp:hover .sp-txt>span,.sp:hover .sp-txt .btn,.sp:focus-visible .sp-txt>span,.sp:focus-visible .sp-txt .btn{opacity:1;transform:none;transition-delay:150ms}
 .rod-desc{flex-basis:100%;order:9;font-size:13px}
 
 /* 08 — vídeos: fita com snap, toca só o que está à vista */
@@ -319,10 +327,13 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .m-preco{grid-column:1;grid-row:auto;text-align:left;font-size:17px;margin-top:4px}
   .m-preco.q{font-size:13px}
   .m-ver{display:none}
-  .serv{grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:80px}
-  .serv-l{grid-template-columns:1fr}
-  .serv-l b{font-size:24px}
-  .serv-l i{grid-column:1;grid-row:auto;margin-top:8px}
+  .serv{padding:80px 0}
+  .serv-topo{grid-template-columns:minmax(0,1fr);gap:16px;padding:0 var(--g);margin-bottom:30px}
+  .serv-topo p{font-size:16px}
+  .serv-paineis{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--g);scroll-padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain}
+  .serv-paineis::-webkit-scrollbar{display:none}
+  .sp,.serv-paineis:not(:hover) .sp:first-child{flex:0 0 80vw;height:122vw;max-height:560px;scroll-snap-align:start}
+  .sp-txt>span,.sp-txt .btn{opacity:1!important;transform:none!important}
   .filmes-topo{flex-direction:column;align-items:flex-start;gap:20px}
   .v{width:72vw}
   .fita-ctl{display:none}
