@@ -333,7 +333,7 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .filmes-topo{flex-direction:column;align-items:flex-start;gap:20px}
   .v{width:72vw}
   .fita-ctl{display:none}
-  .rodape{padding-top:44vh;padding-bottom:calc(110px + env(safe-area-inset-bottom));min-height:auto}
+  .rodape{padding-top:44vh;padding-bottom:calc(30px + env(safe-area-inset-bottom));min-height:auto}
   .rod-num{font-size:clamp(34px,10.6vw,58px);letter-spacing:-.035em}
   .rod-acoes .btn{flex:1 1 100%}
   .rod-acoes .rede{flex:1;width:auto;border-radius:99px}
