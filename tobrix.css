@@ -175,39 +175,17 @@ svg{width:1em;height:1em;flex:none}
 .m-ver svg{width:20px;height:20px;transition:transform var(--t-toque) var(--curva)}
 .m:hover .m-ver svg{transform:translateX(5px)}
 
-/* 07b — serviço: duas linhas que ligam + seletor de máquina por volume */
-.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(90px,11vw,160px) var(--g);display:grid;grid-template-columns:minmax(0,.85fr) 1.15fr;gap:var(--g);align-items:center}
-.serv-tags{margin-top:clamp(28px,3vw,44px);border-top:1px solid var(--linha-c)}
-.serv-tag{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 0;border-bottom:1px solid var(--linha-c)}
-.serv-tag b{font-size:var(--f2);font-weight:400;font-stretch:110%;transition:color var(--t-toque) var(--curva)}
-.serv-tag span{color:var(--nevoa);font-size:15px}
-.serv-tag svg{grid-column:2;grid-row:1/span 2;align-self:center;width:20px;height:20px;color:var(--latao);transition:transform var(--t-toque) var(--curva)}
-.serv-tag:hover b{color:var(--latao-h)}
-.serv-tag:hover svg{transform:translateX(4px)}
-.pick{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:var(--pedra);color:var(--tinta);border-radius:28px;overflow:hidden;min-height:clamp(420px,36vw,540px)}
-.pick-txt{padding:clamp(26px,3vw,48px)}
-.pick-etq{margin:0;font-size:var(--f0);font-stretch:110%;letter-spacing:.14em;text-transform:uppercase;color:#7a7268}
-.pick-num{margin:14px 0 0;display:flex;flex-direction:column}
-.pick-num output{font-size:clamp(56px,6.4vw,112px);font-weight:300;font-stretch:118%;letter-spacing:-.04em;line-height:.95;font-variant-numeric:tabular-nums}
-.pick-num small{font-size:var(--f1);color:#6d665d;margin-top:8px}
-.pick-r{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:26px 0 4px;background:transparent;cursor:pointer;--p:25%}
-.pick-r::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--latao) var(--p),rgba(23,20,15,.14) var(--p))}
-.pick-r::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--latao) var(--p),rgba(23,20,15,.14) var(--p))}
-.pick-r::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:var(--tinta);border:6px solid var(--pedra);box-shadow:0 0 0 1px var(--tinta),0 6px 16px rgba(0,0,0,.25);transition:transform var(--t-toque) var(--curva)}
-.pick-r::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--tinta);border:6px solid var(--pedra);box-shadow:0 0 0 1px var(--tinta)}
-.pick-r:active::-webkit-slider-thumb{transform:scale(1.15)}
-.pick-esc{display:flex;justify-content:space-between;font-size:12px;color:#7a7268;font-variant-numeric:tabular-nums}
-.pick-esc button{all:unset;cursor:pointer;padding:4px 0;transition:color var(--t-toque) var(--curva)}
-.pick-esc button.on{color:var(--tinta);font-weight:600}
-.pick-m{all:unset;box-sizing:border-box;cursor:pointer;margin-top:clamp(22px,2.4vw,34px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:999px;background:var(--tinta);color:var(--papel);transition:background var(--t-toque) var(--curva)}
-.pick-m:hover{background:#000}
-.pick-m b{display:block;font-weight:500;font-stretch:108%}
-.pick-m small{display:block;font-size:13px;color:var(--nevoa);margin-top:2px}
-.pick-m i{font-style:normal;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;color:var(--latao);white-space:nowrap}
-.pick-m i svg{width:18px;height:18px}
-.pick-foto{align-self:stretch;position:relative}
-.pick-foto img{position:absolute;inset:4% 4% 4% 0;width:96%;height:92%;object-fit:contain;border-radius:18px;transition:opacity 350ms var(--curva),transform var(--t-entra) var(--curva)}
-.pick-foto img.troca{opacity:0;transform:scale(.96)}
+/* 07b — serviço: faixa de palavras a correr + uma linha + ligar */
+.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(80px,9vw,140px) 0;overflow:hidden}
+.serv-fita{display:flex;width:max-content;animation:fita 38s linear infinite}
+.serv-fita>div{display:flex;align-items:center;flex:none}
+.serv-fita span{font-size:clamp(64px,10vw,180px);font-weight:300;font-stretch:118%;letter-spacing:-.04em;line-height:1;padding:0 .18em;white-space:nowrap}
+.serv-fita span.o{color:transparent;-webkit-text-stroke:1.2px var(--latao)}
+.serv-fita em{font-style:normal;font-size:clamp(40px,6vw,100px);color:var(--latao);padding:0 .1em}
+@keyframes fita{to{transform:translateX(-50%)}}
+.serv:hover .serv-fita{animation-play-state:paused}
+.serv-base{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;padding:clamp(36px,4vw,60px) var(--g) 0}
+.serv-base p{margin:0;font-size:var(--f2);line-height:1.45;color:rgba(248,246,242,.78);max-width:46ch}
 .rod-desc{flex-basis:100%;order:9;font-size:13px}
 
 /* 08 — vídeos: fita com snap, toca só o que está à vista */
@@ -349,13 +327,10 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .m-preco{grid-column:1;grid-row:auto;text-align:left;font-size:17px;margin-top:4px}
   .m-preco.q{font-size:13px}
   .m-ver{display:none}
-  .serv{grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:80px;gap:40px}
-  .serv-esq{display:contents}
-  .serv .t2{order:0}.pick{order:1}.serv-tags{order:2;margin-top:0}
-  .pick{grid-template-columns:1fr;min-height:0;border-radius:22px}
-  .pick-foto{order:-1;height:250px}
-  .pick-txt{padding:22px 22px 24px}
-  .pick-num output{font-size:68px}
+  .serv{padding:72px 0}
+  .serv-fita{animation-duration:26s}
+  .serv-base{flex-direction:column;align-items:stretch}
+  .serv-base .btn{justify-content:center;height:56px}
   .filmes-topo{flex-direction:column;align-items:flex-start;gap:20px}
   .v{width:72vw}
   .fita-ctl{display:none}
@@ -383,6 +358,7 @@ html.ficha-on,html.menu-on{overflow:hidden}
 
 /* 15 — movimento reduzido: tudo no estado final */
 @media (prefers-reduced-motion:reduce){
+  .serv-fita{animation:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js [data-entra],.js .m{opacity:1;transform:none}
   .yak{height:auto}.yak-palco{position:relative;height:auto;min-height:100svh}
