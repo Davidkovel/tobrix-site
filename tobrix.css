@@ -175,23 +175,18 @@ svg{width:1em;height:1em;flex:none}
 .m-ver svg{width:20px;height:20px;transition:transform var(--t-toque) var(--curva)}
 .m:hover .m-ver svg{transform:translateX(5px)}
 
-/* 07b — serviço: lista tipográfica grande, foto segue o cursor */
-.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(100px,12vw,180px) var(--g);overflow:hidden}
-.sv-topo{display:grid;grid-template-columns:minmax(0,.55fr) 1fr;gap:var(--g);align-items:end;margin-bottom:clamp(48px,6vw,90px)}
-.sv-eb{margin:0;font-size:14px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--nevoa)}
-.sv-h{margin:0;font-size:var(--f4);font-weight:300;font-stretch:112%;letter-spacing:-.035em;line-height:1}
-.sv-lista{border-top:1px solid var(--linha-c)}
-.sv-r{position:relative;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,.9fr) auto;gap:var(--g);align-items:center;padding:clamp(26px,3vw,44px) 0;border-bottom:1px solid var(--linha-c);color:var(--papel)}
-.sv-n{font-style:normal;font-size:16px;font-weight:500;letter-spacing:.12em;color:var(--nevoa)}
-.sv-t{font-size:clamp(48px,6.2vw,104px);font-weight:250;font-stretch:115%;letter-spacing:-.045em;line-height:.95;transition:transform .7s var(--curva),opacity .5s var(--curva)}
-.sv-d{font-size:clamp(17px,1.35vw,21px);line-height:1.45;color:rgba(248,246,242,.72);max-width:30ch}
-.sv-a{width:clamp(56px,5vw,76px);height:clamp(56px,5vw,76px);border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:background-color .4s var(--curva),color .4s var(--curva),border-color .4s var(--curva)}
-.sv-a svg{width:26px;height:26px;transition:transform .5s var(--curva)}
-.sv-m{display:none}
-.sv-cur{position:absolute;left:0;top:0;width:clamp(260px,22vw,360px);aspect-ratio:4/5;object-fit:cover;border-radius:18px;pointer-events:none;z-index:2;opacity:0;scale:.6;transition:opacity .45s var(--curva),scale .6s var(--curva);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.serv.sv-on .sv-cur{opacity:1;scale:1}
-@media (hover:hover){.sv-lista:hover .sv-t{opacity:.28}.sv-r:hover .sv-t{opacity:1;transform:translateX(clamp(10px,1.4vw,24px))}
-.sv-r:hover .sv-a{background:var(--papel);color:var(--tinta);border-color:var(--papel)}.sv-r:hover .sv-a svg{transform:rotate(-45deg)}}
+/* 07b — serviço: três linhas grandes, cada uma liga */
+.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(90px,11vw,160px) var(--g);display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;gap:var(--g);align-items:start}
+.serv-lista{border-top:1px solid var(--linha-c)}
+.serv-l{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:clamp(22px,2.4vw,34px) 0;border-bottom:1px solid var(--linha-c)}
+.serv-l b{font-size:var(--f3);font-weight:300;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;transition:color var(--t-toque) var(--curva)}
+.serv-l span{grid-column:1;color:var(--nevoa);max-width:44ch}
+.serv-l i{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:14px;font-weight:500;font-stretch:108%;display:inline-flex;align-items:center;gap:8px;color:var(--latao);opacity:.75;transition:opacity var(--t-toque) var(--curva)}
+.serv-l i svg{width:18px;height:18px;transition:transform var(--t-toque) var(--curva)}
+.serv-l:hover b{color:var(--latao-h)}
+.serv-l:hover i{opacity:1}
+.serv-l:hover i svg{transform:translateX(4px)}
+.rod-desc{flex-basis:100%;order:9;font-size:13px}
 
 /* 08 — vídeos: fita com snap, toca só o que está à vista */
 .filmes{position:relative;z-index:21;background:var(--noite);padding:clamp(90px,11vw,160px) 0 clamp(70px,8vw,120px)}
@@ -332,12 +327,10 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .m-preco{grid-column:1;grid-row:auto;text-align:left;font-size:17px;margin-top:4px}
   .m-preco.q{font-size:13px}
   .m-ver{display:none}
-  .serv{padding-top:80px;padding-bottom:80px}
-  .sv-topo{grid-template-columns:1fr;gap:18px;margin-bottom:36px}
-  .sv-h{font-size:44px}
-  .sv-r{grid-template-columns:76px 1fr auto;grid-template-areas:"m t a" "m d d";gap:6px 16px;padding:22px 0}
-  .sv-m{display:block;grid-area:m;width:76px;height:76px;border-radius:14px;object-fit:cover;align-self:start}
-  .sv-n{display:none}.sv-t{grid-area:t;font-size:40px}.sv-d{grid-area:d;font-size:17px}.sv-a{grid-area:a;width:48px;height:48px}
+  .serv{grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:80px}
+  .serv-l{grid-template-columns:1fr}
+  .serv-l b{font-size:24px}
+  .serv-l i{grid-column:1;grid-row:auto;margin-top:8px}
   .filmes-topo{flex-direction:column;align-items:flex-start;gap:20px}
   .v{width:72vw}
   .fita-ctl{display:none}

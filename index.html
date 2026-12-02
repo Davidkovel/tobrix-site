@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/robotoflex-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tobrix.css?v=17">
+<link rel="stylesheet" href="tobrix.css?v=18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOBRIX","telephone":"+380932651714","sameAs":["https://www.youtube.com/@tobrix8","https://www.facebook.com/profile.php?id=61580108110819"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -96,16 +96,12 @@
 </section>
 
 <section class="serv" id="servis" aria-label="Сервіс">
-  <div class="sv-topo">
-    <p class="sv-eb" data-entra>Сервіс · після покупки</p>
-    <h2 class="sv-h" data-entra>Ми поруч<br>і після покупки.</h2>
+  <h2 class="t2" data-entra>Після покупки&nbsp;—<br>ми поруч.</h2>
+  <div class="serv-lista">
+    <a class="serv-l" href="tel:+380932651714" data-entra><b>Обслуговування і ремонт</b><span>Обслуговуємо й ремонтуємо машини для набивання гільз.</span><i>Подзвонити <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></a>
+    <a class="serv-l" href="tel:+380932651714" data-entra><b>Запчастини в наявності</b><span>Запчастини до машин — у наявності, назвіть модель.</span><i>Подзвонити <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></a>
+    <a class="serv-l" href="tel:+380932651714" data-entra><b>Підбір під ваш обсяг</b><span>Скажіть, скільки сигарет на день потрібно, — підберемо машину.</span><i>Подзвонити <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></a>
   </div>
-  <div class="sv-lista">
-    <a class="sv-r" href="tel:+380932651714" data-img="img/m/04.webp" data-entra><i class="sv-n">01</i><b class="sv-t">Ремонт</b><span class="sv-d">Обслуговуємо й ремонтуємо машини для набивання гільз.</span><span class="sv-a"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></span><img class="sv-m" src="img/m/04.webp" alt="" loading="lazy"></a>
-    <a class="sv-r" href="tel:+380932651714" data-img="img/m/12.webp" data-entra><i class="sv-n">02</i><b class="sv-t">Запчастини</b><span class="sv-d">Запчастини до машин — у наявності. Назвіть модель.</span><span class="sv-a"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></span><img class="sv-m" src="img/m/12.webp" alt="" loading="lazy"></a>
-    <a class="sv-r" href="tel:+380932651714" data-img="img/m/03.webp" data-entra><i class="sv-n">03</i><b class="sv-t">Підбір</b><span class="sv-d">Скажіть, скільки сигарет на день, — підберемо машину.</span><span class="sv-a"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></span><img class="sv-m" src="img/m/03.webp" alt="" loading="lazy"></a>
-  </div>
-  <img class="sv-cur" alt="" aria-hidden="true">
 </section>
 
 <section class="filmes" id="video" data-k="video" aria-label="Відео з роботи">
@@ -184,11 +180,5 @@
 
 <script src="js/site.js?v=10" defer></script>
 <script type="module" src="js/cig.js?v=8"></script>
-<script>
-(()=>{const sec=document.getElementById('servis');if(!sec||!matchMedia('(hover:hover)').matches)return;const c=sec.querySelector('.sv-cur');let x=0,y=0,cx=0,cy=0,raf=0;
-const loop=()=>{cx+=(x-cx)*.14;cy+=(y-cy)*.14;c.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%) rotate(${(x-cx)*.03}deg)`;raf=Math.abs(x-cx)+Math.abs(y-cy)>.3?requestAnimationFrame(loop):0};
-sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;if(!raf)raf=requestAnimationFrame(loop)});
-sec.querySelectorAll('.sv-r').forEach(a=>{a.addEventListener('pointerenter',()=>{c.src=a.dataset.img;sec.classList.add('sv-on')});a.addEventListener('pointerleave',()=>sec.classList.remove('sv-on'))})})();
-</script>
 </body>
 </html>
