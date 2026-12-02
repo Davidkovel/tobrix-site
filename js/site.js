@@ -167,7 +167,6 @@
     else v.pause();
   }), { threshold: [0, 0.55, 1] });
   $$('video', fita).forEach((v) => vio.observe(v));
-  $$('[data-serv] video').forEach((v) => vio.observe(v));
   const passo = () => ($('.v', fita).offsetWidth + 20);
   $('[data-fant]:not(.ficha *)')?.addEventListener('click', () => fita.scrollBy({ left: -passo(), behavior: 'smooth' }));
   $('[data-fseg]:not(.ficha *)')?.addEventListener('click', () => fita.scrollBy({ left: passo(), behavior: 'smooth' }));
