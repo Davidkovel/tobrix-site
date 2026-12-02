@@ -175,17 +175,17 @@ svg{width:1em;height:1em;flex:none}
 .m-ver svg{width:20px;height:20px;transition:transform var(--t-toque) var(--curva)}
 .m:hover .m-ver svg{transform:translateX(5px)}
 
-/* 07b — serviço: faixa de palavras a correr + uma linha + ligar */
-.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(80px,9vw,140px) 0;overflow:hidden}
-.serv-fita{display:flex;width:max-content;animation:fita 38s linear infinite}
-.serv-fita>div{display:flex;align-items:center;flex:none}
-.serv-fita span{font-size:clamp(64px,10vw,180px);font-weight:300;font-stretch:118%;letter-spacing:-.04em;line-height:1;padding:0 .18em;white-space:nowrap}
-.serv-fita span.o{color:transparent;-webkit-text-stroke:1.2px var(--latao)}
-.serv-fita em{font-style:normal;font-size:clamp(40px,6vw,100px);color:var(--latao);padding:0 .1em}
-@keyframes fita{to{transform:translateX(-50%)}}
-.serv:hover .serv-fita{animation-play-state:paused}
-.serv-base{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;padding:clamp(36px,4vw,60px) var(--g) 0}
-.serv-base p{margin:0;font-size:var(--f2);line-height:1.45;color:rgba(248,246,242,.78);max-width:46ch}
+/* 07b — serviço: três linhas grandes, cada uma liga */
+.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(90px,11vw,160px) var(--g);display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;gap:var(--g);align-items:start}
+.serv-lista{border-top:1px solid var(--linha-c)}
+.serv-l{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:clamp(22px,2.4vw,34px) 0;border-bottom:1px solid var(--linha-c)}
+.serv-l b{font-size:var(--f3);font-weight:300;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;transition:color var(--t-toque) var(--curva)}
+.serv-l span{grid-column:1;color:var(--nevoa);max-width:44ch}
+.serv-l i{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:14px;font-weight:500;font-stretch:108%;display:inline-flex;align-items:center;gap:8px;color:var(--latao);opacity:.75;transition:opacity var(--t-toque) var(--curva)}
+.serv-l i svg{width:18px;height:18px;transition:transform var(--t-toque) var(--curva)}
+.serv-l:hover b{color:var(--latao-h)}
+.serv-l:hover i{opacity:1}
+.serv-l:hover i svg{transform:translateX(4px)}
 .rod-desc{flex-basis:100%;order:9;font-size:13px}
 
 /* 08 — vídeos: fita com snap, toca só o que está à vista */
@@ -327,10 +327,10 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .m-preco{grid-column:1;grid-row:auto;text-align:left;font-size:17px;margin-top:4px}
   .m-preco.q{font-size:13px}
   .m-ver{display:none}
-  .serv{padding:72px 0}
-  .serv-fita{animation-duration:26s}
-  .serv-base{flex-direction:column;align-items:stretch}
-  .serv-base .btn{justify-content:center;height:56px}
+  .serv{grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:80px}
+  .serv-l{grid-template-columns:1fr}
+  .serv-l b{font-size:24px}
+  .serv-l i{grid-column:1;grid-row:auto;margin-top:8px}
   .filmes-topo{flex-direction:column;align-items:flex-start;gap:20px}
   .v{width:72vw}
   .fita-ctl{display:none}
@@ -358,7 +358,6 @@ html.ficha-on,html.menu-on{overflow:hidden}
 
 /* 15 — movimento reduzido: tudo no estado final */
 @media (prefers-reduced-motion:reduce){
-  .serv-fita{animation:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js [data-entra],.js .m{opacity:1;transform:none}
   .yak{height:auto}.yak-palco{position:relative;height:auto;min-height:100svh}
