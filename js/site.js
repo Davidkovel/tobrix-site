@@ -27,7 +27,6 @@
     { n: '11', nome: 'Пакувальна', c: 'pak', v: 500, p: 2500, real: 1, vid: 1 },
     { n: '12', nome: 'Бункер-подрібнювач', sub: 'шнек 24 В · два мотори', c: 'aks', v: 0, p: 550 },
   ];
-  const sms = (m) => `sms:${TEL}?&body=` + encodeURIComponent(`Добрий день! Цікавить TOBRIX №${m.n} (${m.nome}${m.v ? ', ' + fmt(m.v) + ' шт/год' : ''}). Яка ціна й наявність?`);
   const preco = (m) => m.p ? `${fmt(m.p)}<small>&nbsp;$</small>` : 'Ціна за дзвінком';
   const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 
@@ -93,7 +92,6 @@
       $('[data-fvel]').hidden = !m.v; $('[data-fv]').textContent = m.v ? fmt(m.v) : '';
       $('[data-fp]').innerHTML = m.p ? `${fmt(m.p)} $` : 'за дзвінком';
       $('[data-ftxt]').textContent = T[m.c];
-      $('[data-fsms]').href = sms(m);
       const k = lista.indexOf(i);
       $('[data-fpos]').textContent = `${k + 1} / ${lista.length}`;
       fi.dataset.ant = lista[(k - 1 + lista.length) % lista.length];
