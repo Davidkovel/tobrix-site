@@ -167,7 +167,7 @@ svg{width:1em;height:1em;flex:none}
 .m-info{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 4px 4px;margin-bottom:16px}
 .m-nome{font-size:var(--f2);font-weight:400;font-stretch:112%;letter-spacing:-.015em;line-height:1.2}
 .m-sub{grid-column:1;font-size:14px;color:#7a736a}
-.m-vel{grid-column:1;font-size:15px;color:#5d574f;font-variant-numeric:tabular-nums}
+.m-vel{grid-column:1;font-size:17px;font-weight:500;color:#3f3a34;font-variant-numeric:tabular-nums}
 .m-preco{grid-column:2;grid-row:1/span 3;align-self:start;text-align:right;font-size:var(--f2);font-weight:400;font-stretch:110%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .m-preco small{font-size:14px;font-weight:500;color:var(--nevoa)}
 .m-preco.q{font-size:14px;font-weight:500;color:#7a736a}
@@ -210,9 +210,14 @@ svg{width:1em;height:1em;flex:none}
 .rod-num:hover{color:var(--latao-h)}
 .rod-txt{margin-top:18px;color:var(--nevoa);font-size:var(--f2)}
 .rod-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.rod-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;margin-top:100px;padding-top:28px;border-top:1px solid var(--linha-c);font-size:15px;color:var(--nevoa)}
-.rod-marca{font-weight:500;font-stretch:125%;letter-spacing:.2em;color:var(--papel)}
-.rod-base nav,.rod-redes{display:flex;gap:26px}
+.rod-base{margin-top:clamp(80px,9vw,130px);padding-top:clamp(30px,3vw,44px);border-top:1px solid var(--linha-c);color:var(--nevoa)}
+.rod-l1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:end}
+.rod-marca{margin:0;font-weight:500;font-stretch:125%;letter-spacing:.1em;line-height:.8;font-size:clamp(56px,12vw,190px);color:var(--papel)}
+.rod-desc{margin:0;justify-self:end;text-align:right;max-width:24ch;font-size:clamp(18px,1.6vw,24px);line-height:1.35;color:rgba(248,246,242,.8)}
+.rod-l2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;margin-top:clamp(30px,3.4vw,50px);padding-top:22px;border-top:1px solid var(--linha-c);font-size:16px}
+.rod-base nav,.rod-redes{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0}
+.rod-base a{color:rgba(248,246,242,.75);transition:color var(--t-toque) var(--curva)}
+.rod-copy{margin:18px 0 0;font-size:14px}
 .rod-base a:hover{color:var(--papel)}
 
 /* 10 — doca: barra de contacto à direita, pousa em cima do rodapé (como De Antonio) */
@@ -331,7 +336,11 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .rod-num{font-size:clamp(34px,10.6vw,58px);letter-spacing:-.035em}
   .rod-acoes .btn{flex:1 1 100%}
   .rod-acoes .rede{flex:1;width:auto;border-radius:99px}
-  .rod-base{flex-direction:column;align-items:flex-start;margin-top:70px}
+  .rod-base{margin-top:70px}
+  .rod-l1{grid-template-columns:1fr;gap:16px}
+  .rod-marca{font-size:min(15.5vw,64px)}
+  .rod-desc{justify-self:start;text-align:left;font-size:18px}
+  .rod-l2{flex-direction:column}
   .doca{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:space-between}
   .doca .doca-cta{flex:1;justify-content:center;height:50px}
   /* ficha = folha que sobe de baixo */
