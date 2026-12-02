@@ -107,7 +107,7 @@ const mAcril = new THREE.MeshStandardMaterial({ color: 0xe8f0f4, transparent: tr
 const mAresta = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3 });
 const mTab = new THREE.MeshStandardMaterial({ map: tabaco, roughness: 1 });
 
-const maq = new THREE.Group(); const mq = new THREE.Group(); maq.add(mq); mq.position.set(-0.3, -0.66, 0);
+const maq = new THREE.Group(); const mq = new THREE.Group(); maq.add(mq); mq.position.set(-0.42, -0.66, 0);
 scene.add(maq);
 function poe(geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); mq.add(m); return m; }
 function acril(geo, x, y, z, ry = 0) {
@@ -119,7 +119,7 @@ poe(new RoundedBoxGeometry(1.3, 0.78, 0.78, 4, 0.05), mGraf, 0, 0.45, 0);
 for (const [x, z] of [[-0.55, -0.3], [0.55, -0.3], [-0.55, 0.3], [0.55, 0.3]]) poe(new THREE.CylinderGeometry(0.035, 0.045, 0.06, 20), mCromo, x, 0.03, z);
 poe(new THREE.BoxGeometry(1.24, 0.012, 0.01), mLatao, 0, 0.8, 0.392);
 // bunker (pirâmide invertida de acrílico) e o tabaco lá dentro
-const BK = { x: -0.05, y: 0.93, z: 0.2, h: 0.44, rb: 0.1, rt: 0.36 };
+const BK = { x: -0.05, y: 0.93, z: ZF, h: 0.44, rb: 0.1, rt: 0.36 };
 acril(new THREE.CylinderGeometry(BK.rt, BK.rb, BK.h, 4, 1, true), BK.x, BK.y + BK.h / 2, BK.z, Math.PI / 4);
 poe(new THREE.CylinderGeometry(0.075, 0.075, 0.09, 24), mLatao, BK.x, 0.885, BK.z);
 const tabBk = poe(new THREE.BufferGeometry(), mTab, BK.x, BK.y + 0.005, BK.z, 0, Math.PI / 4);
@@ -146,7 +146,12 @@ poe(new RoundedBoxGeometry(0.2, 0.11, 0.11, 3, 0.02), mGraf, -0.44, 0.5, ZF);
 const pistao = poe(new THREE.CylinderGeometry(0.016, 0.016, 0.22, 16), mCromo, -0.27, 0.5, ZF, 0, 0, Math.PI / 2);
 poe(new THREE.CylinderGeometry(0.026, 0.026, 0.3, 24), mCromo, 0.19, 0.5, ZF, 0, 0, Math.PI / 2);
 // magazine de gilzas
-acril(new THREE.BoxGeometry(0.88, 0.36, 0.13), 0.475, 0.79, ZF);
+{
+  const MW = 0.89, MH = 0.38, MD = 0.13, MX = 0.78, MY = 0.79;
+  acril(new THREE.PlaneGeometry(MW, MH), MX, MY, ZF + MD / 2);
+  acril(new THREE.PlaneGeometry(MW, MH), MX, MY, ZF - MD / 2);
+  acril(new THREE.PlaneGeometry(MD, MH), MX - MW / 2, MY, ZF, Math.PI / 2);
+}
 // ecrã com contador
 const ecraC = document.createElement('canvas'); ecraC.width = 256; ecraC.height = 150;
 const ecraT = new THREE.CanvasTexture(ecraC); ecraT.colorSpace = THREE.SRGBColorSpace;
@@ -161,28 +166,36 @@ function ecra(n) {
 }
 poe(new THREE.PlaneGeometry(0.3, 0.176), new THREE.MeshBasicMaterial({ map: ecraT, toneMapped: false }), -0.42, 0.69, 0.393);
 // tabuleiro inclinado
-const tab = new THREE.Group(); tab.position.set(0.93, 0.2, ZF - 0.02); tab.rotation.z = -0.1; mq.add(tab);
+const TZ = 0.53; // tabuleiro à frente do corpo (corpo acaba em z 0.39)
+const tab = new THREE.Group(); tab.position.set(0.93, 0.2, TZ); tab.rotation.z = -0.1; mq.add(tab);
 {
-  const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.016, 0.24), mGraf); tab.add(b);
-  for (const z of [-0.12, 0.12]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.07, 0.012), mLatao); w.position.set(0, 0.03, z); tab.add(w); }
-  const fim = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.07, 0.24), mLatao); fim.position.set(0.35, 0.03, 0); tab.add(fim);
-  const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.2, 10), mCromo); pe.position.set(0.3, -0.1, 0); tab.add(pe);
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.016, 0.28), mGraf); tab.add(b);
+  for (const z of [-0.134, 0.134]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.07, 0.012), mLatao); w.position.set(0, 0.043, z); tab.add(w); }
+  const fim = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.07, 0.28), mLatao); fim.position.set(0.456, 0.043, 0); tab.add(fim);
+  const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.2, 10), mCromo); pe.position.set(0.38, -0.1, 0); tab.add(pe);
 }
 // gilzas de apoio: vazias no magazine, prontas no tabuleiro (instanciadas)
 const S = 0.85, gR = R * S, gP = PL * S, gF = FL * S;
 const geoPapel = new THREE.CylinderGeometry(gR, gR, gP, 32); geoPapel.rotateZ(Math.PI / 2);
 const geoFilt = new THREE.CylinderGeometry(gR * 1.004, gR * 1.004, gF, 32); geoFilt.rotateZ(Math.PI / 2);
-const nMag = 3, nTab = 5;
-const iPapel = new THREE.InstancedMesh(geoPapel, mPapel, nMag + nTab), iFilt = new THREE.InstancedMesh(geoFilt, mCortica, nMag + nTab);
+const nMag = 3;
+const iPapel = new THREE.InstancedMesh(geoPapel, mPapel, nMag), iFilt = new THREE.InstancedMesh(geoFilt, mCortica, nMag);
 mq.add(iPapel, iFilt);
+// no tabuleiro (coordenadas do tabuleiro: chão em y 0.008): 3 em baixo, 2 por cima, a principal cai no topo
+const TABG = [[0.048, -0.084], [0.048, 0], [0.048, 0.084], [0.121, -0.042], [0.121, 0.042]];
+const tPapel = new THREE.InstancedMesh(geoPapel, mPapel, TABG.length), tFilt = new THREE.InstancedMesh(geoFilt, mCortica, TABG.length);
+tab.add(tPapel, tFilt);
 const dm = new THREE.Object3D();
 function gilzaEm(j, x, y, z, rz = 0) { // x = centro; filtro à direita (+x), boca à esquerda
   dm.position.set(x - gF / 2, y, z); dm.rotation.set(0, 0, rz); dm.scale.setScalar(1); dm.updateMatrix(); iPapel.setMatrixAt(j, dm.matrix);
   dm.position.set(x + gP / 2, y, z); dm.updateMatrix(); iFilt.setMatrixAt(j, dm.matrix);
 }
-const XC = 0.475, YMAG = [0.645, 0.73, 0.815, 0.9];
-const TAB = [[0.92, 0.245, 0.39], [0.92, 0.245, 0.47], [0.92, 0.245, 0.55], [0.92, 0.325, 0.43], [0.92, 0.325, 0.51]];
-TAB.forEach(([x, y, z], k) => gilzaEm(nMag + k, x - 0.02, y - 0.02, z, -0.1));
+const XC = 0.78, YMAG = [0.645, 0.73, 0.815, 0.9];
+{ const o = new THREE.Object3D();
+  TABG.forEach(([y, z], k) => { o.position.set(-gF / 2, y, z); o.updateMatrix(); tPapel.setMatrixAt(k, o.matrix); o.position.set(gP / 2, y, z); o.updateMatrix(); tFilt.setMatrixAt(k, o.matrix); }); }
+tab.updateMatrix();
+const NO_TAB = new THREE.Vector3(0, 0.194, 0).applyMatrix4(tab.matrix); // lugar da principal: em cima das duas de cima
+const XN = 0.465; // centro da gilza no bico: a boca encosta à câmara (x 0.04)
 // migalhas a cair no bunker
 const NP = 90;
 const mig = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.012, 0), mTab, NP); mig.frustumCulled = false; mq.add(mig);
@@ -190,7 +203,7 @@ const sem = Array.from({ length: NP }, () => ({ f: rnd(), x: (rnd() - 0.5) * 0.2
 // encaixe da gilza principal na máquina: boca virada para o bico (-x)
 const encaixe = new THREE.Object3D(); encaixe.scale.setScalar(S); mq.add(encaixe);
 // etiquetas dos passos: ponto 3D -> rótulo HTML
-const ETQ = [['Бункер', [-0.05, 1.37, 0.3]], ['Шнек', [0.03, 0.74, ZF + 0.06]], ['Магазин гільз', [0.9, 0.97, ZF]], ['Поршень · носик', [-0.3, 0.42, ZF + 0.06]], ['Лоток', [1.22, 0.3, ZF]]];
+const ETQ = [['Бункер', [0.2, 1.37, ZF]], ['Шнек', [0.03, 0.74, ZF + 0.06]], ['Магазин гільз', [1.2, 0.98, ZF]], ['Поршень · носик', [-0.3, 0.42, ZF + 0.06]], ['Лоток', [1.36, 0.22, TZ]]];
 const LIM = [0, 0.3, 0.45, 0.58, 0.8];
 
 /* ---- linha do tempo da máquina: p = 0..1 ao longo da secção ---- */
@@ -198,10 +211,10 @@ function linha(p) {
   const fill = seg(p, 0.6, 0.79);
   const nivelT = seg(p, 0.02, 0.28) * (1 - 0.25 * seg(p, 0.3, 0.8));
   let x = XC, y = YMAG[0], z = ZF, rz = 0;
-  if (p >= 0.45) { y = lerp(YMAG[0], 0.5, seg(p, 0.45, 0.51)); x = 0.52; }
-  if (p >= 0.51) x = lerp(0.52, 0.455, seg(p, 0.51, 0.57));
-  if (p >= 0.8) x = lerp(0.455, 0.98, seg(p, 0.8, 0.86));
-  if (p >= 0.86) { const d = seg(p, 0.86, 0.94); y = lerp(0.5, 0.31, d); z = lerp(ZF, 0.58, d); x = lerp(0.98, 0.9, d); rz = -0.1 * d; }
+  if (p >= 0.45) y = lerp(YMAG[0], 0.5, seg(p, 0.45, 0.51));
+  if (p >= 0.51) x = lerp(XC, XN, seg(p, 0.51, 0.58));
+  if (p >= 0.8) x = lerp(XN, NO_TAB.x, seg(p, 0.8, 0.86));
+  if (p >= 0.86) { const d = seg(p, 0.86, 0.95); y = lerp(0.5, NO_TAB.y, d); z = lerp(ZF, NO_TAB.z, d); rz = 0.1 * d; }
   const pis = p > 0.58 && p < 0.8 ? (0.5 - 0.5 * Math.cos(((p - 0.58) / 0.22) * Math.PI * 10)) * 0.07 : 0;
   const desce = seg(p, 0.5, 0.58) * 0.085;
   let k = 0; LIM.forEach((v, i) => { if (p >= v) k = i; });
@@ -244,7 +257,6 @@ function medir() {
     [0, P.heroi, 0],
     [yT, P.yak, 1],
     [yT + yH, P.yak, 0],
-    [cT - vh * 0.1, P.sai, 0],
     [cT + vh * 0.4, P.fora, 0],
     [rT - vh * 0.9, P.fora, 0],
     [rT - vh * 0.15, P.fim, 1],
@@ -264,8 +276,7 @@ function alvo() {
   const arco = volta ? Math.sin(t * Math.PI) : 0;
   const vh = innerHeight;
   // peso do encaixe na máquina: entra ao chegar à secção, sai quando o catálogo chega
-  const fimY = yT + yH * 0.985;
-  const w = cl((y - (yT - vh * 0.75)) / (vh * 0.75 + yH * 0.06)) * (1 - cl((y - fimY) / Math.max(1, cT - vh * 0.1 - fimY)));
+  const w = y > yT + yH + vh * 1.3 ? 0 : cl((y - (yT - vh * 0.75)) / (vh * 0.75 + yH * 0.06));
   return {
     x: lerp(A.x, B.x, t) + arco * (mob ? 0.18 : 0.12), y: lerp(yA, yB, t) - arco * 0.08,
     l: lerp(A.l, B.l, t) * (1 + arco * 0.12), rz: lerp(A.rz, B.rz, t), f: lerp(A.f, B.f, t), o: lerp(A.o, B.o, t),
@@ -273,7 +284,7 @@ function alvo() {
   };
 }
 
-const vB = new THREE.Vector3(), qB = new THREE.Quaternion(), sB = new THREE.Vector3(), eul = new THREE.Euler(), v3 = new THREE.Vector3();
+const vPass = new THREE.Vector3(), vB = new THREE.Vector3(), qB = new THREE.Quaternion(), sB = new THREE.Vector3(), eul = new THREE.Euler(), v3 = new THREE.Vector3();
 let giro = 0, ultY = scrollY, rato = { x: 0, y: 0 }, ratoA = { x: 0, y: 0 }, etqK = -1, etqX = 0, etqY = 0, etqO = '';
 let t0 = performance.now(), vivo = true;
 function quadro(now) {
@@ -285,7 +296,10 @@ function quadro(now) {
   for (const p of ['x', 'y', 'l', 'rz', 'o', 'vol', 'w']) atual[p] += (a[p] - atual[p]) * k;
   atual.p += (a.p - atual.p) * (calmo ? 1 : 1 - Math.exp(-dt * 9));
   atual.f += (a.f - atual.f) * (calmo ? 1 : 1 - Math.exp(-dt * 5));
-  const op = Math.round(cl(atual.o) * 100) / 100;
+  const p = atual.p, vh = innerHeight;
+  const ent = ease(cl((p * yH + vh) / vh)), sai = (scrollY - (yT + yH)) / vh;
+  const maqVis = ent > 0.001 && sai < 1.3;
+  const op = Math.round(cl(lerp(atual.o, 1, maqVis ? atual.w : 0)) * 100) / 100;
   if (canvas._op !== op) { canvas.style.opacity = op; canvas._op = op; }
   if (op < 0.01) return;
 
@@ -298,13 +312,11 @@ function quadro(now) {
   const P = POSE[mob ? 'm' : 'd'];
 
   // máquina: entra de baixo, roda devagar com o scroll, sobe com a página no fim da secção
-  const p = atual.p, vh = innerHeight;
-  const ent = ease(cl((p * yH + vh) / vh)), sai = (y - (yT + yH)) / vh;
-  maq.visible = ent > 0.001 && sai < 1.3;
+  maq.visible = maqVis;
   let L = null;
   if (maq.visible) {
     const M = P.maq;
-    maq.scale.setScalar(((M.w * larg) / pxU / 1.84) * (0.85 + 0.15 * ent));
+    maq.scale.setScalar(((M.w * larg) / pxU / 1.95) * (0.85 + 0.15 * ent));
     const my = M.y + (1 - ent) * 0.7 - Math.max(0, sai);
     maq.position.set((M.x - 0.5) * vwW, (0.5 - my) * vhW, 0);
     maq.rotation.set(0.16 + ratoA.y * 0.1, M.ry + cl(p) * M.gira + ratoA.x * 0.25, 0);
@@ -321,13 +333,16 @@ function quadro(now) {
       const tt = now / 1000, topo = BK.y + BK.h * 0.92 * L.nivelT;
       for (let j = 0; j < NP; j++) {
         const s = sem[j], u = (s.f + tt * 0.7 * s.s) % 1;
-        dm.position.set(BK.x + s.x * (0.4 + u * 0.6), lerp(1.75, topo, u), BK.z + s.z * (0.4 + u * 0.6));
+        const hs = (BK.rb + (BK.rt - BK.rb) * 0.92 * L.nivelT) * 0.707 * 0.8, e = lerp(1.4, hs / 0.13, u);
+        dm.position.set(BK.x + s.x * e, lerp(1.75, topo, u), BK.z + s.z * e);
         dm.rotation.set(s.w + tt * 3, s.w * 2 + tt * 2, 0);
         dm.scale.setScalar(u > 0.96 ? 0 : s.s); dm.updateMatrix(); mig.setMatrixAt(j, dm.matrix);
       }
       mig.instanceMatrix.needsUpdate = true;
     }
     encaixe.position.set(L.x, L.y, L.z); encaixe.rotation.set(0, Math.PI, L.rz);
+    // ponto de passagem fora da máquina: à direita do magazine (entrada) ou acima/à frente do tabuleiro (saída)
+    vPass.set(L.x + 1.5, L.y, L.z);
   }
 
   // gilza: pose livre misturada com o encaixe na máquina
@@ -338,9 +353,13 @@ function quadro(now) {
   pivo.quaternion.setFromEuler(eul);
   const w = maq.visible ? atual.w : 0;
   if (w > 0.001) {
+    // duas etapas: livre -> ponto de passagem (já alinhada e à escala), depois a direito até ao encaixe
     maq.updateMatrixWorld(true);
     encaixe.matrixWorld.decompose(vB, qB, sB);
-    pivo.position.lerp(vB, w); pivo.quaternion.slerp(qB, w); pivo.scale.setScalar(lerp(esc, sB.x, w));
+    mq.localToWorld(vPass);
+    const w1 = ease(cl(w / 0.6)), w2 = ease(cl((w - 0.6) / 0.4));
+    pivo.position.lerp(vPass, w1).lerp(vB, w2);
+    pivo.quaternion.slerp(qB, w1); pivo.scale.setScalar(lerp(esc, sB.x, w1));
   }
   eixo.rotation.x = giro * (1 - w);
   const f = lerp(atual.f, L ? L.fill : 0, w);
