@@ -1,15 +1,19 @@
-/* TOBRIX — a assinatura: uma gilza 3D verdadeira que atravessa a página.
-   Herói: gira vazia na diagonal. «Як працює»: dá uma volta, deita-se ao centro e enche-se de tabaco com o scroll.
-   Catálogo: o showroom claro sobe por cima dela. Contacto: regressa já cheia e fica de pé ao lado do número.
+/* TOBRIX — a assinatura: uma gilza 3D que atravessa a página e uma máquina 3D que mostra como se enche.
+   Herói: a gilza gira vazia na diagonal. «Як працює»: voa para o magazine da máquina; com o scroll o bunker enche,
+   o shnek gira, a gilza desce para o bico, o pistão empurra o tabaco (a gilza enche-se), cai no tabuleiro.
+   Catálogo: o showroom claro sobe por cima. Contacto: a gilza regressa cheia e fica de pé.
    Desenha só quando está visível; para quando a aba fica escondida. */
 import * as THREE from '../vendor/three.module.min.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
+import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js';
 
 const canvas = document.querySelector('[data-cig]');
+const etq3d = document.querySelector('[data-etq3d]');
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (p, a, b) => ease(cl((p - a) / (b - a)));
 
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
@@ -21,7 +25,7 @@ renderer.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
 const pm = new THREE.PMREMGenerator(renderer);
 scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.75;
+scene.environmentIntensity = 0.8;
 const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 50);
 camera.position.set(0, 0, 10);
 const key = new THREE.DirectionalLight(0xfff1dc, 2.2); key.position.set(-3, 4, 6); scene.add(key);
@@ -39,7 +43,6 @@ const papel = tex(1024, 512, (g, w, h) => {
   g.fillStyle = '#f5f2ec'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(120,110,95,${rnd() * 0.05})`; g.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); }
   for (let x = 0; x < w; x += 7) { g.fillStyle = 'rgba(0,0,0,.025)'; g.fillRect(x, 0, 1, h); }
-  // impressão TOBRIX junto ao filtro (v pequeno = fundo do canvas)
   g.save(); g.translate(w * 0.26, h * 0.86); g.rotate(-Math.PI / 2);
   g.fillStyle = '#b08a55'; g.font = '500 30px Archivo, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText('T O B R I X', 0, 0); g.restore();
@@ -51,7 +54,7 @@ const cortica = tex(1024, 256, (g, w, h) => {
     const r = rnd() * 2.6 + 0.6; g.fillStyle = rnd() < 0.6 ? `rgba(150,85,30,${0.25 + rnd() * 0.35})` : `rgba(240,200,140,${0.25 + rnd() * 0.3})`;
     g.beginPath(); g.ellipse(rnd() * w, rnd() * h, r * 1.5, r, 0, 0, 7); g.fill();
   }
-  g.fillStyle = '#e9c98b'; g.fillRect(0, 8, w, 5); g.fillRect(0, 20, w, 2); // filete dourado junto ao papel
+  g.fillStyle = '#e9c98b'; g.fillRect(0, 8, w, 5); g.fillRect(0, 20, w, 2);
 });
 const fibra = tex(256, 256, (g, w, h) => {
   g.fillStyle = '#efebe2'; g.fillRect(0, 0, w, h);
@@ -64,7 +67,7 @@ const tabaco = tex(256, 256, (g, w, h) => {
 }, true);
 
 /* ---- a gilza: comprimento 1, raio 0.047; filtro em -x, boca em +x ---- */
-const R = 0.047, FL = 0.3, PL = 0.7, X0 = -0.5 + FL; // X0 = junção filtro/papel
+const R = 0.047, FL = 0.3, PL = 0.7, X0 = -0.5 + FL;
 const uFill = { value: 0 };
 function comTabaco(mat, forte) {
   mat.onBeforeCompile = (sh) => {
@@ -77,53 +80,154 @@ function comTabaco(mat, forte) {
   mat.customProgramCacheKey = () => (forte ? 'tob-in' : 'tob-out');
   return mat;
 }
+const mPapel = new THREE.MeshStandardMaterial({ map: papel, roughness: 0.72 });
+const mCortica = new THREE.MeshStandardMaterial({ map: cortica, roughness: 0.5, metalness: 0.05 });
+const mFim = new THREE.MeshStandardMaterial({ map: fibra, roughness: 0.95 });
 const gil = new THREE.Group();
 const geoP = new THREE.CylinderGeometry(R, R, PL, 96, 1, true); geoP.rotateZ(-Math.PI / 2); geoP.translate(X0 + PL / 2, 0, 0);
-gil.add(new THREE.Mesh(geoP, comTabaco(new THREE.MeshStandardMaterial({ map: papel, roughness: 0.72, metalness: 0 }), false)));
+gil.add(new THREE.Mesh(geoP, comTabaco(new THREE.MeshStandardMaterial({ map: papel, roughness: 0.72 }), false)));
 const geoI = new THREE.CylinderGeometry(R * 0.985, R * 0.985, PL, 64, 1, true); geoI.rotateZ(-Math.PI / 2); geoI.translate(X0 + PL / 2, 0, 0);
 gil.add(new THREE.Mesh(geoI, comTabaco(new THREE.MeshStandardMaterial({ map: papel, color: 0xb9b2a6, roughness: 0.9, side: THREE.BackSide }), true)));
 const geoF = new THREE.CylinderGeometry(R * 1.004, R * 1.004, FL, 96, 1, false); geoF.rotateZ(-Math.PI / 2); geoF.translate(-0.5 + FL / 2, 0, 0);
-const mFim = new THREE.MeshStandardMaterial({ map: fibra, roughness: 0.95 });
-gil.add(new THREE.Mesh(geoF, [new THREE.MeshStandardMaterial({ map: cortica, roughness: 0.5, metalness: 0.05 }), mFim, mFim]));
+gil.add(new THREE.Mesh(geoF, [mCortica, mFim, mFim]));
 const aro = new THREE.Mesh(new THREE.RingGeometry(R * 0.985, R, 64), new THREE.MeshStandardMaterial({ color: 0xf5f2ec, roughness: 0.7, side: THREE.DoubleSide }));
 aro.rotation.y = Math.PI / 2; aro.position.x = 0.5; gil.add(aro);
-// frente do tabaco dentro do tubo (só se vê pela boca)
 const frente = new THREE.Mesh(new THREE.CircleGeometry(R * 0.98, 48), new THREE.MeshStandardMaterial({ map: tabaco, roughness: 1 }));
 frente.rotation.y = Math.PI / 2; gil.add(frente);
 
-/* ---- migalhas de tabaco que entram pela boca enquanto enche ---- */
-const N = 140;
-const mig = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.011, 0), new THREE.MeshStandardMaterial({ map: tabaco, roughness: 1, color: 0xb07a45 }), N);
-mig.frustumCulled = false;
-const sem = Array.from({ length: N }, () => ({ f: rnd(), a: rnd() * 6.283, r: 0.04 + rnd() * 0.22, s: 0.6 + rnd() * 0.8, w: rnd() * 6 }));
-gil.add(mig);
-const dm = new THREE.Object3D();
-
-const eixo = new THREE.Group(); eixo.add(gil);   // gira em torno do próprio eixo
-const pivo = new THREE.Group(); pivo.add(eixo);  // posição, inclinação, voltas
+const eixo = new THREE.Group(); eixo.add(gil);
+const pivo = new THREE.Group(); pivo.add(eixo);
 scene.add(pivo);
 
-/* ---- coreografia: poses ancoradas às secções ---- */
-// x,y: fração do ecrã; l: comprimento (fração da largura útil); rz: inclinação; f: enchimento; o: opacidade; el: y relativo ao topo de um elemento
+/* ---- a máquina (unidades locais: ~1.84 de largura) ---- */
+const mGraf = new THREE.MeshStandardMaterial({ color: 0x1f1d1b, roughness: 0.42, metalness: 0.35 });
+const mLatao = new THREE.MeshStandardMaterial({ color: 0xc39556, roughness: 0.28, metalness: 1 });
+const mCromo = new THREE.MeshStandardMaterial({ color: 0xdadada, roughness: 0.16, metalness: 1 });
+const mAcril = new THREE.MeshStandardMaterial({ color: 0xe8f0f4, transparent: true, opacity: 0.13, roughness: 0.05, depthWrite: false, side: THREE.DoubleSide });
+const mAresta = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3 });
+const mTab = new THREE.MeshStandardMaterial({ map: tabaco, roughness: 1 });
+
+const maq = new THREE.Group(); const mq = new THREE.Group(); maq.add(mq); mq.position.set(-0.3, -0.66, 0);
+scene.add(maq);
+function poe(geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); mq.add(m); return m; }
+function acril(geo, x, y, z, ry = 0) {
+  const m = poe(geo, mAcril, x, y, z, 0, ry); m.renderOrder = 2;
+  const l = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), mAresta); m.add(l); return m;
+}
+const ZF = 0.46; // plano da frente das peças
+poe(new RoundedBoxGeometry(1.3, 0.78, 0.78, 4, 0.05), mGraf, 0, 0.45, 0);
+for (const [x, z] of [[-0.55, -0.3], [0.55, -0.3], [-0.55, 0.3], [0.55, 0.3]]) poe(new THREE.CylinderGeometry(0.035, 0.045, 0.06, 20), mCromo, x, 0.03, z);
+poe(new THREE.BoxGeometry(1.24, 0.012, 0.01), mLatao, 0, 0.8, 0.392);
+// bunker (pirâmide invertida de acrílico) e o tabaco lá dentro
+const BK = { x: -0.05, y: 0.93, z: 0.2, h: 0.44, rb: 0.1, rt: 0.36 };
+acril(new THREE.CylinderGeometry(BK.rt, BK.rb, BK.h, 4, 1, true), BK.x, BK.y + BK.h / 2, BK.z, Math.PI / 4);
+poe(new THREE.CylinderGeometry(0.075, 0.075, 0.09, 24), mLatao, BK.x, 0.885, BK.z);
+const tabBk = poe(new THREE.BufferGeometry(), mTab, BK.x, BK.y + 0.005, BK.z, 0, Math.PI / 4);
+let nivelGeo = -1;
+function nivel(h) {
+  const q = Math.round(h * 40) / 40; if (q === nivelGeo) return; nivelGeo = q;
+  tabBk.visible = q > 0.01; if (!tabBk.visible) return;
+  const hh = BK.h * 0.92 * q, r = BK.rb * 0.92 + (BK.rt - BK.rb) * 0.92 * q;
+  const g = new THREE.CylinderGeometry(r, BK.rb * 0.92, hh, 4, 1, false); g.translate(0, hh / 2, 0);
+  tabBk.geometry.dispose(); tabBk.geometry = g;
+}
+// calha com o shnek (à vista) e câmara
+acril(new THREE.BoxGeometry(0.12, 0.28, 0.12), BK.x, 0.72, ZF);
+const shnek = new THREE.Group(); shnek.position.set(BK.x, 0.6, ZF); mq.add(shnek);
+{
+  const pts = []; for (let i = 0; i <= 160; i++) { const t = i / 160, a = t * Math.PI * 2 * 5; pts.push(new THREE.Vector3(Math.cos(a) * 0.036, t * 0.24, Math.sin(a) * 0.036)); }
+  shnek.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 320, 0.009, 8), mLatao));
+  const eix = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.26, 12), mCromo); eix.position.y = 0.12; shnek.add(eix);
+}
+poe(new RoundedBoxGeometry(0.18, 0.17, 0.17, 3, 0.02), mGraf, BK.x, 0.5, ZF);
+poe(new THREE.TorusGeometry(0.06, 0.008, 10, 40), mLatao, BK.x, 0.5, ZF + 0.088);
+// pistão (à esquerda) e bico (à direita)
+poe(new RoundedBoxGeometry(0.2, 0.11, 0.11, 3, 0.02), mGraf, -0.44, 0.5, ZF);
+const pistao = poe(new THREE.CylinderGeometry(0.016, 0.016, 0.22, 16), mCromo, -0.27, 0.5, ZF, 0, 0, Math.PI / 2);
+poe(new THREE.CylinderGeometry(0.026, 0.026, 0.3, 24), mCromo, 0.19, 0.5, ZF, 0, 0, Math.PI / 2);
+// magazine de gilzas
+acril(new THREE.BoxGeometry(0.88, 0.36, 0.13), 0.475, 0.79, ZF);
+// ecrã com contador
+const ecraC = document.createElement('canvas'); ecraC.width = 256; ecraC.height = 150;
+const ecraT = new THREE.CanvasTexture(ecraC); ecraT.colorSpace = THREE.SRGBColorSpace;
+let ecraN = -1;
+function ecra(n) {
+  if (n === ecraN) return; ecraN = n;
+  const g = ecraC.getContext('2d'); g.fillStyle = '#0d0f10'; g.fillRect(0, 0, 256, 150);
+  g.fillStyle = '#8e8880'; g.font = '500 20px Archivo, Arial'; g.fillText('TOBRIX · PCS', 18, 36);
+  g.fillStyle = '#e2b877'; g.font = '300 64px Archivo, Arial'; g.fillText(String(n).padStart(5, '0'), 16, 112);
+  g.fillStyle = '#3c8f5a'; g.beginPath(); g.arc(232, 30, 7, 0, 7); g.fill();
+  ecraT.needsUpdate = true;
+}
+poe(new THREE.PlaneGeometry(0.3, 0.176), new THREE.MeshBasicMaterial({ map: ecraT, toneMapped: false }), -0.42, 0.69, 0.393);
+// tabuleiro inclinado
+const tab = new THREE.Group(); tab.position.set(0.93, 0.2, ZF - 0.02); tab.rotation.z = -0.1; mq.add(tab);
+{
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.016, 0.24), mGraf); tab.add(b);
+  for (const z of [-0.12, 0.12]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.07, 0.012), mLatao); w.position.set(0, 0.03, z); tab.add(w); }
+  const fim = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.07, 0.24), mLatao); fim.position.set(0.35, 0.03, 0); tab.add(fim);
+  const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.2, 10), mCromo); pe.position.set(0.3, -0.1, 0); tab.add(pe);
+}
+// gilzas de apoio: vazias no magazine, prontas no tabuleiro (instanciadas)
+const S = 0.85, gR = R * S, gP = PL * S, gF = FL * S;
+const geoPapel = new THREE.CylinderGeometry(gR, gR, gP, 32); geoPapel.rotateZ(Math.PI / 2);
+const geoFilt = new THREE.CylinderGeometry(gR * 1.004, gR * 1.004, gF, 32); geoFilt.rotateZ(Math.PI / 2);
+const nMag = 3, nTab = 5;
+const iPapel = new THREE.InstancedMesh(geoPapel, mPapel, nMag + nTab), iFilt = new THREE.InstancedMesh(geoFilt, mCortica, nMag + nTab);
+mq.add(iPapel, iFilt);
+const dm = new THREE.Object3D();
+function gilzaEm(j, x, y, z, rz = 0) { // x = centro; filtro à direita (+x), boca à esquerda
+  dm.position.set(x - gF / 2, y, z); dm.rotation.set(0, 0, rz); dm.scale.setScalar(1); dm.updateMatrix(); iPapel.setMatrixAt(j, dm.matrix);
+  dm.position.set(x + gP / 2, y, z); dm.updateMatrix(); iFilt.setMatrixAt(j, dm.matrix);
+}
+const XC = 0.475, YMAG = [0.645, 0.73, 0.815, 0.9];
+const TAB = [[0.92, 0.245, 0.39], [0.92, 0.245, 0.47], [0.92, 0.245, 0.55], [0.92, 0.325, 0.43], [0.92, 0.325, 0.51]];
+TAB.forEach(([x, y, z], k) => gilzaEm(nMag + k, x - 0.02, y - 0.02, z, -0.1));
+// migalhas a cair no bunker
+const NP = 90;
+const mig = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.012, 0), mTab, NP); mig.frustumCulled = false; mq.add(mig);
+const sem = Array.from({ length: NP }, () => ({ f: rnd(), x: (rnd() - 0.5) * 0.26, z: (rnd() - 0.5) * 0.22, s: 0.7 + rnd() * 0.7, w: rnd() * 6 }));
+// encaixe da gilza principal na máquina: boca virada para o bico (-x)
+const encaixe = new THREE.Object3D(); encaixe.scale.setScalar(S); mq.add(encaixe);
+// etiquetas dos passos: ponto 3D -> rótulo HTML
+const ETQ = [['Бункер', [-0.05, 1.37, 0.3]], ['Шнек', [0.03, 0.74, ZF + 0.06]], ['Магазин гільз', [0.9, 0.97, ZF]], ['Поршень · носик', [-0.3, 0.42, ZF + 0.06]], ['Лоток', [1.22, 0.3, ZF]]];
+const LIM = [0, 0.3, 0.45, 0.58, 0.8];
+
+/* ---- linha do tempo da máquina: p = 0..1 ao longo da secção ---- */
+function linha(p) {
+  const fill = seg(p, 0.6, 0.79);
+  const nivelT = seg(p, 0.02, 0.28) * (1 - 0.25 * seg(p, 0.3, 0.8));
+  let x = XC, y = YMAG[0], z = ZF, rz = 0;
+  if (p >= 0.45) { y = lerp(YMAG[0], 0.5, seg(p, 0.45, 0.51)); x = 0.52; }
+  if (p >= 0.51) x = lerp(0.52, 0.455, seg(p, 0.51, 0.57));
+  if (p >= 0.8) x = lerp(0.455, 0.98, seg(p, 0.8, 0.86));
+  if (p >= 0.86) { const d = seg(p, 0.86, 0.94); y = lerp(0.5, 0.31, d); z = lerp(ZF, 0.58, d); x = lerp(0.98, 0.9, d); rz = -0.1 * d; }
+  const pis = p > 0.58 && p < 0.8 ? (0.5 - 0.5 * Math.cos(((p - 0.58) / 0.22) * Math.PI * 10)) * 0.07 : 0;
+  const desce = seg(p, 0.5, 0.58) * 0.085;
+  let k = 0; LIM.forEach((v, i) => { if (p >= v) k = i; });
+  return { fill, nivelT, x, y, z, rz, pis, desce, k, n: 1247 + (p > 0.9 ? 1 : 0) };
+}
+
+/* ---- coreografia livre da gilza ---- */
 const POSE = {
   d: {
     heroi: { x: 0.74, y: 0.42, l: 0.40, rz: 28, f: 0, o: 1 },
-    yak0: { x: 0.5, y: 0.43, l: 0.62, rz: 0, f: 0, o: 1 },
-    yak1: { x: 0.5, y: 0.43, l: 0.62, rz: 0, f: 1, o: 1 },
+    yak: { x: 0.7, y: 0.36, l: 0.3, rz: 0, f: 1, o: 1 },
     sai: { x: 0.5, y: 0.6, l: 0.55, rz: -6, f: 1, o: 1 },
     fora: { x: 1.2, y: 0.25, l: 0.4, rz: 80, f: 1, o: 0 },
     fim: { x: 0.76, y: 0.52, l: 0.36, rz: 74, f: 1, o: 1, el: 'kontakt' },
+    maq: { x: 0.63, y: 0.5, w: 0.5, ry: -0.6, gira: 0.5 },
   },
   m: {
     heroi: { x: 0.55, y: 0.3, l: 0.7, rz: 30, f: 0, o: 1 },
-    yak0: { x: 0.5, y: 0.36, l: 0.7, rz: 0, f: 0, o: 1 },
-    yak1: { x: 0.5, y: 0.36, l: 0.7, rz: 0, f: 1, o: 1 },
+    yak: { x: 0.6, y: 0.3, l: 0.4, rz: 0, f: 1, o: 1 },
     sai: { x: 0.5, y: 0.5, l: 0.8, rz: -6, f: 1, o: 1 },
     fora: { x: 1.3, y: 0.2, l: 0.6, rz: 80, f: 1, o: 0 },
     fim: { x: 0.5, y: 0.2, l: 0.62, rz: -10, f: 1, o: 1, el: 'kontakt' },
+    maq: { x: 0.53, y: 0.37, w: 0.84, ry: -0.42, gira: 0.32 },
   },
 };
-let K = [], W = 0, H = 0, mob = false, els = {};
+let K = [], W = 0, H = 0, mob = false, els = {}, yT = 0, yH = 1, cT = 0;
 function medir() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (w !== W || Math.abs(h - H) > 100) {
@@ -134,12 +238,12 @@ function medir() {
   const vh = innerHeight, P = POSE[mob ? 'm' : 'd'];
   const yak = document.getElementById('yak'), cat = document.getElementById('mashyny'), rod = document.getElementById('kontakt');
   els = { kontakt: rod };
-  const yT = yak.offsetTop, yH = yak.offsetHeight - vh, cT = cat.offsetTop, rT = rod.offsetTop;
+  yT = yak.offsetTop; yH = yak.offsetHeight - vh; cT = cat.offsetTop;
+  const rT = rod.offsetTop;
   K = [
     [0, P.heroi, 0],
-    [yT, P.yak0, 1],          // 1 = dá uma volta inteira no caminho
-    [yT + yH * 0.12, P.yak0, 0],
-    [yT + yH * 0.88, P.yak1, 0],
+    [yT, P.yak, 1],
+    [yT + yH, P.yak, 0],
     [cT - vh * 0.1, P.sai, 0],
     [cT + vh * 0.4, P.fora, 0],
     [rT - vh * 0.9, P.fora, 0],
@@ -148,8 +252,7 @@ function medir() {
   ];
 }
 
-const atual = { x: 0.74, y: 0.42, l: 0.4, rz: 28, f: 0, o: 0, vol: 0 };
-let giro = 0, sy = scrollY, ultY = scrollY, rato = { x: 0, y: 0 }, ratoA = { x: 0, y: 0 };
+const atual = { x: 0.74, y: 0.42, l: 0.4, rz: 28, f: 0, o: 0, vol: 0, w: 0, p: 0 };
 function alvo() {
   const y = scrollY;
   let i = 0; while (i < K.length - 2 && y >= K[i + 1][0]) i++;
@@ -158,59 +261,103 @@ function alvo() {
   const yA = A.el ? (els[A.el].offsetTop - y) / innerHeight + A.y : A.y;
   const yB = B.el ? (els[B.el].offsetTop - y) / innerHeight + B.y : B.y;
   let voltas = 0; for (let j = 1; j <= i; j++) voltas += K[j][2] ? 1 : 0;
-  const arco = volta ? Math.sin(t * Math.PI) : 0; // caminho em arco + volta completa
+  const arco = volta ? Math.sin(t * Math.PI) : 0;
+  const vh = innerHeight;
+  // peso do encaixe na máquina: entra ao chegar à secção, sai quando o catálogo chega
+  const fimY = yT + yH * 0.985;
+  const w = cl((y - (yT - vh * 0.75)) / (vh * 0.75 + yH * 0.06)) * (1 - cl((y - fimY) / Math.max(1, cT - vh * 0.1 - fimY)));
   return {
     x: lerp(A.x, B.x, t) + arco * (mob ? 0.18 : 0.12), y: lerp(yA, yB, t) - arco * 0.08,
     l: lerp(A.l, B.l, t) * (1 + arco * 0.12), rz: lerp(A.rz, B.rz, t), f: lerp(A.f, B.f, t), o: lerp(A.o, B.o, t),
-    vol: (voltas + (volta ? t : 0)) * Math.PI * 2, enche: i >= 2 && i <= 3,
+    vol: (voltas + (volta ? t : 0)) * Math.PI * 2, w: ease(w), p: (y - yT) / yH,
   };
 }
 
-let t0 = performance.now(), vivo = true, fps = [];
+const vB = new THREE.Vector3(), qB = new THREE.Quaternion(), sB = new THREE.Vector3(), eul = new THREE.Euler(), v3 = new THREE.Vector3();
+let giro = 0, ultY = scrollY, rato = { x: 0, y: 0 }, ratoA = { x: 0, y: 0 }, etqK = -1, etqX = 0, etqY = 0, etqO = '';
+let t0 = performance.now(), vivo = true;
 function quadro(now) {
   if (!vivo) return;
   requestAnimationFrame(quadro);
   const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
   const a = alvo();
   const k = calmo ? 1 : 1 - Math.exp(-dt * 7);
-  for (const p of ['x', 'y', 'l', 'rz', 'o']) atual[p] += (a[p] - atual[p]) * k;
+  for (const p of ['x', 'y', 'l', 'rz', 'o', 'vol', 'w']) atual[p] += (a[p] - atual[p]) * k;
+  atual.p += (a.p - atual.p) * (calmo ? 1 : 1 - Math.exp(-dt * 9));
   atual.f += (a.f - atual.f) * (calmo ? 1 : 1 - Math.exp(-dt * 5));
-  atual.vol += (a.vol - atual.vol) * k;
   const op = Math.round(cl(atual.o) * 100) / 100;
   if (canvas._op !== op) { canvas.style.opacity = op; canvas._op = op; }
-  if (op < 0.01) return; // escondida: não desenha
+  if (op < 0.01) return;
 
   const y = scrollY, dy = y - ultY; ultY = y;
   if (!calmo) giro += dt * 0.55 + dy * 0.004;
   ratoA.x += (rato.x - ratoA.x) * k; ratoA.y += (rato.y - ratoA.y) * k;
 
   const vhW = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360), vwW = vhW * camera.aspect;
-  const larg = mob ? W : Math.min(W, H * 1.7);
-  const esc = (atual.l * larg) / (H / vhW);
+  const larg = mob ? W : Math.min(W, H * 1.7), pxU = H / vhW;
+  const P = POSE[mob ? 'm' : 'd'];
+
+  // máquina: entra de baixo, roda devagar com o scroll, sobe com a página no fim da secção
+  const p = atual.p, vh = innerHeight;
+  const ent = ease(cl((p * yH + vh) / vh)), sai = (y - (yT + yH)) / vh;
+  maq.visible = ent > 0.001 && sai < 1.3;
+  let L = null;
+  if (maq.visible) {
+    const M = P.maq;
+    maq.scale.setScalar(((M.w * larg) / pxU / 1.84) * (0.85 + 0.15 * ent));
+    const my = M.y + (1 - ent) * 0.7 - Math.max(0, sai);
+    maq.position.set((M.x - 0.5) * vwW, (0.5 - my) * vhW, 0);
+    maq.rotation.set(0.16 + ratoA.y * 0.1, M.ry + cl(p) * M.gira + ratoA.x * 0.25, 0);
+    L = linha(cl(p));
+    nivel(L.nivelT);
+    shnek.rotation.y = -p * 60;
+    pistao.position.x = -0.27 + L.pis;
+    ecra(L.n);
+    for (let j = 0; j < nMag; j++) gilzaEm(j, XC, YMAG[j + 1] - L.desce, ZF);
+    iPapel.instanceMatrix.needsUpdate = true; iFilt.instanceMatrix.needsUpdate = true;
+    const despeja = p > 0 && p < 0.3 && !calmo;
+    mig.visible = despeja;
+    if (despeja) {
+      const tt = now / 1000, topo = BK.y + BK.h * 0.92 * L.nivelT;
+      for (let j = 0; j < NP; j++) {
+        const s = sem[j], u = (s.f + tt * 0.7 * s.s) % 1;
+        dm.position.set(BK.x + s.x * (0.4 + u * 0.6), lerp(1.75, topo, u), BK.z + s.z * (0.4 + u * 0.6));
+        dm.rotation.set(s.w + tt * 3, s.w * 2 + tt * 2, 0);
+        dm.scale.setScalar(u > 0.96 ? 0 : s.s); dm.updateMatrix(); mig.setMatrixAt(j, dm.matrix);
+      }
+      mig.instanceMatrix.needsUpdate = true;
+    }
+    encaixe.position.set(L.x, L.y, L.z); encaixe.rotation.set(0, Math.PI, L.rz);
+  }
+
+  // gilza: pose livre misturada com o encaixe na máquina
+  const esc = (atual.l * larg) / pxU;
   pivo.position.set((atual.x - 0.5) * vwW, (0.5 - atual.y) * vhW + (calmo ? 0 : Math.sin(now / 1400) * 0.03), 0);
   pivo.scale.setScalar(esc);
-  pivo.rotation.set(ratoA.y * 0.25 + 0.12, (mob ? -0.18 : -0.38) + ratoA.x * 0.35 + atual.vol, (atual.rz * Math.PI) / 180);
-  eixo.rotation.x = giro;
-
-  uFill.value = atual.f * 1.02;
-  frente.position.x = X0 + Math.max(0.004, atual.f) * PL - 0.002;
-  frente.visible = atual.f > 0.01;
-
-  // migalhas: correm em espiral para dentro da boca enquanto enche
-  const fluxo = a.enche && atual.f < 0.985 ? 1 : 0;
-  mig.visible = fluxo > 0 && !calmo;
-  if (mig.visible) {
-    const tt = now / 1000;
-    for (let j = 0; j < N; j++) {
-      const s = sem[j], u = (s.f + tt * 0.55 * s.s) % 1, ir = 1 - u;
-      const ang = s.a + u * 4;
-      dm.position.set(0.5 + ir * (0.08 + s.r * 1.6), Math.cos(ang) * s.r * ir * 0.6, Math.sin(ang) * s.r * ir * 0.6);
-      dm.rotation.set(s.w + tt * 3, s.w * 2 + tt * 2, 0);
-      dm.scale.setScalar(u > 0.97 ? 0 : 0.6 + s.s * 0.6);
-      dm.updateMatrix(); mig.setMatrixAt(j, dm.matrix);
-    }
-    mig.instanceMatrix.needsUpdate = true;
+  eul.set(ratoA.y * 0.25 + 0.12, (mob ? -0.18 : -0.38) + ratoA.x * 0.35 + atual.vol, (atual.rz * Math.PI) / 180);
+  pivo.quaternion.setFromEuler(eul);
+  const w = maq.visible ? atual.w : 0;
+  if (w > 0.001) {
+    maq.updateMatrixWorld(true);
+    encaixe.matrixWorld.decompose(vB, qB, sB);
+    pivo.position.lerp(vB, w); pivo.quaternion.slerp(qB, w); pivo.scale.setScalar(lerp(esc, sB.x, w));
   }
+  eixo.rotation.x = giro * (1 - w);
+  const f = lerp(atual.f, L ? L.fill : 0, w);
+  uFill.value = f * 1.02;
+  frente.position.x = X0 + Math.max(0.004, f) * PL - 0.002;
+  frente.visible = f > 0.01;
+
+  // rótulo do passo ativo, preso ao ponto 3D
+  const mostra = L && p > -0.02 && p < 1.0 && ent > 0.9;
+  if (mostra) {
+    if (L.k !== etqK) { etqK = L.k; etq3d.lastChild.textContent = ETQ[L.k][0]; etq3d._w = etq3d.offsetWidth; }
+    v3.set(...ETQ[L.k][1]); mq.localToWorld(v3); v3.project(camera);
+    const px = Math.min(W - (etq3d._w || 120) - 6, Math.round(((v3.x + 1) / 2) * W)), py = Math.round(((1 - v3.y) / 2) * H);
+    if (px !== etqX || py !== etqY) { etqX = px; etqY = py; etq3d.style.transform = `translate(${px - 5}px,${py - 5}px)`; }
+  }
+  const o = mostra ? '1' : '0';
+  if (o !== etqO) { etqO = o; etq3d.style.opacity = o; }
   renderer.render(scene, camera);
 }
 

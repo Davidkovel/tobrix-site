@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/robotoflex-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tobrix.css?v=3">
+<link rel="stylesheet" href="tobrix.css?v=5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOBRIX","telephone":"+380932651714","sameAs":["https://www.youtube.com/@tobrix8","https://www.facebook.com/profile.php?id=61580108110819"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -32,13 +32,13 @@
   </div>
 </header>
 <!-- o botão numa camada própria, fora da mistura em diferença: fica sólido -->
-<div class="topo-cta"><a class="btn btn-branco" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>093 265 17 14</a></div>
+<div class="topo-cta"><a class="rede rede-vidro" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" aria-label="TOBRIX на YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yt"/></svg></a><a class="rede rede-vidro" href="https://www.facebook.com/profile.php?id=61580108110819" target="_blank" rel="noopener" aria-label="TOBRIX у Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fb"/></svg></a><a class="btn btn-branco" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>093 265 17 14</a></div>
 
 <div class="menu" id="menu" data-menu hidden>
   <nav class="menu-lista" data-menu-lista aria-label="Машини"></nav>
   <div class="menu-pe">
     <nav class="menu-sec"><a href="#mashyny">Каталог</a><a href="#yak">Як працює</a><a href="#video">Відео</a><a href="#kontakt">Контакти</a></nav>
-    <a class="btn btn-latao" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>093 265 17 14</a>
+    <div class="menu-acoes"><a class="btn btn-latao" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>093 265 17 14</a><a class="rede" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" aria-label="TOBRIX на YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yt"/></svg></a><a class="rede" href="https://www.facebook.com/profile.php?id=61580108110819" target="_blank" rel="noopener" aria-label="TOBRIX у Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fb"/></svg></a></div>
   </div>
 </div>
 
@@ -65,17 +65,17 @@
 <!-- Як працює: гільза в центрі набивається тютюном, поки гортаєте -->
 <section class="yak" id="yak" data-k="yak">
   <div class="yak-palco">
-    <p class="yak-etq">Як працює машина</p>
+    <p class="yak-etq">Як працює машина · №01</p>
+    <p class="yak-fundo" aria-hidden="true">8 000</p>
     <ol class="yak-passos" data-passos>
-      <li>Тютюн — у бункер.</li>
-      <li>Гільза — на носик.</li>
-      <li>Набито. Наступна.</li>
+      <li><b>Тютюн — у бункер.</b><span><span>Засипаєте тютюн у прозорий бункер зверху — і все, далі машина сама.</span></span></li>
+      <li><b>Шнек подає тютюн.</b><span><span>Шнек рівномірно подрібнює й подає тютюн у камеру набивання.</span></span></li>
+      <li><b>Гільза — на носик.</b><span><span>Машина бере порожню гільзу з магазину й надягає її на носик.</span></span></li>
+      <li><b>Поршень набиває.</b><span><span>Поршень проштовхує тютюн через носик — гільза заповнюється щільно й рівно.</span></span></li>
+      <li><b>Готова — у лоток.</b><span><span>Сигарета падає в лоток, лічильник рахує. До 8&nbsp;000 штук на годину — одна кожні 0,45&nbsp;с.</span></span></li>
     </ol>
-    <div class="yak-num">
-      <p class="yak-big"><b data-conta="8000">8 000</b><span>гільз за годину</span></p>
-      <p class="yak-sub">Одна готова сигарета кожні 0,45&nbsp;с — на машині №01.</p>
-    </div>
   </div>
+  <p class="yak-3d" data-etq3d aria-hidden="true"><i></i><span></span></p>
 </section>
 
 <section class="cat" id="mashyny" data-k="cat">
@@ -115,7 +115,7 @@
     <div class="rod-acoes">
       <a class="btn btn-latao" href="tel:+380932651714"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>Подзвонити</a>
       <a class="btn btn-linha" href="sms:+380932651714?&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%BD%D1%8F!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0%20TOBRIX."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sms"/></svg>Написати SMS</a>
-    </div>
+    <a class="rede rede-g" href="https://www.youtube.com/@tobrix8" target="_blank" rel="noopener" aria-label="TOBRIX на YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yt"/></svg></a><a class="rede rede-g" href="https://www.facebook.com/profile.php?id=61580108110819" target="_blank" rel="noopener" aria-label="TOBRIX у Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fb"/></svg></a></div>
   </div>
   <div class="rod-base">
     <p class="rod-marca">TOBRIX</p>
@@ -164,10 +164,12 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15.1V8.9l5.8 3.1z" fill="currentColor"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z" fill="currentColor"/></symbol>
   <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="js/site.js?v=2" defer></script>
-<script type="module" src="js/cig.js?v=2"></script>
+<script src="js/site.js?v=3" defer></script>
+<script type="module" src="js/cig.js?v=4"></script>
 </body>
 </html>

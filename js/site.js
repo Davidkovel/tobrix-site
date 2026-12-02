@@ -184,7 +184,9 @@
   function quadro() {
     pedido = false;
     const y = scrollY, p = (y - yakT) / yakH;
-    passos.forEach((li, i) => li.classList.toggle('on', p > i * 0.3 - 0.05));
+    // mesmos limites que a máquina 3D (js/cig.js): bunker, shnek, gilza, porshen, lotok
+    let k = 0; [0, 0.3, 0.45, 0.58, 0.8].forEach((v, i) => { if (p >= v) k = i; });
+    passos.forEach((li, i) => { li.classList.toggle('on', i < k); li.classList.toggle('ativo', i === k); });
     const r = y > vh * 0.6; if (r !== rolou) { rolou = r; document.body.classList.toggle('rolou', r); }
     doca();
   }
