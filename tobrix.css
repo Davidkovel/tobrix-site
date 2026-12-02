@@ -217,7 +217,7 @@ svg{width:1em;height:1em;flex:none}
 .rod-links a:hover{opacity:1}
 .rod-topo{justify-self:end;display:inline-flex;align-items:center;gap:16px;padding:6px 6px 6px 28px;border:1px solid rgba(255,255,255,.2);border-radius:99px;font-size:15px;font-weight:500;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;color:var(--papel);transition:border-color var(--t-toque) var(--curva)}
 .rod-topo i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--papel);color:var(--tinta);transition:transform .45s var(--curva)}
-.rod-topo svg{width:20px;height:20px}
+.rod-topo svg{width:16px;height:16px}
 .rod-ic{display:none}
 .rod-topo:hover{border-color:rgba(255,255,255,.45)}.rod-topo:hover i{transform:translateY(-3px)}
 
@@ -340,7 +340,7 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .rod-base{grid-template-columns:1fr auto;gap:0;margin-top:60px;padding-top:30px}
   .rod-links{display:none}
   .rod-logo{font-size:26px}
-  .rod-topo{padding:0;border:0}.rod-topo span{display:none}.rod-topo i{width:48px;height:48px}
+  .rod-topo{padding:0;border:0}.rod-topo span{display:none}.rod-topo i{width:44px;height:44px}
   .rod-ic{grid-column:1/-1;display:flex;align-items:center;gap:26px;margin:34px 0 0}
   .rod-ic a{color:var(--papel);display:grid}.rod-ic svg{width:22px;height:22px}
   .rod-ic span{margin-left:auto;font-size:14px;color:var(--nevoa)}
