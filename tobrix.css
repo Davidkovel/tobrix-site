@@ -175,17 +175,16 @@ svg{width:1em;height:1em;flex:none}
 .m-ver svg{width:20px;height:20px;transition:transform var(--t-toque) var(--curva)}
 .m:hover .m-ver svg{transform:translateX(5px)}
 
-/* 07b — serviço: três linhas grandes, cada uma liga */
-.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(90px,11vw,160px) var(--g);display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;gap:var(--g);align-items:start}
-.serv-lista{border-top:1px solid var(--linha-c)}
-.serv-l{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:clamp(22px,2.4vw,34px) 0;border-bottom:1px solid var(--linha-c)}
-.serv-l b{font-size:var(--f3);font-weight:300;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;transition:color var(--t-toque) var(--curva)}
-.serv-l span{grid-column:1;color:var(--nevoa);max-width:44ch}
-.serv-l i{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:14px;font-weight:500;font-stretch:108%;display:inline-flex;align-items:center;gap:8px;color:var(--latao);opacity:.75;transition:opacity var(--t-toque) var(--curva)}
-.serv-l i svg{width:18px;height:18px;transition:transform var(--t-toque) var(--curva)}
-.serv-l:hover b{color:var(--latao-h)}
-.serv-l:hover i{opacity:1}
-.serv-l:hover i svg{transform:translateX(4px)}
+/* 07b — serviço: faixa compacta, três pontos + uma chamada */
+.serv{position:relative;z-index:21;background:var(--noite2);padding:clamp(56px,6vw,84px) var(--g)}
+.serv-topo{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,2.6vw,34px)}
+.serv-t{margin:0;font-size:var(--f3);font-weight:300;font-stretch:112%;letter-spacing:-.02em;line-height:1.15}
+.serv-btn svg{width:18px;height:18px}
+.serv-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.serv-lista li{display:flex;align-items:center;gap:16px;padding:20px 22px;border:1px solid var(--linha-c);border-radius:16px;background:rgba(255,255,255,.02)}
+.serv-lista li>svg{flex:none;width:28px;height:28px;color:var(--papel);opacity:.8}
+.serv-lista b{display:block;font-weight:500;font-size:17px;letter-spacing:-.01em;line-height:1.3}
+.serv-lista span{display:block;color:var(--nevoa);font-size:14px;margin-top:3px}
 .rod-desc{flex-basis:100%;order:9;font-size:13px}
 
 /* 08 — vídeos: fita com snap, toca só o que está à vista */
@@ -327,10 +326,9 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .m-preco{grid-column:1;grid-row:auto;text-align:left;font-size:17px;margin-top:4px}
   .m-preco.q{font-size:13px}
   .m-ver{display:none}
-  .serv{grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:80px}
-  .serv-l{grid-template-columns:1fr}
-  .serv-l b{font-size:24px}
-  .serv-l i{grid-column:1;grid-row:auto;margin-top:8px}
+  .serv{padding-top:48px;padding-bottom:48px}
+  .serv-lista{grid-template-columns:1fr;gap:8px}
+  .serv-lista li{padding:14px 16px}
   .filmes-topo{flex-direction:column;align-items:flex-start;gap:20px}
   .v{width:72vw}
   .fita-ctl{display:none}
