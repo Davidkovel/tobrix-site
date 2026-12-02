@@ -165,6 +165,10 @@ function ecra(n) {
   ecraT.needsUpdate = true;
 }
 poe(new THREE.PlaneGeometry(0.3, 0.176), new THREE.MeshBasicMaterial({ map: ecraT, toneMapped: false }), -0.42, 0.69, 0.393);
+// paragem de emergência (vermelha) e interruptor
+poe(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 32), new THREE.MeshStandardMaterial({ color: 0xe8c21c, roughness: 0.5 }), -0.2, 0.69, 0.4, Math.PI / 2);
+poe(new THREE.CylinderGeometry(0.034, 0.038, 0.04, 32), new THREE.MeshStandardMaterial({ color: 0xc0281e, roughness: 0.35 }), -0.2, 0.69, 0.425, Math.PI / 2);
+poe(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 20), new THREE.MeshStandardMaterial({ color: 0x3c8f5a, roughness: 0.4 }), -0.2, 0.25, 0.4, Math.PI / 2);
 // tabuleiro inclinado
 const TZ = 0.53; // tabuleiro à frente do corpo (corpo acaba em z 0.39)
 const tab = new THREE.Group(); tab.position.set(0.93, 0.2, TZ); tab.rotation.z = -0.1; mq.add(tab);
