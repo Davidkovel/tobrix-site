@@ -8,23 +8,23 @@
 
   // Каталог Олексія, 01–12 (тип, шт/год, ціна $). Фото з цеху: 03, 04, 11.
   const T = {
-    nab: 'Набиває готові гільзи тютюном. Тютюн засипається в бункер, машина сама подає гільзу на носик і набиває — оператор лише знімає готові сигарети.',
-    ukl: 'Укладає готові сигарети рядами, як у пачці. Ставиться після набивної машини.',
+    nab: 'Набиває готові гільзи тютюном. Тютюн засипається в бункер, машина сама подає гільзу на носик і набиває — оператор лише складає готові сигарети.',
+    ukl: 'Укладає готові сигарети рядами, як в оригінальній пачці, — і в пачку, і в zip-пакет. Ставиться після набивної машини.',
     pak: 'Обгортає пачку плівкою: рулон, подача, обрізка — на одній машині.',
     aks: 'Шнекова система 24 В, два мотори: подрібнює й рівномірно подає тютюн. Підходить до всіх машин.',
   };
   const M = [
-    { n: '01', nome: 'Механічна', c: 'nab', v: 8000, p: 8500, vid: 1 },
-    { n: '02', nome: 'Механічна', c: 'nab', v: 5000, p: 0 },
-    { n: '03', nome: 'Механічна', c: 'nab', v: 8000, p: 4000, real: 1 },
-    { n: '04', nome: 'Пневматична', c: 'nab', v: 4000, p: 2670, real: 1 },
-    { n: '05', nome: 'Механічна', c: 'nab', v: 3500, p: 1800, vid: 1 },
-    { n: '06', nome: 'Пневматична', c: 'nab', v: 3500, p: 2100, vid: 1 },
-    { n: '07', nome: 'Пневматична', c: 'nab', v: 1800, p: 1600 },
-    { n: '08', nome: '2 ряди', sub: 'конфігурація 10–10 шт', c: 'ukl', v: 500, p: 1900, vid: 1 },
-    { n: '09', nome: '3 ряди', sub: 'конфігурація 7–6–7 шт', c: 'ukl', v: 500, p: 1850 },
-    { n: '10', nome: '3 ряди', sub: 'конфігурація 7–6–7 шт', c: 'ukl', v: 500, p: 1850 },
-    { n: '11', nome: 'Пакувальна', c: 'pak', v: 500, p: 2500, real: 1, vid: 1 },
+    { n: '01', nome: 'Механічна набивна машина', c: 'nab', v: 8000, p: 8500, ph: 1, vid: 1 },
+    { n: '02', nome: 'Механічна набивна машина', c: 'nab', v: 5000, p: 7500, vid: 1 },
+    { n: '03', nome: 'Механічна набивна машина', c: 'nab', v: 8000, p: 4000, real: 1, vid: 1 },
+    { n: '04', nome: 'Пневматична набивна машина', c: 'nab', v: 4000, p: 2670, real: 1, vid: 1 },
+    { n: '05', nome: 'Механічна набивна машина', c: 'nab', v: 3500, p: 1800, ph: 1, vid: 1 },
+    { n: '06', nome: 'Пневматична набивна машина', c: 'nab', v: 3500, p: 2100, ph: 1, vid: 1 },
+    { n: '07', nome: 'Пневматична набивна машина', c: 'nab', v: 1800, p: 1600, ph: 1, vid: 1 },
+    { n: '08', nome: 'Укладальна машина, 2 ряди', sub: 'конфігурація 10–10 шт', c: 'ukl', v: 500, p: 1900, vid: 1 },
+    { n: '09', nome: 'Укладальна машина, 3 ряди', sub: 'конфігурація 7–6–7 шт', c: 'ukl', v: 500, p: 1850, vid: 1 },
+    { n: '10', nome: 'Укладальна машина, 3 ряди', sub: 'конфігурація 7–6–7 шт', c: 'ukl', v: 500, p: 1850, vid: 1 },
+    { n: '11', nome: 'Пакувальна машина', sub: 'обгортання пачки плівкою', c: 'pak', v: 500, p: 2500, real: 1, vid: 1 },
     { n: '12', nome: 'Бункер-подрібнювач', sub: 'шнек 24 В · два мотори', c: 'aks', v: 0, p: 550 },
   ];
   const preco = (m) => m.p ? `${fmt(m.p)}<small>&nbsp;$</small>` : 'Ціна за дзвінком';
@@ -34,8 +34,8 @@
   const grelha = $('[data-grelha]');
   grelha.innerHTML = M.map((m, i) => `
     <button class="m" data-i="${i}" data-c="${m.c}" aria-label="TOBRIX №${m.n}, ${m.nome}: деталі">
-      <div class="m-foto${m.real ? ' real' : ''}">
-        <img src="img/m/${m.n}-s.webp" srcset="img/m/${m.n}-s.webp 400w, img/m/${m.n}.webp 800w" sizes="(max-width:720px) 46vw, (max-width:1080px) 46vw, 31vw" width="400" height="500" alt="" loading="lazy" decoding="async">
+      <div class="m-foto${m.real ? ' real' : m.ph ? ' ph' : ''}">
+        <img src="img/m/${m.n}-s.webp?v=2" srcset="img/m/${m.n}-s.webp?v=2 400w, img/m/${m.n}.webp?v=2 800w" sizes="(max-width:720px) 46vw, (max-width:1080px) 46vw, 31vw" width="400" height="500" alt="" loading="lazy" decoding="async">
         <span class="m-n">№${m.n}</span>
         ${m.vid ? `<span class="m-video">${play}<span>Відео</span></span>` : ''}
       </div>
@@ -82,8 +82,8 @@
     const lista = vis.includes(i) ? vis : M.map((_, k) => k);
     atual = i; const m = M[i];
     const pinta = () => {
-      fm.classList.toggle('real', !!m.real);
-      fimg.src = `img/m/${m.n}.webp`; fimg.alt = `TOBRIX №${m.n}: ${m.nome}`;
+      fm.classList.toggle('real', !!(m.real || m.ph));
+      fimg.src = `img/m/${m.n}.webp?v=2`; fimg.alt = `TOBRIX №${m.n}: ${m.nome}`;
       fvid.pause(); fvid.hidden = true; fvid.removeAttribute('src'); fimg.hidden = false;
       fplay.hidden = !m.vid;
       $('[data-fn]').textContent = `TOBRIX · №${m.n}`;
@@ -132,7 +132,7 @@
   });
   fplay.addEventListener('click', () => {
     const m = M[atual];
-    fvid.poster = `video/tov/${m.n}.webp`; fvid.src = `video/tov/${m.n}.mp4`;
+    fvid.poster = `video/tov/${m.n}.webp?v=2`; fvid.src = `video/tov/${m.n}.mp4?v=2`;
     fvid.hidden = false; fimg.hidden = true; fplay.hidden = true; fvid.play().catch(() => {});
   });
   // arrastar: para os lados troca de máquina; no telemóvel, puxar a folha para baixo fecha-a
@@ -153,10 +153,10 @@
   if (h) { const i = M.findIndex((m) => m.n === h[1]); if (i >= 0) addEventListener('load', () => abre(i)); }
 
   /* ---- vídeos ---- */
-  const VID = ['01', '05', '06', '08', '11'];
+  const VID = M.filter((m) => m.vid).map((m) => m.n);
   const fita = $('[data-fita]');
   fita.innerHTML = VID.map((n) => { const m = M.find((x) => x.n === n);
-    return `<figure class="v"><div class="v-ecra"><video muted loop playsinline preload="none" poster="video/tov/${n}.webp" data-src="video/tov/${n}.mp4"></video></div>
+    return `<figure class="v"><div class="v-ecra"><video muted loop playsinline preload="none" poster="video/tov/${n}.webp?v=2" data-src="video/tov/${n}.mp4?v=2"></video></div>
       <figcaption><span>№${n} · ${m.nome.toLowerCase()}${m.v ? ' · ' + fmt(m.v) + ' шт/год' : ''}</span><button data-abre="${M.indexOf(m)}">Деталі →</button></figcaption></figure>`; }).join('');
   fita.addEventListener('click', (e) => { const b = e.target.closest('[data-abre]'); if (b) abre(+b.dataset.abre); });
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
@@ -194,7 +194,7 @@
   /* ---- menu de ecrã inteiro (telemóvel) ---- */
   const menu = $('[data-menu]'), mb = $('[data-menu-botao]');
   let menuAberto = false;
-  $('[data-menu-lista]').innerHTML = M.map((m, i) => `<button data-i="${i}" style="transition-delay:${60 + i * 30}ms"><img src="img/m/${m.n}-s.webp" alt="" width="52" height="52" loading="lazy"><span>${m.nome}<small>№${m.n}${m.v ? ' · ' + fmt(m.v) + ' шт/год' : ''}</small></span><em>${m.p ? fmt(m.p) + ' $' : 'дзвінок'}</em></button>`).join('');
+  $('[data-menu-lista]').innerHTML = M.map((m, i) => `<button data-i="${i}" style="transition-delay:${60 + i * 30}ms"><img src="img/m/${m.n}-s.webp?v=2" alt="" width="52" height="52" loading="lazy"><span>${m.nome}<small>№${m.n}${m.v ? ' · ' + fmt(m.v) + ' шт/год' : ''}</small></span><em>${m.p ? fmt(m.p) + ' $' : 'дзвінок'}</em></button>`).join('');
   function menuSet(v) {
     menuAberto = v; mb.setAttribute('aria-expanded', v);
     document.documentElement.classList.toggle('menu-on', v);
