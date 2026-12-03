@@ -14,17 +14,17 @@
     aks: 'Шнекова система 24 В, два мотори: подрібнює й рівномірно подає тютюн. Підходить до всіх машин.',
   };
   const M = [
-    { n: '01', nome: 'Механічна набивна машина', c: 'nab', v: 8000, p: 8500, ph: 1, vid: 1 },
+    { n: '01', nome: 'Механічна набивна машина', c: 'nab', v: 8000, p: 8500, vid: 1 },
     { n: '02', nome: 'Механічна набивна машина', c: 'nab', v: 5000, p: 7500, vid: 1 },
-    { n: '03', nome: 'Механічна набивна машина', c: 'nab', v: 8000, p: 4000, real: 1, vid: 1 },
-    { n: '04', nome: 'Пневматична набивна машина', c: 'nab', v: 4000, p: 2670, real: 1, vid: 1 },
-    { n: '05', nome: 'Механічна набивна машина', c: 'nab', v: 3500, p: 1800, ph: 1, vid: 1 },
-    { n: '06', nome: 'Пневматична набивна машина', c: 'nab', v: 3500, p: 2100, ph: 1, vid: 1 },
-    { n: '07', nome: 'Пневматична набивна машина', c: 'nab', v: 1800, p: 1600, ph: 1, vid: 1 },
+    { n: '03', nome: 'Механічна набивна машина', c: 'nab', v: 8000, p: 4000, vid: 1 },
+    { n: '04', nome: 'Пневматична набивна машина', c: 'nab', v: 4000, p: 2670, vid: 1 },
+    { n: '05', nome: 'Механічна набивна машина', c: 'nab', v: 3500, p: 1800, vid: 1 },
+    { n: '06', nome: 'Пневматична набивна машина', c: 'nab', v: 3500, p: 2100, vid: 1 },
+    { n: '07', nome: 'Пневматична набивна машина', c: 'nab', v: 1800, p: 1600, vid: 1 },
     { n: '08', nome: 'Укладальна машина, 2 ряди', sub: 'конфігурація 10–10 шт', c: 'ukl', v: 500, p: 1900, vid: 1 },
     { n: '09', nome: 'Укладальна машина, 3 ряди', sub: 'конфігурація 7–6–7 шт', c: 'ukl', v: 500, p: 1850, vid: 1 },
     { n: '10', nome: 'Укладальна машина, 3 ряди', sub: 'конфігурація 7–6–7 шт', c: 'ukl', v: 500, p: 1850, vid: 1 },
-    { n: '11', nome: 'Пакувальна машина', sub: 'обгортання пачки плівкою', c: 'pak', v: 500, p: 2500, real: 1, vid: 1 },
+    { n: '11', nome: 'Пакувальна машина', sub: 'обгортання пачки плівкою', c: 'pak', v: 500, p: 2500, vid: 1 },
     { n: '12', nome: 'Бункер-подрібнювач', sub: 'шнек 24 В · два мотори', c: 'aks', v: 0, p: 550 },
   ];
   const preco = (m) => m.p ? `${fmt(m.p)}<small>&nbsp;$</small>` : 'Ціна за дзвінком';
@@ -35,7 +35,7 @@
   grelha.innerHTML = M.map((m, i) => `
     <button class="m" data-i="${i}" data-c="${m.c}" aria-label="TOBRIX №${m.n}, ${m.nome}: деталі">
       <div class="m-foto${m.real ? ' real' : m.ph ? ' ph' : ''}">
-        <img src="img/m/${m.n}-s.webp?v=2" srcset="img/m/${m.n}-s.webp?v=2 400w, img/m/${m.n}.webp?v=2 800w" sizes="(max-width:720px) 46vw, (max-width:1080px) 46vw, 31vw" width="400" height="500" alt="" loading="lazy" decoding="async">
+        <img src="img/m/${m.n}-s.webp?v=3" srcset="img/m/${m.n}-s.webp?v=3 480w, img/m/${m.n}.webp?v=3 1200w" sizes="(max-width:720px) 46vw, (max-width:1080px) 46vw, 31vw" width="480" height="600" alt="" loading="lazy" decoding="async">
         <span class="m-n">№${m.n}</span>
         ${m.vid ? `<span class="m-video">${play}<span>Відео</span></span>` : ''}
       </div>
@@ -83,7 +83,7 @@
     atual = i; const m = M[i];
     const pinta = () => {
       fm.classList.toggle('real', !!(m.real || m.ph));
-      fimg.src = `img/m/${m.n}.webp?v=2`; fimg.alt = `TOBRIX №${m.n}: ${m.nome}`;
+      fimg.src = `img/m/${m.n}.webp?v=3`; fimg.alt = `TOBRIX №${m.n}: ${m.nome}`;
       fvid.pause(); fvid.hidden = true; fvid.removeAttribute('src'); fimg.hidden = false;
       fplay.hidden = !m.vid;
       $('[data-fn]').textContent = `TOBRIX · №${m.n}`;
@@ -194,7 +194,7 @@
   /* ---- menu de ecrã inteiro (telemóvel) ---- */
   const menu = $('[data-menu]'), mb = $('[data-menu-botao]');
   let menuAberto = false;
-  $('[data-menu-lista]').innerHTML = M.map((m, i) => `<button data-i="${i}" style="transition-delay:${60 + i * 30}ms"><img src="img/m/${m.n}-s.webp?v=2" alt="" width="52" height="52" loading="lazy"><span>${m.nome}<small>№${m.n}${m.v ? ' · ' + fmt(m.v) + ' шт/год' : ''}</small></span><em>${m.p ? fmt(m.p) + ' $' : 'дзвінок'}</em></button>`).join('');
+  $('[data-menu-lista]').innerHTML = M.map((m, i) => `<button data-i="${i}" style="transition-delay:${60 + i * 30}ms"><img src="img/m/${m.n}-s.webp?v=3" alt="" width="52" height="52" loading="lazy"><span>${m.nome}<small>№${m.n}${m.v ? ' · ' + fmt(m.v) + ' шт/год' : ''}</small></span><em>${m.p ? fmt(m.p) + ' $' : 'дзвінок'}</em></button>`).join('');
   function menuSet(v) {
     menuAberto = v; mb.setAttribute('aria-expanded', v);
     document.documentElement.classList.toggle('menu-on', v);
