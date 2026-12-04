@@ -164,7 +164,7 @@
   const visiveis = new Set();
   const tocar = (v) => {
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
-    if (!v.getAttribute('src')) { v.src = v.dataset.src; v.load(); }
+    if (v.dataset.src && !v.getAttribute('src')) { v.src = v.dataset.src; v.load(); }
     const p = v.play(); if (p) p.catch(() => {});
   };
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
