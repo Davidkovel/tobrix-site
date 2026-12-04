@@ -159,19 +159,32 @@
     return `<figure class="v"><div class="v-ecra"><video muted loop playsinline preload="none" poster="video/tov/${n}.webp?v=2" data-src="video/tov/${n}.mp4?v=2"></video></div>
       <figcaption><span>№${n} · ${m.nome.toLowerCase()}${m.v ? ' · ' + fmt(m.v) + ' шт/год' : ''}</span><button data-abre="${M.indexOf(m)}">Деталі →</button></figcaption></figure>`; }).join('');
   fita.addEventListener('click', (e) => { const b = e.target.closest('[data-abre]'); if (b) abre(+b.dataset.abre); });
+  // telemóvel: muted/playsInline como propriedade (o atributo via innerHTML não chega no iOS),
+  // e se o browser recusar o autoplay (poupança de energia/dados) volta a tentar no 1.º toque
+  const visiveis = new Set();
+  const tocar = (v) => {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    if (!v.getAttribute('src')) { v.src = v.dataset.src; v.load(); }
+    const p = v.play(); if (p) p.catch(() => {});
+  };
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
-    if (e.isIntersecting && e.intersectionRatio > 0.55) { if (!v.src) v.src = v.dataset.src; if (!calmo) v.play().catch(() => {}); }
-    else v.pause();
-  }), { threshold: [0, 0.55, 1] });
-  $$('video', fita).forEach((v) => vio.observe(v));
+    if (e.isIntersecting && e.intersectionRatio > 0.35) { visiveis.add(v); tocar(v); }
+    else { visiveis.delete(v); v.pause(); }
+  }), { threshold: [0, 0.35, 0.6, 1] });
+  $$('video', fita).forEach((v) => { v.muted = true; v.playsInline = true; vio.observe(v); });
+  const retenta = () => { visiveis.forEach((v) => { if (v.paused) tocar(v); }); if (hv && hv.paused && hvVis) tocar(hv); };
+  ['touchstart', 'touchend', 'click'].forEach((ev) => addEventListener(ev, retenta, { passive: true }));
+  fita.addEventListener('scroll', () => requestAnimationFrame(retenta), { passive: true });
+  fita.addEventListener('click', (e) => { const v = e.target.closest('.v-ecra')?.querySelector('video'); if (v && v.paused) tocar(v); });
   const passo = () => ($('.v', fita).offsetWidth + 20);
   $('[data-fant]:not(.ficha *)')?.addEventListener('click', () => fita.scrollBy({ left: -passo(), behavior: 'smooth' }));
   $('[data-fseg]:not(.ficha *)')?.addEventListener('click', () => fita.scrollBy({ left: passo(), behavior: 'smooth' }));
 
   // vídeo do herói: pausa fora de vista (bateria do iPhone)
   const hv = $('.heroi video');
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) hv.play().catch(() => {}); else hv.pause(); }).observe(hv);
+  let hvVis = true;
+  new IntersectionObserver(([e]) => { hvVis = e.isIntersecting; if (hvVis) tocar(hv); else hv.pause(); }).observe(hv);
 
   /* ---- passos «як працює»: acendem conforme o scroll (lido 1x por frame só quando há scroll) ---- */
   const yak = $('#yak'), passos = $$('[data-passos] li');
