@@ -17,7 +17,8 @@ const seg = (p, a, b) => ease(cl((p - a) / (b - a)));
 
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
-catch (e) { canvas.remove(); throw e; }
+catch (e) { canvas.remove(); document.documentElement.classList.add('sem3d'); throw e; }
+canvas.addEventListener('webglcontextlost', () => { vivo = false; document.documentElement.classList.add('sem3d'); dispatchEvent(new Event('resize')); });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -257,12 +258,13 @@ function medir() {
   els = { kontakt: rod };
   yT = yak.offsetTop; yH = yak.offsetHeight - vh; cT = cat.offsetTop;
   const rT = rod.offsetTop;
+  // order on the page: hero -> catalogue -> videos -> machine -> contact
   K = [
     [0, P.heroi, 0],
+    [cT + vh * 0.4, P.fora, 0],
+    [yT - vh * 0.6, P.fora, 0],
     [yT, P.yak, 1],
     [yT + yH, P.yak, 0],
-    [cT + vh * 0.4, P.fora, 0],
-    [rT - vh * 0.9, P.fora, 0],
     [rT - vh * 0.15, P.fim, 1],
     [1e7, P.fim, 0],
   ];
@@ -280,7 +282,7 @@ function alvo() {
   const arco = volta ? Math.sin(t * Math.PI) : 0;
   const vh = innerHeight;
   // peso do encaixe na máquina: entra ao chegar à secção, sai quando o catálogo chega
-  const w = y > yT + yH + vh * 1.3 ? 0 : cl((y - (yT - vh * 0.75)) / (vh * 0.75 + yH * 0.06));
+  const w = Math.min(cl((y - (yT - vh * 0.75)) / (vh * 0.75 + yH * 0.06)), cl((yT + yH + vh * 0.3 - y) / (vh * 0.3)));
   return {
     x: lerp(A.x, B.x, t) + arco * (mob ? 0.18 : 0.12), y: lerp(yA, yB, t) - arco * 0.08,
     l: lerp(A.l, B.l, t) * (1 + arco * 0.12), rz: lerp(A.rz, B.rz, t), f: lerp(A.f, B.f, t), o: lerp(A.o, B.o, t),

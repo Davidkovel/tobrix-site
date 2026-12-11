@@ -120,7 +120,7 @@ svg{width:1em;height:1em;flex:none}
 @keyframes fio{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 
 /* 06 — como funciona: palco colado, a gilza 3D enche-se no centro */
-.yak{position:relative;height:520vh;background:radial-gradient(110% 80% at 66% 50%,#221e19 0%,var(--noite) 72%)}
+.yak{position:relative;height:280vh;background:radial-gradient(110% 80% at 66% 50%,#221e19 0%,var(--noite) 72%)}
 .yak-palco{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;grid-template-rows:auto 1fr;padding:calc(var(--topo) + 4vh) var(--g) 9vh;overflow:hidden}
 .yak-etq{grid-column:1/-1;align-self:start;font-size:var(--f0);font-stretch:110%;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa)}
 .yak-fundo{position:absolute;right:calc(var(--g) - .04em);top:14vh;font-size:clamp(120px,19vw,340px);font-weight:200;font-stretch:114%;letter-spacing:-.04em;line-height:.8;
@@ -304,7 +304,7 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .heroi-p{font-size:17px;margin-top:18px}
   .heroi-acoes{display:none}
   .heroi-desce{display:none}
-  .yak{height:480vh}
+  .yak{height:240vh}
   .yak-palco{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
   .yak-fundo{display:none}
   .yak-passos{grid-row:3;gap:0}
@@ -371,3 +371,7 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .yak{height:auto}.yak-palco{position:relative;height:auto;min-height:100svh}
   .yak-passos li{grid-template-rows:auto 1fr}.yak-passos li>span>span{opacity:1}.yak-passos li:not(.ativo){display:grid}.yak-passos b{color:var(--papel)}
 }
+/* no WebGL / context lost (seen on iPhone): the machine section becomes a short static list */
+html.sem3d .yak{height:auto}html.sem3d .yak-palco{position:relative;height:auto;min-height:0;padding-bottom:12vh}
+html.sem3d .yak-passos li{grid-template-rows:auto 1fr}html.sem3d .yak-passos li>span>span{opacity:1}html.sem3d .yak-passos li:not(.ativo){display:grid}html.sem3d .yak-passos b{color:var(--papel)}
+html.sem3d .yak-3d,html.sem3d .cig{display:none}
