@@ -196,6 +196,8 @@ svg{width:1em;height:1em;flex:none}
   .uz .m-preco small{font-size:.5em;color:#6c665d}
   .uz .m-ver{margin:16px 10px 8px 0}
 }
+@media (min-width:1081px){.cat-topo{grid-template-columns:minmax(0,1fr) auto}.filtros{flex-wrap:nowrap}.filtros button{white-space:nowrap}}
+@media (min-width:1081px) and (max-width:1320px){.filtros{gap:6px}.filtros button{padding:0 12px}}
 @media (max-width:1080px){.m{order:2}.m.par{order:0}.m.uz{order:1}}
 @media (max-width:720px){.m-uz{height:34px;padding:0 11px;font-size:12.5px}.m-nova{font-size:13px}}
 
