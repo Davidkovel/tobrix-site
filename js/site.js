@@ -17,6 +17,9 @@
     { n: '01', nome: 'Механічна набивна машина', c: 'nab', v: 8000, p: 8500, vid: 1 },
     { n: '02', nome: 'Механічна набивна машина', c: 'nab', v: 5000, p: 7500, vid: 1 },
     { n: '03', nome: 'Механічна набивна машина', c: 'nab', v: 8000, p: 4000, vid: 1 },
+    // вживані (Олексій, 26.12): копії №01 і №02, ціна «від», на 2 000 $ менше за нову
+    { n: '01', id: '01v', uz: 1, nome: 'Механічна набивна машина', c: 'nab', v: 8000, p: 6500, nova: 8500, vid: 1 },
+    { n: '02', id: '02v', uz: 1, nome: 'Механічна набивна машина', c: 'nab', v: 5000, p: 5500, nova: 7500, vid: 1 },
     { n: '04', nome: 'Пневматична набивна машина', c: 'nab', v: 4000, p: 2670, vid: 1 },
     { n: '05', nome: 'Механічна набивна машина', c: 'nab', v: 3500, p: 1800, vid: 1 },
     { n: '06', nome: 'Пневматична набивна машина', c: 'nab', v: 3500, p: 2100, vid: 1 },
@@ -27,23 +30,27 @@
     { n: '11', nome: 'Пакувальна машина', sub: 'обгортання пачки плівкою', c: 'pak', v: 500, p: 2500, vid: 1 },
     { n: '12', nome: 'Бункер-подрібнювач', sub: 'шнек 24 В · два мотори', c: 'aks', v: 0, p: 550 },
   ];
-  const preco = (m) => m.p ? `${fmt(m.p)}<small>&nbsp;$</small>` : 'Ціна за дзвінком';
+  const UZ = 'Та сама модель, що й нова, але вже була в роботі. Точна ціна залежить від стану машини. На фото — модель; фото самої машини запитуйте за телефоном.';
+  const id = (m) => m.id || m.n;
+  const preco = (m) => m.p ? `${m.uz ? '<small>від&nbsp;</small>' : ''}${fmt(m.p)}<small>&nbsp;$</small>` : 'Ціна за дзвінком';
   const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 
   /* ---- grelha ---- */
   const grelha = $('[data-grelha]');
   grelha.innerHTML = M.map((m, i) => `
-    <button class="m" data-i="${i}" data-c="${m.c}" aria-label="TOBRIX №${m.n}, ${m.nome}: деталі">
+    <button class="m${m.uz ? ' uz' : ''}${i < 2 ? ' par' : ''}" data-i="${i}" data-c="${m.c}${m.uz ? ' uz' : ''}" aria-label="TOBRIX №${m.n}, ${m.nome}${m.uz ? ', вживана' : ''}: деталі">
       <div class="m-foto${m.real ? ' real' : m.ph ? ' ph' : ''}">
         <img src="img/m/${m.n}-s.webp?v=3" srcset="img/m/${m.n}-s.webp?v=3 480w, img/m/${m.n}.webp?v=3 1200w" sizes="(max-width:720px) 46vw, (max-width:1080px) 46vw, 31vw" width="480" height="600" alt="" loading="lazy" decoding="async">
         <span class="m-n">№${m.n}</span>
         ${m.vid ? `<span class="m-video">${play}<span>Відео</span></span>` : ''}
+        ${m.uz ? `<span class="m-uz"><b>Вживана</b><span>до −${fmt(m.nova - m.p)} $</span></span>` : ''}
       </div>
       <div class="m-info">
         <h3 class="m-nome">${m.nome}</h3>
         ${m.sub ? `<p class="m-sub">${m.sub}</p>` : ''}
         ${m.v ? `<p class="m-vel">${fmt(m.v)} шт/год</p>` : ''}
         <p class="m-preco${m.p ? '' : ' q'}">${preco(m)}</p>
+        ${m.uz ? `<p class="m-nova">Нова — ${fmt(m.nova)} $</p>` : ''}
       </div>
       <span class="m-ver">Деталі й замовлення <svg viewBox="0 0 24 24"><use href="#i-seta"/></svg></span>
     </button>`).join('');
@@ -66,7 +73,7 @@
     fbtn.forEach((x) => x.setAttribute('aria-selected', x === b));
     const f = b.dataset.f;
     cards.forEach((c) => {
-      const ok = f === '*' || c.dataset.c === f;
+      const ok = f === '*' || c.dataset.c.split(' ').includes(f);
       c.classList.toggle('fora', !ok);
       if (ok && !calmo) { c.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => io.observe(c))); }
     });
@@ -87,11 +94,12 @@
       fvid.pause(); fvid.hidden = true; fvid.removeAttribute('src'); fimg.hidden = false;
       fplay.hidden = !m.vid;
       $('[data-fn]').textContent = `TOBRIX · №${m.n}`;
+      $('[data-fuz]').hidden = !m.uz;
       $('[data-fnome]').textContent = m.nome;
       $('[data-fsub]').textContent = m.sub || { nab: 'Машина для набивання гільз', ukl: 'Укладання в пачку', pak: 'Пакування в плівку', aks: 'Аксесуар до машин' }[m.c];
       $('[data-fvel]').hidden = !m.v; $('[data-fv]').textContent = m.v ? fmt(m.v) : '';
-      $('[data-fp]').innerHTML = m.p ? `${fmt(m.p)} $` : 'за дзвінком';
-      $('[data-ftxt]').textContent = T[m.c];
+      $('[data-fp]').innerHTML = m.p ? `${m.uz ? `<s>${fmt(m.nova)} $</s> від ` : ''}${fmt(m.p)} $` : 'за дзвінком';
+      $('[data-ftxt]').textContent = m.uz ? UZ : T[m.c];
       const k = lista.indexOf(i);
       $('[data-fpos]').textContent = `${k + 1} / ${lista.length}`;
       fi.dataset.ant = lista[(k - 1 + lista.length) % lista.length];
@@ -102,7 +110,7 @@
       setTimeout(() => { pinta(); fm.style.setProperty('--dx', dir * 40 + 'px');
         fimg.decode().catch(() => {}).then(() => requestAnimationFrame(() => fm.classList.remove('troca'))); }, 220);
     } else pinta();
-    history.replaceState(null, '', '#m' + m.n);
+    history.replaceState(null, '', '#m' + id(m));
   }
   function abre(i) {
     voltarA = document.activeElement;
@@ -149,11 +157,11 @@
     if (eixo === 'x' && Math.abs(dx) > 60 && e.target.closest('.f-media')) mostra(+(dx < 0 ? fi.dataset.seg : fi.dataset.ant), dx < 0 ? 1 : -1);
     if (eixo === 'y' && ar <= 0 && dy > 120 && innerWidth <= 720) fecha();
   });
-  const h = location.hash.match(/^#m(\d\d)$/);
-  if (h) { const i = M.findIndex((m) => m.n === h[1]); if (i >= 0) addEventListener('load', () => abre(i)); }
+  const h = location.hash.match(/^#m(\d\dv?)$/);
+  if (h) { const i = M.findIndex((m) => id(m) === h[1]); if (i >= 0) addEventListener('load', () => abre(i)); }
 
   /* ---- vídeos ---- */
-  const VID = M.filter((m) => m.vid).map((m) => m.n);
+  const VID = M.filter((m) => m.vid && !m.uz).map((m) => m.n);
   const fita = $('[data-fita]');
   fita.innerHTML = VID.map((n) => { const m = M.find((x) => x.n === n);
     return `<figure class="v"><div class="v-ecra"><video muted loop playsinline preload="none" poster="video/tov/${n}.webp?v=2" data-src="video/tov/${n}.mp4?v=2"></video></div>
@@ -207,7 +215,7 @@
   /* ---- menu de ecrã inteiro (telemóvel) ---- */
   const menu = $('[data-menu]'), mb = $('[data-menu-botao]');
   let menuAberto = false;
-  $('[data-menu-lista]').innerHTML = M.map((m, i) => `<button data-i="${i}" style="transition-delay:${60 + i * 30}ms"><img src="img/m/${m.n}-s.webp?v=3" alt="" width="52" height="52" loading="lazy"><span>${m.nome}<small>№${m.n}${m.v ? ' · ' + fmt(m.v) + ' шт/год' : ''}</small></span><em>${m.p ? fmt(m.p) + ' $' : 'дзвінок'}</em></button>`).join('');
+  $('[data-menu-lista]').innerHTML = M.map((m, i) => `<button data-i="${i}" style="transition-delay:${60 + i * 30}ms"><img src="img/m/${m.n}-s.webp?v=3" alt="" width="52" height="52" loading="lazy"><span>${m.nome}<small>${m.uz ? '<b class="uz-t">Вживана</b> · ' : ''}№${m.n}${m.v ? ' · ' + fmt(m.v) + ' шт/год' : ''}</small></span><em>${m.uz ? 'від ' : ''}${m.p ? fmt(m.p) + ' $' : 'дзвінок'}</em></button>`).join('');
   function menuSet(v) {
     menuAberto = v; mb.setAttribute('aria-expanded', v);
     document.documentElement.classList.toggle('menu-on', v);
