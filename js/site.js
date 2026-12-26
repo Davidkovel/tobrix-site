@@ -30,7 +30,7 @@
     { n: '11', nome: 'Пакувальна машина', sub: 'обгортання пачки плівкою', c: 'pak', v: 500, p: 2500, vid: 1 },
     { n: '12', nome: 'Бункер-подрібнювач', sub: 'шнек 24 В · два мотори', c: 'aks', v: 0, p: 550 },
   ];
-  const UZ = 'Та сама модель, що й нова, але вже була в роботі. Точна ціна залежить від стану машини. На фото й відео показано модель; знімки самої машини запитуйте за телефоном.';
+  const UZ = 'Та сама модель, що й нова, але вже була в роботі. Точна ціна залежить від стану машини. На фото — модель; фото самої машини запитуйте за телефоном.';
   const id = (m) => m.id || m.n;
   const preco = (m) => m.p ? `${m.uz ? '<small>від&nbsp;</small>' : ''}${fmt(m.p)}<small>&nbsp;$</small>` : 'Ціна за дзвінком';
   const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
@@ -40,34 +40,27 @@
   grelha.innerHTML = M.map((m, i) => `
     <button class="m${m.uz ? ' uz' : ''}${i < 2 ? ' par' : ''}" data-i="${i}" data-c="${m.c}${m.uz ? ' uz' : ''}" aria-label="TOBRIX №${m.n}, ${m.nome}${m.uz ? ', вживана' : ''}: деталі">
       <div class="m-foto${m.real ? ' real' : m.ph ? ' ph' : ''}">
-        <img src="img/m/${m.n}-s.webp?v=3" srcset="img/m/${m.n}-s.webp?v=3 480w, img/m/${m.n}.webp?v=3 1200w" sizes="${m.uz ? '(max-width:720px) 84vw, (max-width:1080px) 44vw, 28vw' : '(max-width:1080px) 46vw, 31vw'}" width="480" height="600" alt="" loading="lazy" decoding="async">
+        <img src="img/m/${m.n}-s.webp?v=3" srcset="img/m/${m.n}-s.webp?v=3 480w, img/m/${m.n}.webp?v=3 1200w" sizes="(max-width:720px) 46vw, (max-width:1080px) 46vw, 31vw" width="480" height="600" alt="" loading="lazy" decoding="async">
         <span class="m-n">№${m.n}</span>
         ${m.vid ? `<span class="m-video">${play}<span>Відео</span></span>` : ''}
-        ${m.uz ? `<span class="m-uz">Вживана</span>` : ''}
+        ${m.uz ? `<span class="m-uz"><b>Вживана</b><span>до −${fmt(m.nova - m.p)} $</span></span>` : ''}
       </div>
       <div class="m-info">
         <h3 class="m-nome">${m.nome}</h3>
         ${m.sub ? `<p class="m-sub">${m.sub}</p>` : ''}
-        ${m.v ? `<p class="m-vel">${m.uz ? `№${m.n}, ` : ''}${fmt(m.v)} шт/год</p>` : ''}
+        ${m.v ? `<p class="m-vel">${fmt(m.v)} шт/год</p>` : ''}
         <p class="m-preco${m.p ? '' : ' q'}">${preco(m)}</p>
-        ${m.uz ? `<p class="m-nova">нова <s>${fmt(m.nova)} $</s></p>` : ''}
+        ${m.uz ? `<p class="m-nova">Нова — ${fmt(m.nova)} $</p>` : ''}
       </div>
       <span class="m-ver">Деталі й замовлення <svg viewBox="0 0 24 24"><use href="#i-seta"/></svg></span>
     </button>`).join('');
   const cards = $$('.m', grelha);
 
-  /* ---- вживані: окремий ряд після перших машин; у телефоні картки гортаються пальцем ---- */
-  const usadas = cards.filter((x) => x.classList.contains('uz'));
-  const faixa = document.createElement('div');
-  faixa.className = 'band'; faixa.setAttribute('role', 'group'); faixa.setAttribute('aria-label', 'Вживані машини');
-  faixa.innerHTML = `<div class="band-t"><h3>Вживані машини</h3><p>Ті самі моделі, до&nbsp;2&nbsp;000&nbsp;$ дешевше.</p></div><div class="band-f"></div>`;
-  usadas[0].before(faixa); $('.band-f', faixa).append(...usadas);
-
   /* ---- entradas ---- */
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     const el = e.target;
-    const col = el.classList.contains('m') ? [...el.parentNode.children].filter((c) => c.classList.contains('m') && !c.classList.contains('fora')).indexOf(el) % (innerWidth > 1080 ? 3 : 2) : 0;
+    const col = el.classList.contains('m') ? [...el.parentNode.children].filter((c) => !c.classList.contains('fora')).indexOf(el) % (innerWidth > 1080 ? 3 : 2) : 0;
     el.style.transitionDelay = col * 90 + 'ms';
     el.classList.add('in'); io.unobserve(el);
     setTimeout(() => (el.style.transitionDelay = ''), 1400);
@@ -84,7 +77,6 @@
       c.classList.toggle('fora', !ok);
       if (ok && !calmo) { c.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => io.observe(c))); }
     });
-    faixa.classList.toggle('fora', usadas.every((c) => c.classList.contains('fora')));
     const cat = $('#mashyny');
     if (cat.getBoundingClientRect().top < -40) grelha.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
   }));
