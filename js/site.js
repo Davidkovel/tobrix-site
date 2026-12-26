@@ -42,8 +42,8 @@
       <div class="m-foto${m.real ? ' real' : m.ph ? ' ph' : ''}">
         <img src="img/m/${m.n}-s.webp?v=3" srcset="img/m/${m.n}-s.webp?v=3 480w, img/m/${m.n}.webp?v=3 1200w" sizes="${m.uz ? '(max-width:720px) 84vw, (max-width:1080px) 44vw, 28vw' : '(max-width:1080px) 46vw, 31vw'}" width="480" height="600" alt="" loading="lazy" decoding="async">
         <span class="m-n">№${m.n}</span>
-        ${m.vid && !m.uz ? `<span class="m-video">${play}<span>Відео</span></span>` : ''}
-        ${m.uz ? `<video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="video/tov/${m.n}.mp4?v=2"></video><span class="m-uz">Вживана</span>` : ''}
+        ${m.vid ? `<span class="m-video">${play}<span>Відео</span></span>` : ''}
+        ${m.uz ? `<span class="m-uz">Вживана</span>` : ''}
       </div>
       <div class="m-info">
         <h3 class="m-nome">${m.nome}</h3>
@@ -56,13 +56,12 @@
     </button>`).join('');
   const cards = $$('.m', grelha);
 
-  /* ---- вживані: темна смуга після першого ряду; у телефоні картки гортаються пальцем ---- */
+  /* ---- вживані: окремий ряд після перших машин; у телефоні картки гортаються пальцем ---- */
   const usadas = cards.filter((x) => x.classList.contains('uz'));
   const faixa = document.createElement('div');
   faixa.className = 'band'; faixa.setAttribute('role', 'group'); faixa.setAttribute('aria-label', 'Вживані машини');
-  faixa.innerHTML = `<div class="band-t"><h3>Вживані машини</h3><p>Ті самі моделі, вже були в роботі. До 2&nbsp;000&nbsp;$ дешевше за нові.</p><a class="btn btn-claro" href="tel:${TEL}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>Запитати про вживану</a></div><div class="band-f"></div>`;
+  faixa.innerHTML = `<div class="band-t"><h3>Вживані машини</h3><p>Ті самі моделі, до&nbsp;2&nbsp;000&nbsp;$ дешевше.</p></div><div class="band-f"></div>`;
   usadas[0].before(faixa); $('.band-f', faixa).append(...usadas);
-  const filmes = [];
 
   /* ---- entradas ---- */
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -123,7 +122,6 @@
   }
   function abre(i) {
     voltarA = document.activeElement;
-    filmes.forEach((f) => f.desliga());
     mostra(i);
     document.documentElement.classList.add('ficha-on');
     fi.showModal();
@@ -134,7 +132,6 @@
     fi.close();
   }
   fi.addEventListener('close', () => {
-    filmes.forEach((f) => f.vis && f.liga(600));
     document.documentElement.classList.remove('ficha-on');
     history.replaceState(null, '', location.pathname + location.search);
     if (voltarA) voltarA.focus({ preventScroll: true });
@@ -196,24 +193,6 @@
   ['touchstart', 'touchend', 'click'].forEach((ev) => addEventListener(ev, retenta, { passive: true }));
   fita.addEventListener('scroll', () => requestAnimationFrame(retenta), { passive: true });
   fita.addEventListener('click', (e) => { const v = e.target.closest('.v-ecra')?.querySelector('video'); if (v && v.paused) tocar(v); });
-  /* вживані: студійне фото гасне, і машина працює; кадр закінчився — знову фото, і так по колу.
-     Якщо браузер не дає автозапуск (економія заряду/даних), лишається фото. */
-  if (!calmo && !navigator.connection?.saveData) {
-    usadas.forEach((c) => {
-      const v = $('video', c); let t = 0;
-      const f = { vis: false,
-        liga: (ms) => { clearTimeout(t); t = setTimeout(() => tocar(v), ms); },
-        desliga: () => { clearTimeout(t); v.pause(); c.classList.remove('viva'); } };
-      v.addEventListener('playing', () => { if (f.vis && !fi.open) c.classList.add('viva'); });
-      v.addEventListener('ended', () => { c.classList.remove('viva'); if (f.vis) f.liga(3200); });
-      new IntersectionObserver(([e]) => {
-        const ve = e.intersectionRatio >= 0.6;
-        if (ve === f.vis) return;
-        f.vis = ve; if (ve && !fi.open) f.liga(1300); else f.desliga();
-      }, { threshold: [0, 0.6] }).observe($('.m-foto', c));
-      filmes.push(f);
-    });
-  }
   const passo = () => ($('.v', fita).offsetWidth + 20);
   $('[data-fant]:not(.ficha *)')?.addEventListener('click', () => fita.scrollBy({ left: -passo(), behavior: 'smooth' }));
   $('[data-fseg]:not(.ficha *)')?.addEventListener('click', () => fita.scrollBy({ left: passo(), behavior: 'smooth' }));
